@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>useState y manejo de eventos — Lección 01</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .code-row {
+    display: flex;
+    gap: 1rem;
+  }
+  .code-row > div { flex: 1; }
+  .code-row .label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>useState y manejo de eventos</h1>
+    <div class="subtitle">Módulo 03 — Estado e Interactividad · Lección 01</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya tenemos</h2>
+    <ul>
+      <li><code>Encabezado</code>, <code>ListaDeTareas</code>, <code>TarjetaTarea</code> y <code>Footer</code>, comunicados con props (Módulo 02)</li>
+      <li>Todo estaba "congelado": tareas escritas a mano, nada cambiaba con un clic</li>
+      <li>Hoy: datos que cambian con el tiempo, y reacción a eventos del usuario</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder usar <code>useState</code> para guardar un valor que cambia, y manejar clics para actualizarlo."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>¿Qué es un hook?</h2>
+    <ul>
+      <li>Función especial de React que empieza con <code>use</code></li>
+      <li>Se llama siempre adentro de un componente, al principio de la función</li>
+      <li>Nunca dentro de un <code>if</code> o un bucle</li>
+    </ul>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>useState — la sintaxis básica</h2>
+    <ul>
+      <li><code>const [valor, setValor] = useState(inicial)</code></li>
+      <li>Devuelve un array: el valor actual y la función para cambiarlo</li>
+      <li>TypeScript infiere el tipo solo a partir del valor inicial</li>
+    </ul>
+    <pre><code>function Contador() {
+  const [cantidad, setCantidad] = useState(0);
+
+  return (
+    &lt;button onClick={() => setCantidad(cantidad + 1)}&gt;
+      Cantidad: {cantidad}
+    &lt;/button&gt;
+  );
+}</code></pre>
+    <div class="visual-note">Remarcar la convención de nombres [valor, setValor].</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Re-renderizado, la idea clave</h2>
+    <ul>
+      <li>Llamar a <code>set...</code> dispara un re-render: React re-ejecuta el componente completo</li>
+      <li>El JSX se recalcula solo — nadie escribe "actualizá este texto"</li>
+      <li>Nunca mutar el estado directamente (<code>cantidad = cantidad + 1</code> ❌)</li>
+    </ul>
+    <div class="visual-note">Diagrama: estado cambia → componente se re-ejecuta → JSX nuevo → React actualiza el DOM. Conectar con la idea de "declarativo" de la Lección 01 del curso.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Manejo de eventos</h2>
+    <ul>
+      <li>Eventos en camelCase: <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code></li>
+      <li><code>onClick={() => setCantidad(cantidad + 1)}</code> — función flecha, no llamada directa</li>
+      <li>Error clásico: <code>onClick={setCantidad(cantidad + 1)}</code> ejecuta ya mismo, no al hacer clic</li>
+    </ul>
+    <div class="code-row">
+      <div>
+        <div class="label">✅ Correcto</div>
+        <pre><code>&lt;button onClick={() => setCantidad(cantidad + 1)}&gt;
+  Sumar
+&lt;/button&gt;</code></pre>
+      </div>
+      <div>
+        <div class="label">❌ Incorrecto</div>
+        <pre><code>&lt;button onClick={setCantidad(cantidad + 1)}&gt;
+  Sumar
+&lt;/button&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Aplicándolo — TarjetaTarea completable</h2>
+    <ul>
+      <li><code>useState(false)</code> para <code>completada</code> dentro de <code>TarjetaTarea</code></li>
+      <li><code>onClick</code> alterna el valor con <code>setCompletada(!completada)</code></li>
+      <li>Cada tarjeta tiene su propia "cajita" de estado, independiente de las demás</li>
+    </ul>
+    <pre><code>function TarjetaTarea({ texto }: { texto: string }) {
+  const [completada, setCompletada] = useState(false);
+
+  return (
+    &lt;div onClick={() => setCompletada(!completada)}&gt;
+      &lt;span style={{ textDecoration: completada ? "line-through" : "none" }}&gt;
+        {texto}
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo en vivo: Contador y TarjetaTarea completable</h2>
+    <ol>
+      <li>Crear <code>Contador.tsx</code> con <code>useState(0)</code> y botón de sumar</li>
+      <li>Provocar el error de <code>onClick={sumar()}</code> y corregirlo</li>
+      <li>Agregar <code>useState(false)</code> a <code>TarjetaTarea</code> para completar tareas</li>
+      <li>Mostrar varias tarjetas, cada una independiente</li>
+    </ol>
+    <div class="visual-note">Editor + navegador visibles a la vez. Cerrar preguntando por qué el Footer no se actualiza solo todavía (gancho para próximas lecciones).</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Tu primer contador</h2>
+    <ul>
+      <li><code>Contador.tsx</code> con <code>useState(0)</code></li>
+      <li>Botón que suma 1 y botón que resta 1</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Botón de "me gusta"</h2>
+    <ul>
+      <li>Estado <code>meGusta</code> (booleano) y <code>cantidadLikes</code> (número)</li>
+      <li>El texto del botón cambia según el estado con un ternario</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Tarea completable</h2>
+    <ul>
+      <li><code>TarjetaTarea</code> con <code>useState(false)</code> para <code>completada</code></li>
+      <li>Clic alterna el estado y tacha el texto</li>
+      <li>Probar con las 3 tarjetas del Módulo 02, cada una independiente</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Contador con paso configurable</h2>
+    <ul>
+      <li>Agregar estado <code>paso</code> (entre 1 y 5)</li>
+      <li>El botón "Sumar" ahora suma <code>paso</code>, no siempre 1</li>
+    </ul>
+    <div class="visual-note">Solo para quienes lleguen.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Un hook se llama adentro del componente, al principio de la función</li>
+      <li>✅ <code>useState</code> devuelve <code>[valor, setValor]</code></li>
+      <li>✅ Llamar a <code>set...</code> dispara un re-render; nunca mutar el estado directamente</li>
+      <li>✅ Eventos en camelCase, con función flecha para no ejecutar antes de tiempo</li>
+      <li>✅ Cada instancia de un componente tiene su propio estado independiente</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 02 — Renderizado condicional</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","2 min","5 min","5 min","5 min","5 min","12 min","8 min","10 min","12 min","10 min","2 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy los componentes \"cobran vida\" — es el primer día de interactividad real del curso.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Remarcar la convención de nombres [valor, setValor].",
+    "Conectar con la idea de \"declarativo\" de la Lección 01 del curso.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Cerrar preguntando por qué el Footer no se actualiza solo todavía (gancho para próximas lecciones).",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Recordar que es solo para quienes lleguen.",
+    "Ninguno adicional.",
+    "Conectar con la pregunta abierta sobre el Footer."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

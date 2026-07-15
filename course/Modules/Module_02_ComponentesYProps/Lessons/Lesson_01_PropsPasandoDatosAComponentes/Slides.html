@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Props: pasando datos a un componente — Lección 01</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+  .code-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .code-row pre { flex: 1; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Props: pasando datos a un componente</h1>
+    <div class="subtitle">Módulo 02 — Componentes y Props · Lección 01</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Crear un componente funcional que devuelve JSX</li>
+      <li>Combinar JavaScript y marcado con <code>{ }</code></li>
+      <li>Usar <code>className</code>, fragmentos y reglas básicas de JSX</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder crear componentes que reciben datos desde afuera mediante props, tipadas con TypeScript."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El molde y el relleno</h2>
+    <ul>
+      <li>Un componente es como un molde: la forma es siempre igual, el relleno puede cambiar</li>
+      <li>Hasta ahora, el relleno estaba "pegado" adentro del componente</li>
+      <li>Las props son la forma de pasar el relleno desde afuera</li>
+    </ul>
+    <div class="visual-note">Ilustración de un molde de alfajores con distintos rellenos entrando desde afuera.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Un componente es una función, las props son sus argumentos</h2>
+    <pre><code>function Saludo(props) {
+  return &lt;h1&gt;Hola, {props.nombre}!&lt;/h1&gt;;
+}
+
+&lt;Saludo nombre="Valentina" /&gt;
+&lt;Saludo nombre="Tomás" /&gt;</code></pre>
+    <ul>
+      <li>Cada uso de <code>&lt;Saludo /&gt;</code> puede tener un valor distinto</li>
+    </ul>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Destructuring de props</h2>
+    <pre><code>function Saludo({ nombre }) {
+  return &lt;h1&gt;Hola, {nombre}!&lt;/h1&gt;;
+}</code></pre>
+    <ul>
+      <li>Misma idea, forma más corta y más clara</li>
+      <li>Es la forma que vamos a usar de acá en adelante</li>
+    </ul>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Tipando props con TypeScript</h2>
+    <pre><code>interface SaludoProps {
+  nombre: string;
+}
+
+function Saludo({ nombre }: SaludoProps) {
+  return &lt;h1&gt;Hola, {nombre}!&lt;/h1&gt;;
+}</code></pre>
+    <ul>
+      <li>Si pasamos <code>nombre={42}</code>, TypeScript avisa antes de correr la app</li>
+    </ul>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Props opcionales y otros tipos</h2>
+    <pre><code>interface TarjetaProductoProps {
+  nombre: string;
+  precio: number;
+  enOferta?: boolean;
+}</code></pre>
+    <ul>
+      <li>Las props pueden ser string, number, boolean, objetos o funciones</li>
+      <li><code>?</code> marca una prop como opcional</li>
+    </ul>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Las props no se modifican</h2>
+    <ul>
+      <li>Las props viajan en un solo sentido: de afuera hacia adentro</li>
+      <li>Un componente no debería "editar" sus propias props</li>
+      <li>Este flujo de una sola dirección es central en React</li>
+    </ul>
+    <div class="visual-note">Diagrama de flecha de un solo sentido, de un componente padre hacia un componente hijo.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Demo en vivo: haciendo reutilizable a TarjetaPerfil</h2>
+    <ol>
+      <li>Ver la versión actual de <code>TarjetaPerfil</code> con datos fijos</li>
+      <li>Refactorizarla para recibir <code>nombre</code>, <code>descripcion</code>, <code>imagenUrl</code> como props</li>
+      <li>Usarla dos veces en <code>App.tsx</code> con datos distintos</li>
+      <li>Provocar un error de tipos a propósito y ver cómo lo marca TypeScript</li>
+      <li>Agregar una prop opcional <code>esFavorito?: boolean</code></li>
+    </ol>
+    <div class="visual-note">Código de TarjetaPerfil.tsx y App.tsx lado a lado.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Saludo con props</h2>
+    <ul>
+      <li>Creá <code>Saludo.tsx</code> con prop <code>nombre: string</code></li>
+      <li>Usalo tres veces con tres nombres distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — TarjetaProducto</h2>
+    <ul>
+      <li>Creá <code>TarjetaProducto.tsx</code> con <code>nombre: string</code>, <code>precio: number</code>, <code>stock: number</code></li>
+      <li>Usalo con al menos dos productos distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Refactorizando TarjetaPerfil</h2>
+    <ul>
+      <li>Convertí tu <code>TarjetaPerfil</code> del Módulo 01 para que reciba props</li>
+      <li>Usala al menos tres veces con datos distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Prop opcional y prop objeto</h2>
+    <ul>
+      <li>Agregá <code>enOferta?: boolean</code> a <code>TarjetaProducto</code></li>
+      <li>Creá una versión que reciba un objeto <code>producto</code> en vez de props sueltas</li>
+    </ul>
+    <div class="visual-note">Comparar producto.nombre vs nombre suelto es el objetivo de aprendizaje del desafío.</div>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Las props pasan datos a un componente desde afuera</li>
+      <li>✅ Se leen con destructuring: <code>{ prop1, prop2 }</code></li>
+      <li>✅ Se tipan con una <code>interface</code> de TypeScript</li>
+      <li>✅ Pueden ser opcionales (<code>?</code>) y de cualquier tipo</li>
+      <li>✅ Las props no se modifican — viajan en un solo sentido</li>
+    </ul>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 02 — Composición de componentes</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 16</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","4 min","3 min","5 min","3 min","3 min","10 min","10 min","10 min","15 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Retomar la TarjetaPerfil de la clase pasada y adelantar que hoy la vamos a hacer reutilizable de verdad.",
+    "Recordar el problema con el que cerramos la clase pasada: TarjetaPerfil funciona, pero solo sirve para una persona.",
+    "Ninguno adicional.",
+    "Usar esta analogía durante toda la clase — va a ser el ancla mental del día.",
+    "Remarcar que props es simplemente un objeto, como cualquier objeto que ya vieron en JS.",
+    "Preguntar si recuerdan destructuring de objetos en JS puro — conectar con eso directamente.",
+    "Esta es la primera vez que TypeScript \"hace algo\" útil de verdad para ellos — remarcarlo.",
+    "Aclarar que el uso de enOferta con && se retoma recién en el próximo módulo — no frenar ahí.",
+    "Adelantar (sin resolver) que esta idea se vuelve más importante cuando aparezca el estado, en el próximo módulo.",
+    "Detenerse especialmente en el paso 4 — es el momento clave de la clase.",
+    "Circular verificando que todos definan la interface antes de la función.",
+    "Recordar que precio y stock se tipan como number, no string.",
+    "Es el ejercicio más importante del día — dar tiempo suficiente antes de pasar al desafío.",
+    "Aclarar que comparar producto.nombre vs nombre suelto es el objetivo de aprendizaje del desafío.",
+    "Ninguno adicional.",
+    "Adelantar que props + composición van a ser la base de la TODO List visual en la Lección 03."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

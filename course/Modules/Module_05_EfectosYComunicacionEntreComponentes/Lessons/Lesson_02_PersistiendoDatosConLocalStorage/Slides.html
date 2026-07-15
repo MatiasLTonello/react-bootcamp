@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Persistiendo datos con localStorage — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Persistiendo datos con localStorage</h1>
+    <div class="subtitle">Módulo 05 — Efectos y Comunicación entre Componentes · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>useEffect: sincronizar el componente con algo externo</li>
+      <li>Array de dependencias: cuándo se re-ejecuta el efecto</li>
+      <li>Cleanup: frenar lo que el efecto arrancó</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección tu TODO List va a guardar las tareas en localStorage y recuperarlas al recargar la página."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema — F5 y las tareas desaparecen</h2>
+    <ul>
+      <li>El estado de useState vive solo en memoria del navegador</li>
+      <li>Al recargar la página, React arranca desde cero</li>
+      <li>Necesitamos algo que persista entre recargas: localStorage</li>
+    </ul>
+    <div class="visual-note">Pedir que alguien pruebe esto ahora mismo en su propia TODO List para sentir el problema.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>localStorage solo guarda strings</h2>
+    <ul>
+      <li><code>JSON.stringify(tareas)</code> para guardar un array/objeto como texto</li>
+      <li><code>JSON.parse(texto)</code> para recuperarlo como array/objeto</li>
+      <li><code>localStorage.getItem</code> devuelve <code>null</code> si no hay nada guardado</li>
+    </ul>
+    <pre><code>localStorage.setItem("tareas", JSON.stringify(tareas));
+
+const texto = localStorage.getItem("tareas");
+const tareas = texto ? JSON.parse(texto) : [];</code></pre>
+    <div class="visual-note">Recordarles que esto ya lo vieron en JS puro — hoy solo lo combinamos con React.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Guardar automáticamente con useEffect</h2>
+    <ul>
+      <li><code>useEffect(() =&gt; { localStorage.setItem(...) }, [tareas])</code></li>
+      <li>Cualquier cambio en <code>tareas</code> dispara el guardado, sin acordarnos a mano</li>
+      <li>Misma idea de "sincronizar" de la clase pasada, aplicada al TP</li>
+    </ul>
+    <pre><code>useEffect(() => {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}, [tareas]);</code></pre>
+    <div class="visual-note">Conectar con la Lección 01: esto es exactamente el mismo patrón que actualizar document.title.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Leer al montar — useState con función inicializadora</h2>
+    <ul>
+      <li><code>useState(leerTareasGuardadas)</code> — se ejecuta una sola vez, al montar</li>
+      <li>Evita el parpadeo de mostrar "lista vacía" antes de los datos reales</li>
+      <li>Alternativa (con parpadeo): leer en un useEffect con array vacío</li>
+    </ul>
+    <pre><code>function leerTareasGuardadas() {
+  const texto = localStorage.getItem("tareas");
+  return texto ? JSON.parse(texto) : [];
+}
+
+const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</code></pre>
+    <div class="visual-note">Remarcar la diferencia: pasar la función sin ejecutarla (sin paréntesis).</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo en vivo: Persistiendo la TODO List real</h2>
+    <ul>
+      <li>1. Mostrar el bug del F5 en la TODO List del TP</li>
+      <li>2. Agregar <code>leerTareasGuardadas</code> + <code>useState</code> inicializador</li>
+      <li>3. Agregar el useEffect de guardado con <code>[tareas]</code></li>
+      <li>4. Recargar la página y confirmar que persiste</li>
+      <li>5. Abrir DevTools → Application → Local Storage para ver el JSON guardado</li>
+    </ul>
+    <div class="visual-note">Marcar y celebrar el momento en que recargan y las tareas siguen ahí — es el punto más satisfactorio de la clase.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Persistir un contador</h2>
+    <ul>
+      <li>Starter: <code>Contador.tsx</code> con botón +1</li>
+      <li>Guardá el valor en localStorage y recuperalo al recargar</li>
+    </ul>
+    <div class="visual-note">Este ejercicio aísla el patrón antes de aplicarlo al TP, que es más grande.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 2 — Persistiendo la TODO List</h2>
+    <ul>
+      <li>Sobre tu propio proyecto del TP: aplicá el patrón visto en la demo</li>
+      <li>Verificá agregando, completando y eliminando tareas, y recargando</li>
+    </ul>
+    <div class="visual-note">Circular revisando la pestaña de Local Storage de cada alumno para confirmar que el formato es correcto.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Persistir una preferencia</h2>
+    <ul>
+      <li>Agregá un filtro "Solo pendientes / Todas"</li>
+      <li>Guardalo en localStorage con su propia clave, independiente de las tareas</li>
+    </ul>
+    <div class="visual-note">Reforzar que cada clave de localStorage es independiente — no hay que mezclar tareas y preferencias en la misma clave.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Vaciar todo</h2>
+    <ul>
+      <li>Botón que borra todas las tareas del estado y de localStorage</li>
+      <li>¿Alcanza con <code>setTareas([])</code>? Probalo y confirmá mirando Local Storage</li>
+    </ul>
+    <div class="visual-note">El objetivo es que descubran que setTareas([]) sí dispara el useEffect y actualiza localStorage solo, sin pasos extra.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ El estado de useState se pierde al recargar la página</li>
+      <li>✅ localStorage guarda strings: JSON.stringify para guardar, JSON.parse para leer</li>
+      <li>✅ useEffect con [tareas] guarda automáticamente en cada cambio</li>
+      <li>✅ useState con función inicializadora lee los datos guardados sin parpadeo</li>
+      <li>✅ La TODO List ya se comporta como una app real</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 03 — Prop drilling: el dolor de pasar props</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 14</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","3 min","4 min","5 min","12 min","8 min","15 min","10 min","8 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy la TODO List del TP deja de perder las tareas al recargar la página — un cambio muy visible para ellos.",
+    "Hoy usamos exactamente esas tres ideas, pero aplicadas a un problema real del TP.",
+    "Ninguno adicional.",
+    "Pedir que alguien pruebe esto ahora mismo en su propia TODO List para sentir el problema.",
+    "Recordarles que esto ya lo vieron en JS puro — hoy solo lo combinamos con React.",
+    "Conectar con la Lección 01: esto es exactamente el mismo patrón que actualizar document.title.",
+    "Remarcar la diferencia: pasar la función sin ejecutarla (sin paréntesis).",
+    "Marcar y celebrar el momento en que recargan y las tareas siguen ahí — es el punto más satisfactorio de la clase.",
+    "Este ejercicio aísla el patrón antes de aplicarlo al TP, que es más grande.",
+    "Circular revisando la pestaña de Local Storage de cada alumno para confirmar que el formato es correcto.",
+    "Reforzar que cada clave de localStorage es independiente — no hay que mezclar tareas y preferencias en la misma clave.",
+    "El objetivo es que descubran que setTareas([]) sí dispara el useEffect y actualiza localStorage solo, sin pasos extra.",
+    "Ninguno adicional.",
+    "Anticipar que van a \"sufrir\" un poco el problema antes de resolverlo con useContext en el Módulo 06."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

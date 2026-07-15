@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Construyendo el núcleo de la TODO List — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Construyendo el núcleo de la TODO List</h1>
+    <div class="subtitle">Módulo 09 — Proyecto Final: TODO List · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que dejamos listo la clase pasada</h2>
+    <ul>
+      <li>Requisitos funcionales definidos</li>
+      <li>Árbol de componentes con esqueletos vacíos</li>
+      <li>Repositorio de GitHub con la estructura inicial</li>
+    </ul>
+    <div class="visual-note">Hoy llenamos esas casillas con lógica real, empezando por el contexto.</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder agregar, completar y eliminar tareas de punta a punta en tu TODO List."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El estado central en el contexto</h2>
+    <pre><code>const [tareas, setTareas] = useState&lt;Tarea[]&gt;([]);</code></pre>
+    <ul>
+      <li>Vive en <code>TareasProvider</code>, no en un componente puntual</li>
+      <li>Se expone a través de un custom hook: <code>useTareas()</code></li>
+    </ul>
+    <div class="visual-note">Conectar con el Módulo 07: esto es un custom hook aplicado en un caso real.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Agregar, completar y eliminar sin mutar</h2>
+    <pre><code>setTareas(prev => [...prev, nuevaTarea]);        // agregar
+setTareas(prev => prev.map(t =>
+  t.id === id ? { ...t, completada: !t.completada } : t
+));                                                // completar
+setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
+    <div class="visual-note">Remarcar: ninguna mutación directa, siempre se devuelve un array nuevo.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>El formulario controlado</h2>
+    <ul>
+      <li>Estado local: el texto en edición</li>
+      <li>Al confirmar: valida que no esté vacío, llama a <code>agregarTarea</code>, limpia el input</li>
+    </ul>
+    <div class="visual-note">Es el mismo patrón del Módulo 04 — el input nunca tiene memoria propia.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Lista, tarea y contador</h2>
+    <ul>
+      <li><code>ListaTareas</code>: si no hay tareas, muestra mensaje; si hay, mapea con <code>key</code></li>
+      <li><code>Tarea</code>: checkbox, texto tachado si está completada, botón eliminar</li>
+      <li><code>ContadorPendientes</code>: se recalcula solo, nadie lo actualiza a mano</li>
+    </ul>
+    <div class="visual-note">El contador es la prueba viva de la idea declarativa de la Lección 01 del curso.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo en vivo: integrando todo</h2>
+    <ol>
+      <li>Implementar <code>TareasProvider</code> completo</li>
+      <li>Implementar <code>FormularioNuevaTarea</code></li>
+      <li>Implementar <code>ListaTareas</code> y <code>Tarea</code></li>
+      <li>Implementar <code>ContadorPendientes</code></li>
+      <li>Commit: "feat: agregar, completar y eliminar tareas con contexto"</li>
+    </ol>
+    <div class="visual-note">Ir probando en el navegador después de cada paso, no solo al final.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Completar <code>alternarCompletada</code></h2>
+    <ul>
+      <li>Starter code con la función incompleta</li>
+      <li>Completá el <code>map</code> siguiendo el patrón visto</li>
+    </ul>
+    <div class="visual-note">Verificar que devuelvan un array nuevo, no que modifiquen el original.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Validar texto vacío</h2>
+    <ul>
+      <li>Starter code de <code>FormularioNuevaTarea</code> sin validación</li>
+      <li>Agregá la validación de texto vacío o solo espacios</li>
+    </ul>
+    <div class="visual-note">Recordar <code>trim()</code> para detectar espacios en blanco.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Tu propia integración completa</h2>
+    <ul>
+      <li>Implementá los 5 componentes en tu propio proyecto</li>
+      <li>Probá: agregar, completar, eliminar, revisar el contador</li>
+      <li>Hacé un commit cuando funcione</li>
+    </ul>
+    <div class="visual-note">Circular activamente — este es el ejercicio más largo y más importante de la lección.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Editar una tarea</h2>
+    <ul>
+      <li>Función <code>editarTarea(id, nuevoTexto)</code> en el contexto</li>
+      <li>Doble click sobre el texto → input editable</li>
+    </ul>
+    <div class="visual-note">Aclarar que no hay que resolverlo con <code>useRef</code> necesariamente — puede ser con <code>useState</code> simple.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ El estado central vive en el contexto, expuesto con un custom hook</li>
+      <li>✅ Las funciones de actualización nunca mutan el array anterior</li>
+      <li>✅ El formulario mantiene su propio estado local hasta confirmar</li>
+      <li>✅ Componentes como el contador se recalculan solos, sin actualización manual</li>
+      <li>✅ Integrar varias piezas exige el mismo patrón que ya conocen, aplicado en conjunto</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 03 — Integrando contexto y hooks avanzados</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 14</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","4 min","5 min","4 min","5 min","18 min","8 min","6 min","30 min","15 min (solo para quienes lleguen)","2 min","1 min"];
+  const talkingPoints = [
+    "Hoy las casillas vacías de la lección anterior empiezan a funcionar de verdad.",
+    "Hoy llenamos esas casillas con lógica real, empezando por el contexto.",
+    "Ninguno adicional.",
+    "Conectar con el Módulo 07: esto es un custom hook aplicado en un caso real.",
+    "Remarcar: ninguna mutación directa, siempre se devuelve un array nuevo.",
+    "Es el mismo patrón del Módulo 04 — el input nunca tiene memoria propia.",
+    "El contador es la prueba viva de la idea declarativa de la Lección 01 del curso.",
+    "Ir probando en el navegador después de cada paso, no solo al final.",
+    "Verificar que devuelvan un array nuevo, no que modifiquen el original.",
+    "Recordar trim() para detectar espacios en blanco.",
+    "Circular activamente — este es el ejercicio más largo y más importante de la lección.",
+    "Aclarar que no hay que resolverlo con useRef necesariamente — puede ser con useState simple.",
+    "Ninguno adicional.",
+    "El núcleo de hoy queda estable — ahora se le suma funcionalidad encima."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

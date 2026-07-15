@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Formularios y el evento submit — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Formularios y el evento submit</h1>
+    <div class="subtitle">Módulo 04 — Formularios · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Input controlado por <code>useState</code>, con <code>value</code> y <code>onChange</code></li>
+      <li>Vista previa en tiempo real de lo que escribe el usuario</li>
+      <li>Un input <code>nuevaTarea</code> ya conectado en <code>App.tsx</code>, todavía sin usarse</li>
+    </ul>
+    <div class="visual-note">Repasar el "círculo" del input controlado antes de sumar el formulario completo.</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder armar un formulario con varios campos y usarlo para agregar una tarea real a la TODO List."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El &lt;form&gt; y onSubmit</h2>
+    <ul>
+      <li><code>&lt;form onSubmit={...}&gt;</code> reemplaza el manejo manual del botón</li>
+      <li>Se dispara al tocar "submit" o al apretar Enter en cualquier campo</li>
+      <li>Cubre los dos casos con una sola función</li>
+    </ul>
+    <div class="visual-note">Snippet del formulario simple con onSubmit.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>preventDefault — frenar la recarga</h2>
+    <ul>
+      <li>Por defecto, un <code>&lt;form&gt;</code> recarga la página al enviarse</li>
+      <li><code>e.preventDefault()</code> evita ese comportamiento heredado de la web "de servidor"</li>
+      <li>Casi siempre es la primera línea del manejador de <code>onSubmit</code></li>
+    </ul>
+    <div class="visual-note">Antes/después: página recargándose vs. quedándose quieta.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Varios campos controlados juntos</h2>
+    <ul>
+      <li>Cada campo tiene su propio estado y su propio <code>value</code>/<code>onChange</code></li>
+      <li>Un <code>&lt;select&gt;</code> también es controlado, igual que un <code>&lt;input&gt;</code></li>
+      <li>Un checkbox usa <code>checked</code>/<code>onChange</code> en vez de <code>value</code>/<code>onChange</code></li>
+    </ul>
+    <div class="visual-note">Snippet del formulario con input de texto + select de prioridad.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Limpiar el formulario y validar</h2>
+    <ul>
+      <li>Después de usar los datos, resetear los estados a su valor inicial</li>
+      <li>Validación simple con <code>.trim()</code> para evitar tareas vacías</li>
+      <li>No hace falta tocar el DOM — son campos controlados</li>
+    </ul>
+    <div class="visual-note"><pre><code>if (texto.trim() === "") return;</code></pre></div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Agregando una tarea real al array</h2>
+    <ul>
+      <li>Crear un objeto <code>Tarea</code> nuevo con <code>id</code>, <code>texto</code>, <code>prioridad</code>, <code>completada: false</code></li>
+      <li><code>setTareas([...tareas, tarea])</code> — nunca modificar el array original</li>
+      <li><code>ListaDeTareas</code> recibe el array actualizado por props y <code>.map()</code> dibuja sola</li>
+    </ul>
+    <div class="visual-note">Usar la frase ancla: "la lista crece sola, nosotros solo describimos cómo se arma una tarea nueva."</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo: Cerrando el círculo en la TODO List</h2>
+    <ul>
+      <li>1. Formulario simple sin <code>preventDefault</code> — se recarga la página</li>
+      <li>2. Se agrega <code>preventDefault</code> — ya no se recarga</li>
+      <li>3. Se envuelve el input de <code>nuevaTarea</code> en un <code>&lt;form&gt;</code>, se agrega <code>&lt;select&gt;</code> de prioridad</li>
+      <li>4. Se escribe <code>manejarEnvio</code>: validación, creación de la tarea, spread, reseteo de campos</li>
+      <li>5. Se agregan varias tareas en vivo con distintas prioridades</li>
+    </ul>
+    <div class="visual-note">Editor de código en vivo, proyecto de la TODO List.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Formulario de suscripción</h2>
+    <ul>
+      <li>Componente <code>FormularioSuscripcion.tsx</code> con input <code>email</code> y <code>onSubmit</code></li>
+      <li>Al enviar, mostrar mensaje de éxito en vez del formulario</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Formulario con checkbox</h2>
+    <ul>
+      <li>Componente <code>FormularioDeContacto.tsx</code> con <code>nombre</code> y checkbox <code>aceptaTerminos</code></li>
+      <li>Botón "Enviar" deshabilitado hasta aceptar términos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Agregar tareas reales a la TODO List</h2>
+    <ul>
+      <li>Envolver el input de <code>nuevaTarea</code> en un <code>&lt;form&gt;</code>, agregar <code>&lt;select&gt;</code> de prioridad</li>
+      <li>Escribir <code>manejarEnvio</code> completo: validar, crear tarea, agregar al array, limpiar campos</li>
+    </ul>
+    <div class="visual-note">Este es el ejercicio central del módulo — dar tiempo extra si hace falta.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Evitar tareas duplicadas</h2>
+    <ul>
+      <li>Chequear con <code>.some()</code> si ya existe una tarea con el mismo texto</li>
+      <li>Mostrar un mensaje de aviso en vez de agregarla</li>
+    </ul>
+    <div class="visual-note">Aclarar que combina formularios, arrays y renderizado condicional juntos.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ <code>onSubmit</code> maneja el envío del formulario, sea por botón o por Enter</li>
+      <li>✅ <code>preventDefault</code> evita la recarga de página por defecto del navegador</li>
+      <li>✅ Varios campos controlados pueden convivir en el mismo formulario</li>
+      <li>✅ Después de usar los datos, se resetean los estados para limpiar el formulario</li>
+      <li>✅ Para agregar a un array de estado, se usa spread: <code>setTareas([...tareas, nueva])</code></li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 05 — Efectos y Comunicación entre Componentes</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","3 min","4 min","3 min","4 min","12 min","8 min","8 min","15 min","10 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy la TODO List deja de tener datos fijos: va a crecer con lo que el usuario escribe.",
+    "Repasar el \"círculo\" del input controlado antes de sumar el formulario completo.",
+    "Ninguno adicional.",
+    "Preguntar: ¿alguien probó qué pasa si aprietan Enter en vez de tocar el botón?.",
+    "Mostrar en vivo (o recordar la demo) el efecto de la recarga sin preventDefault.",
+    "Señalar el uso de as para convertir el string del select al tipo \"alta\" | \"media\" | \"baja\".",
+    "Aclarar que esto no es \"validación avanzada\" — es un if común, aplicado a formularios.",
+    "Usar la frase ancla: \"la lista crece sola, nosotros solo describimos cómo se arma una tarea nueva.\"",
+    "Cerrar con: \"hoy la TODO List dejó de tener datos fijos en el código.\"",
+    "Recordar que pueden usar renderizado condicional para alternar formulario/mensaje.",
+    "Señalar la diferencia entre checked y value para el checkbox.",
+    "Este es el ejercicio central del módulo — dar tiempo extra si hace falta.",
+    "Aclarar que combina formularios, arrays y renderizado condicional juntos.",
+    "Ninguno adicional.",
+    "La TODO List ya tiene su ciclo completo — ahora falta que persista los datos y que el estado se comparta mejor entre componentes."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

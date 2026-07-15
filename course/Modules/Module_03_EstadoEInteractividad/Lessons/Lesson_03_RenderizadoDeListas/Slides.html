@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Renderizado de listas — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .code-row {
+    display: flex;
+    gap: 1rem;
+  }
+  .code-row > div { flex: 1; }
+  .code-row .label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Renderizado de listas</h1>
+    <div class="subtitle">Módulo 03 — Estado e Interactividad · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya tenemos</h2>
+    <ul>
+      <li><code>useState</code> + eventos → interactividad (Lección 01)</li>
+      <li>Renderizado condicional → mostrar/ocultar según el estado (Lección 02)</li>
+      <li>Falta: generar las tarjetas automáticamente en vez de escribirlas una por una</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder guardar un array en estado y generar un componente por cada elemento con <code>.map()</code>, agregando y eliminando correctamente."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Un array como estado</h2>
+    <ul>
+      <li><code>useState&lt;Tarea[]&gt;([...])</code></li>
+      <li><code>interface Tarea { id, texto, prioridad, completada }</code></li>
+      <li>Cada tarea necesita un <code>id</code> único</li>
+    </ul>
+    <pre><code>interface Tarea {
+  id: number;
+  texto: string;
+  prioridad: "alta" | "media" | "baja";
+  completada: boolean;
+}
+
+const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
+  { id: 1, texto: "Aprender useState", prioridad: "alta", completada: false },
+  { id: 2, texto: "Practicar .map()", prioridad: "media", completada: false },
+]);</code></pre>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Generando componentes con <code>.map()</code></h2>
+    <ul>
+      <li><code>tareas.map((tarea) =&gt; &lt;Tarea key={tarea.id} ... /&gt;)</code></li>
+      <li>El resultado de <code>.map()</code> es un array de JSX — React lo dibuja igual que uno solo</li>
+    </ul>
+    <pre><code>function ListaDeTareas({ tareas }: { tareas: Tarea[] }) {
+  return (
+    &lt;ul&gt;
+      {tareas.map((tarea) => (
+        &lt;TarjetaTarea key={tarea.id} texto={tarea.texto} completada={tarea.completada} /&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>La prop <code>key</code></h2>
+    <ul>
+      <li>Cada elemento de una lista necesita una <code>key</code> única y estable</li>
+      <li>Usar el <code>id</code> de los datos, no el índice de posición</li>
+      <li>Sin <code>key</code>, o con índice, pueden aparecer bugs sutiles al eliminar/reordenar</li>
+    </ul>
+    <div class="visual-note">Consola de navegador mostrando el warning de "unique key prop".</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Agregar sin mutar — spread</h2>
+    <ul>
+      <li>❌ <code>tareas.push(nuevaTarea)</code> — muta el array, React no se entera</li>
+      <li>✅ <code>setTareas([...tareas, nuevaTarea])</code> — array nuevo</li>
+      <li>Por ahora: texto autogenerado (<code>Tarea nueva #N</code>), inputs reales vienen en el Módulo 04</li>
+    </ul>
+    <pre><code>function agregarTarea() {
+  const nuevaTarea: Tarea = {
+    id: Date.now(),
+    texto: `Tarea nueva #${tareas.length + 1}`,
+    prioridad: "media",
+    completada: false,
+  };
+  setTareas([...tareas, nuevaTarea]);
+}</code></pre>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Eliminar con <code>.filter()</code> y actualizar con <code>.map()</code></h2>
+    <ul>
+      <li><code>setTareas(tareas.filter((t) => t.id !== id))</code> — elimina un elemento</li>
+      <li><code>setTareas(tareas.map((t) => t.id === id ? {...t, completada: !t.completada} : t))</code> — actualiza uno solo</li>
+      <li>Spread de objetos (<code>{...tarea, ...}</code>) para copiar y sobrescribir solo lo necesario</li>
+    </ul>
+    <div class="code-row">
+      <div>
+        <div class="label">eliminarTarea</div>
+        <pre><code>function eliminarTarea(id: number) {
+  setTareas(tareas.filter((t) => t.id !== id));
+}</code></pre>
+      </div>
+      <div>
+        <div class="label">alternarCompletada</div>
+        <pre><code>function alternarCompletada(id: number) {
+  setTareas(
+    tareas.map((t) =>
+      t.id === id ? { ...t, completada: !t.completada } : t
+    )
+  );
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo en vivo: TODO List dinámica</h2>
+    <ol>
+      <li>Migrar las 3 tareas fijas a un array en estado con <code>interface Tarea</code></li>
+      <li>Generar tarjetas con <code>.map()</code> y <code>key={tarea.id}</code></li>
+      <li>Sacar el <code>key</code> a propósito y mostrar el warning</li>
+      <li>Botón "Agregar tarea" con spread</li>
+      <li>Botón "Eliminar" con <code>.filter()</code></li>
+      <li>Ver el mensaje de "lista vacía" aparecer al eliminar todo</li>
+    </ol>
+    <div class="visual-note">Editor + navegador visibles a la vez. Este es el cierre del módulo — remarcar que las tres lecciones se juntan en un solo resultado funcionando.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Lista de nombres</h2>
+    <ul>
+      <li>Estado <code>nombres: string[]</code></li>
+      <li><code>.map()</code> para generar <code>&lt;li&gt;</code> dentro de un <code>&lt;ul&gt;</code></li>
+      <li>No olvidar el <code>key</code></li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Agregar y eliminar nombres</h2>
+    <ul>
+      <li>Botón "Agregar nombre" con spread</li>
+      <li>Botón "Eliminar" por nombre con <code>.filter()</code></li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — TODO List dinámica completa</h2>
+    <ul>
+      <li>Array de <code>Tarea</code> en estado, generado con <code>.map()</code> y <code>key={tarea.id}</code></li>
+      <li>Botón "Agregar tarea", botón "Eliminar" por tarjeta, completar actualizando el array</li>
+      <li>Mensaje de "¡No tenés tareas!" cuando el array está vacío</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Filtro de tareas</h2>
+    <ul>
+      <li>Botones "Todas" / "Pendientes" / "Completadas"</li>
+      <li>Estado <code>filtro</code> + <code>.filter()</code> adicional antes del <code>.map()</code></li>
+    </ul>
+    <div class="visual-note">Solo para quienes lleguen.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Un array se guarda directamente en <code>useState</code>, y <code>.map()</code> genera un componente por elemento</li>
+      <li>✅ Cada elemento necesita <code>key</code> única y estable (id, no índice)</li>
+      <li>✅ Nunca mutar el array de estado: spread para agregar, <code>.filter()</code> para eliminar, <code>.map()</code> para actualizar</li>
+      <li>✅ La TODO List ya agrega, elimina y completa tareas de verdad</li>
+      <li>✅ Estado + eventos + condicionales + listas, todo trabajando junto</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Cierre del Módulo 03</h1>
+    <div class="subtitle">Módulo 04 — Formularios: inputs controlados para escribir el texto de cada tarea</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","4 min","4 min","5 min","5 min","6 min","15 min","8 min","10 min","18 min","12 min","2 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy la TODO List deja de tener tareas \"escritas a mano\" y empieza a comportarse como una app real.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Este es el cierre del módulo — remarcar que las tres lecciones se juntan en un solo resultado funcionando.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Recordar que es solo para quienes lleguen.",
+    "Ninguno adicional.",
+    "Conectar con el texto autogenerado de hoy — el próximo módulo resuelve exactamente esa limitación."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pulido y entrega del proyecto — Lección 04</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .compare {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+  .compare > div {
+    flex: 1;
+    font-size: 1.3rem;
+    line-height: 1.6;
+  }
+  .compare h3 { color: var(--primary); margin-bottom: 0.5rem; }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Pulido y entrega del proyecto</h1>
+    <div class="subtitle">Módulo 09 — Proyecto Final: TODO List · Lección 04 — Última lección del curso</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya construyeron</h2>
+    <ul>
+      <li>Agregar, completar, eliminar y filtrar tareas</li>
+      <li>Persistencia en localStorage</li>
+      <li>useRef y useMemo aplicados con criterio</li>
+    </ul>
+    <div class="visual-note">Prácticamente todas las herramientas del curso trabajando juntas en un solo proyecto.</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder revisar tu proyecto con criterio de buenas prácticas y completar la entrega final vía GitHub."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Funciona vs. está bien hecho</h2>
+    <div class="compare">
+      <div>
+        <h3>Funciona</h3>
+        <ul>
+          <li>Cumple los requisitos</li>
+          <li>Corre sin errores visibles</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Está bien hecho</h3>
+        <ul>
+          <li>Nombres claros</li>
+          <li>Sin código repetido</li>
+          <li>Casos límite probados</li>
+          <li>Historial de commits legible</li>
+        </ul>
+      </div>
+    </div>
+    <div class="visual-note">Esta distinción es el eje de toda la lección.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Revisar nombres</h2>
+    <ul>
+      <li>¿El nombre explica qué hace sin leer el código de adentro?</li>
+      <li>Evitar <code>data</code>, <code>item</code>, <code>x</code> cuando hay un nombre más específico disponible</li>
+    </ul>
+    <div class="visual-note">Conectar con las buenas prácticas del Módulo 08.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Código repetido</h2>
+    <pre><code>// Antes: la misma lógica en dos lugares
+const pendientes = tareas.filter(t => !t.completada).length;
+const hayPendientes = tareas.some(t => !t.completada);
+
+// Después: una sola fuente de verdad
+const pendientes = tareas.filter(t => !t.completada).length;
+const hayPendientes = pendientes > 0;</code></pre>
+    <div class="visual-note">El criterio es lógica de negocio repetida, no coincidencia visual.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Casos límite a probar</h2>
+    <ul>
+      <li>Texto vacío o solo espacios</li>
+      <li>Lista completamente vacía</li>
+      <li>Filtro sin resultados</li>
+      <li>Recarga de página</li>
+    </ul>
+    <div class="visual-note">Probar esto antes de dar el proyecto por cerrado ahorra sorpresas después.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Historial de commits y README</h2>
+    <ul>
+      <li>Mensajes claros: <code>"feat: agregar filtros de tareas"</code> en vez de <code>"cambios"</code></li>
+      <li><code>.gitignore</code> correcto (sin <code>node_modules/</code>)</li>
+      <li>README breve: qué es, funcionalidades, cómo correrlo</li>
+    </ul>
+    <div class="visual-note">El README es la carta de presentación del proyecto para cualquiera que lo abra por primera vez.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo en vivo: revisión completa</h2>
+    <ol>
+      <li>Repasar nombres y justificar cada uno</li>
+      <li>Refactorizar un código repetido preparado de antemano</li>
+      <li>Probar los casos límite uno por uno</li>
+      <li>Escribir el README en vivo</li>
+      <li>Clonar el propio repo en carpeta nueva y correrlo desde cero</li>
+      <li>Commit final: "docs: agregar README y pulido final del proyecto"</li>
+    </ol>
+    <div class="visual-note">El momento de clonar en limpio es la prueba real de que la entrega está completa.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Mejorar nombres</h2>
+    <ul>
+      <li>Fragmento de código con nombres confusos (<code>d</code>, <code>flag</code>, <code>datos2</code>)</li>
+      <li>Proponé un nombre mejor para cada uno y justificá por qué</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — README propio</h2>
+    <ul>
+      <li>Escribí el README.md de tu propia TODO List</li>
+      <li>Adaptalo a tus funcionalidades reales (incluidos desafíos opcionales resueltos)</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Auditoría y pulido completo</h2>
+    <ul>
+      <li>Checklist: nombres, repetición, casos límite, consola sin errores, commits, README</li>
+      <li>Commit por cada corrección</li>
+      <li>Clonar en carpeta nueva y verificar que corre</li>
+    </ul>
+    <div class="visual-note">Circular ayudando con la verificación del clonado en limpio — suele revelar dependencias faltantes.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Mejora final a elección</h2>
+    <ul>
+      <li>Visual, funcional o de accesibilidad — a elección</li>
+      <li>Ejemplos: ordenar tareas, botón "eliminar completadas", navegación completa por teclado</li>
+    </ul>
+    <div class="visual-note">Es la oportunidad de dejar una marca personal en el TP antes de entregarlo.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ "Funciona" y "está bien hecho" son cosas relacionadas pero distintas</li>
+      <li>✅ Nombres claros y sin repetición hacen el código más fácil de mantener</li>
+      <li>✅ Probar casos límite antes de entregar evita sorpresas</li>
+      <li>✅ Un buen historial de commits y un README cuentan la historia del proyecto</li>
+      <li>✅ Clonar en limpio es la prueba final de que la entrega está completa</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Cierre del curso</h1>
+    <div class="subtitle">No hay próxima lección — este es el cierre del React Bootcamp</div>
+    <p style="max-width:60ch; font-size:1.2rem; opacity:0.95; margin-top:1rem;">De no saber qué era un componente, a entregar un proyecto propio completo.</p>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">2 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["2 min","2 min","1 min","3 min","3 min","4 min","3 min","4 min","15 min","6 min","8 min","30 min","20 min (solo para quienes lleguen)","2 min","3 min"];
+  const talkingPoints = [
+    "Marcar que es la última clase del bootcamp — hoy no se agrega funcionalidad, se pule y se entrega.",
+    "Prácticamente todas las herramientas del curso trabajando juntas en un solo proyecto.",
+    "Ninguno adicional.",
+    "Esta distinción es el eje de toda la lección.",
+    "Conectar con las buenas prácticas del Módulo 08.",
+    "El criterio es lógica de negocio repetida, no coincidencia visual.",
+    "Probar esto antes de dar el proyecto por cerrado ahorra sorpresas después.",
+    "El README es la carta de presentación del proyecto para cualquiera que lo abra por primera vez.",
+    "El momento de clonar en limpio es la prueba real de que la entrega está completa.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Circular ayudando con la verificación del clonado en limpio — suele revelar dependencias faltantes.",
+    "Es la oportunidad de dejar una marca personal en el TP antes de entregarlo.",
+    "Ninguno adicional.",
+    "Felicitar al grupo explícitamente. Remarcar que lo que sigue depende de seguir practicando y construyendo, no de una lección más."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

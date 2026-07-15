@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Integrando contexto y hooks avanzados — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Integrando contexto y hooks avanzados</h1>
+    <div class="subtitle">Módulo 09 — Proyecto Final: TODO List · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya funciona</h2>
+    <ul>
+      <li>Agregar, completar y eliminar tareas, todo integrado</li>
+      <li>Estado central en el contexto, expuesto con <code>useTareas</code></li>
+      <li>Contador que se recalcula solo</li>
+    </ul>
+    <div class="visual-note">Sobre esta base sólida vamos a sumar funcionalidad, no a rehacer nada.</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder filtrar tareas, persistirlas en localStorage, y usar useRef/useMemo donde realmente resuelven algo."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide title-slide">
+    <h1>Filtrando tareas</h1>
+    <div class="subtitle">Todas / Pendientes / Completadas</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Filtro en el contexto</h2>
+    <pre><code>const [filtro, setFiltro] = useState&lt;Filtro&gt;("todas");
+
+const tareasFiltradas = tareas.filter(t => {
+  if (filtro === "pendientes") return !t.completada;
+  if (filtro === "completadas") return t.completada;
+  return true;
+});</code></pre>
+    <div class="visual-note"><code>ListaTareas</code> usa <code>tareasFiltradas</code>; <code>ContadorPendientes</code> sigue usando <code>tareas</code> completo.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide title-slide">
+    <h1>Persistiendo con localStorage</h1>
+    <div class="subtitle">Que las tareas no se pierdan al recargar</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Leer y guardar</h2>
+    <pre><code>const [tareas, setTareas] = useState&lt;Tarea[]&gt;(() => {
+  const guardadas = localStorage.getItem("tareas");
+  return guardadas ? JSON.parse(guardadas) : [];
+});
+
+useEffect(() => {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}, [tareas]);</code></pre>
+    <div class="visual-note">La función de inicialización evita leer localStorage en cada render.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>useRef en un caso real</h2>
+    <pre><code>const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+// ...
+inputRef.current?.focus();</code></pre>
+    <ul>
+      <li>Sirve para interactuar con el DOM directamente</li>
+      <li>No es para guardar datos que afectan lo que se ve en pantalla</li>
+    </ul>
+    <div class="visual-note">Diferenciar claramente useRef de useState — cuándo corresponde cada uno.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>useMemo con honestidad</h2>
+    <pre><code>const tareasFiltradas = useMemo(() => {
+  return tareas.filter(/* ... */);
+}, [tareas, filtro]);</code></pre>
+    <ul>
+      <li>Evita recalcular en renders que no dependen de <code>tareas</code> ni <code>filtro</code></li>
+      <li>En una lista chica, el impacto real es mínimo — se usa para practicar el patrón con criterio</li>
+    </ul>
+    <div class="visual-note">Ser honestos: no todo uso de useMemo es indispensable, pero hay que saber cuándo aplicarlo bien.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Demo en vivo: sumando las tres piezas</h2>
+    <ol>
+      <li>Filtro en el contexto + componente <code>Filtros</code></li>
+      <li>Persistencia con localStorage, probar con F5 y ver DevTools</li>
+      <li>useRef para volver el foco al input</li>
+      <li>useMemo en el filtrado, con explicación honesta del impacto</li>
+      <li>Commit: "feat: agregar filtros, persistencia y mejoras con useRef/useMemo"</li>
+    </ol>
+    <div class="visual-note">El momento de recargar la página (F5) y ver que las tareas persisten suele generar buena reacción — dejarlo respirar.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Filtro de completadas</h2>
+    <ul>
+      <li>Completá la rama de "completadas" en la función de filtrado</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Persistencia</h2>
+    <ul>
+      <li>Agregá el useEffect que guarda las tareas en localStorage</li>
+      <li>La lectura inicial ya está armada en el starter code</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Integración completa</h2>
+    <ul>
+      <li>Sumá filtro, persistencia y useRef a tu propio proyecto</li>
+      <li>Verificá que conviven sin romper nada existente</li>
+      <li>Commit cuando funcione</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Contador por filtro</h2>
+    <ul>
+      <li>Mostrar cuántas tareas hay en cada categoría junto al botón de filtro</li>
+      <li>Calcular con useMemo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ El filtro vive en el contexto cuando varios componentes lo necesitan</li>
+      <li>✅ useEffect con [tareas] sincroniza automáticamente con localStorage</li>
+      <li>✅ Inicializar useState con una función evita lecturas innecesarias</li>
+      <li>✅ useRef es para el DOM; useMemo es para evitar recálculos costosos, con criterio</li>
+      <li>✅ No toda optimización es indispensable — aplicar cada hook donde realmente resuelve algo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 04 — Pulido y entrega del proyecto (última lección de todo el curso)</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 16</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","1 min","5 min","1 min","6 min","4 min","4 min","18 min","6 min","8 min","25 min","12 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Hoy la TODO List se acerca a sentirse una app real: filtros y persistencia.",
+    "Sobre esta base sólida vamos a sumar funcionalidad, no a rehacer nada.",
+    "Ninguno adicional.",
+    "El filtro es estado — y hay que decidir dónde vive, igual que en la Lección 01.",
+    "ListaTareas usa tareasFiltradas; ContadorPendientes sigue usando tareas completo.",
+    "Conectar con useEffect del Módulo 05 — el \"mundo exterior\" ahora es localStorage.",
+    "La función de inicialización evita leer localStorage en cada render.",
+    "Diferenciar claramente useRef de useState — cuándo corresponde cada uno.",
+    "Ser honestos: no todo uso de useMemo es indispensable, pero hay que saber cuándo aplicarlo bien.",
+    "El momento de recargar la página (F5) y ver que las tareas persisten suele generar buena reacción — dejarlo respirar.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "Ninguno adicional.",
+    "La app ya funciona completa — ahora toca dejarla prolija y entregarla."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

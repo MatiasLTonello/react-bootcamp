@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Composición de componentes — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Composición de componentes</h1>
+    <div class="subtitle">Módulo 02 — Componentes y Props · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Crear componentes que reciben props</li>
+      <li>Tipar props con una interface de TypeScript</li>
+      <li>Reutilizar un componente con datos distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder combinar componentes anidándolos y usar <code>children</code> para crear contenedores reutilizables."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Ya venís componiendo sin saberlo</h2>
+    <pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;Encabezado /&gt;
+      &lt;TarjetaPerfil nombre="Valentina" ... /&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <ul>
+      <li>Un componente puede usar otros componentes adentro de su JSX</li>
+      <li>Esto forma un <strong>árbol de componentes</strong></li>
+    </ul>
+    <div class="visual-note">Diagrama de árbol simple: App en la raíz, tres hijos debajo.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>La prop especial children</h2>
+    <pre><code>interface TarjetaProps {
+  children: React.ReactNode;
+}
+
+function Tarjeta({ children }: TarjetaProps) {
+  return &lt;div className="tarjeta"&gt;{children}&lt;/div&gt;;
+}</code></pre>
+    <pre><code>&lt;Tarjeta&gt;
+  &lt;h2&gt;Título&lt;/h2&gt;
+  &lt;p&gt;Contenido...&lt;/p&gt;
+&lt;/Tarjeta&gt;</code></pre>
+    <div class="visual-note">Resaltar visualmente qué parte del segundo bloque de código "es" el children.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>children + props normales</h2>
+    <pre><code>interface TarjetaProps {
+  titulo: string;
+  children: React.ReactNode;
+}</code></pre>
+    <pre><code>&lt;Tarjeta titulo="Sobre mí"&gt;
+  &lt;p&gt;Texto libre acá adentro.&lt;/p&gt;
+&lt;/Tarjeta&gt;</code></pre>
+    <ul>
+      <li>Un componente puede combinar título fijo + contenido variable</li>
+    </ul>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>¿Por qué componer?</h2>
+    <ul>
+      <li>Componentes más fáciles de entender (una responsabilidad clara cada uno)</li>
+      <li>Reutilización real: un mismo contenedor sirve para cualquier contenido</li>
+      <li>Cambios más simples: tocar una pieza no rompe las demás</li>
+    </ul>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo en vivo: armando un contenedor genérico</h2>
+    <ol>
+      <li>Crear <code>Tarjeta.tsx</code> con <code>titulo</code> y <code>children</code></li>
+      <li>Usarla envolviendo texto simple, y envolviendo un <code>TarjetaProducto</code></li>
+      <li>Dibujar el árbol de componentes resultante</li>
+      <li>Mostrar el error de olvidarse de tipar <code>children</code></li>
+      <li>Armar una mini página: Encabezado + 2 Tarjeta + Footer</li>
+    </ol>
+    <div class="visual-note">Código de Tarjeta.tsx y App.tsx, más el diagrama de árbol.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Recuadro con children</h2>
+    <ul>
+      <li>Creá <code>Recuadro.tsx</code> con solo <code>children: React.ReactNode</code></li>
+      <li>Envolvé un párrafo de texto cualquiera</li>
+    </ul>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Contenedor con título</h2>
+    <ul>
+      <li>Agregá <code>titulo: string</code> a tu contenedor</li>
+      <li>Usalo dos veces con títulos y contenidos distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Mini página compuesta</h2>
+    <ul>
+      <li>Combiná Encabezado + 2 Tarjeta (con contenido distinto) + Footer</li>
+      <li>Usá componentes de la lección anterior como contenido de las tarjetas</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Composición en varios niveles</h2>
+    <ul>
+      <li>Creá <code>Boton.tsx</code> con <code>children</code> y <code>variante?: "primario" | "secundario"</code></li>
+      <li>Combinalo dentro de una Tarjeta junto a otro componente</li>
+    </ul>
+    <div class="visual-note">El objetivo es ver composición en varios niveles al mismo tiempo.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Componer es combinar componentes chicos para armar interfaces más grandes</li>
+      <li>✅ <code>children</code> contiene todo lo que va entre apertura y cierre de un componente</li>
+      <li>✅ Se puede combinar <code>children</code> con props normales</li>
+      <li>✅ Un buen contenedor no necesita saber qué contenido recibe</li>
+      <li>✅ Dividir en piezas chicas facilita lectura, reutilización y mantenimiento</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 03 — Practicando props y composición</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 14</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","4 min","6 min","4 min","3 min","12 min","8 min","8 min","15 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Anticipar que hoy le ponemos nombre a algo que ya vienen haciendo hace rato sin darse cuenta.",
+    "Conectar: hoy vamos a pasar de \"pasar datos\" a \"pasar interfaz entera\".",
+    "Ninguno adicional.",
+    "Preguntar: ¿cuál es la raíz de este árbol? ¿cuáles son los hijos?",
+    "Remarcar: children es todo lo que va entre la etiqueta de apertura y cierre del componente.",
+    "Ejemplo clave: Tarjeta no sabe qué hay adentro, solo le da estructura.",
+    "Contrastar con la alternativa: un App gigante con todo el JSX mezclado.",
+    "El paso 3 (dibujar el árbol) es clave para instalar la idea visualmente.",
+    "Circular verificando que tipeen children con React.ReactNode.",
+    "Ninguno adicional.",
+    "Es el ejercicio principal del día — dar tiempo generoso.",
+    "Aclarar que el objetivo es ver composición en varios niveles al mismo tiempo.",
+    "Ninguno adicional.",
+    "Sin conceptos nuevos la próxima clase — es toda práctica integradora."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

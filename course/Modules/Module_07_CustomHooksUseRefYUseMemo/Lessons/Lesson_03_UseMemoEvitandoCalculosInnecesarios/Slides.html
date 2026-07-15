@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>useMemo: evitando cálculos innecesarios — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul, .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>useMemo: evitando cálculos innecesarios</h1>
+    <div class="subtitle">Módulo 07 — Custom Hooks, useRef y useMemo · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Custom hooks para reutilizar lógica de estado</li>
+      <li>useRef para acceder al DOM y guardar valores sin re-render</li>
+      <li>useEffect ya conocido: función + array de dependencias</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder evitar que un cálculo costoso se repita sin necesidad en cada render."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema — recalcular de más</h2>
+    <ul>
+      <li>Buscador en la TODO List: filtramos la lista en cada render</li>
+      <li>Si el componente se re-renderiza por otro motivo (ej: abrir un menú), el filtrado se repite igual</li>
+      <li>Con listas chicas no se nota, con listas grandes sí</li>
+    </ul>
+    <div class="visual-note">Diagrama simple: render → filtrado se ejecuta, aunque solo cambió "menuAbierto".</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Código sin useMemo</h2>
+    <ul>
+      <li><code>ListaDeTareas</code> con <code>tareas.filter(...)</code> directo en el cuerpo del componente</li>
+      <li>Se re-ejecuta en cada render, sin importar qué cambió</li>
+    </ul>
+    <pre><code>function ListaDeTareas({ tareas, busqueda }) {
+  const filtradas = tareas.filter(t =>
+    t.texto.includes(busqueda)
+  );
+  // ...
+}</code></pre>
+    <div class="visual-note">Preguntar: "¿en qué casos este código se re-ejecuta sin necesidad?"</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>useMemo al rescate</h2>
+    <ul>
+      <li><code>useMemo(() =&gt; calculo, [dependencias])</code></li>
+      <li>Guarda el resultado y solo recalcula si cambian las dependencias</li>
+      <li>Se parece a useEffect en forma, pero devuelve un valor en vez de ejecutar un efecto</li>
+    </ul>
+    <pre><code>const filtradas = useMemo(
+  () => tareas.filter(t => t.texto.includes(busqueda)),
+  [tareas, busqueda]
+);</code></pre>
+    <div class="visual-note">Frase ancla: "useEffect hace algo, useMemo calcula algo."</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>¿Cuándo conviene usarlo?</h2>
+    <ul>
+      <li>Cuando el cálculo es realmente costoso (listas grandes, operaciones repetidas)</li>
+      <li>Cuando el componente se re-renderiza seguido por otros motivos</li>
+      <li>No hace falta envolver todo — para cálculos simples, no aporta nada</li>
+    </ul>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo en vivo: viendo el recálculo en la consola</h2>
+    <ol>
+      <li>Agregar console.log dentro del filtrado, sin useMemo</li>
+      <li>Abrir/cerrar un menú no relacionado y ver que el log aparece igual</li>
+      <li>Envolver en useMemo y repetir — el log ya no aparece</li>
+      <li>Cambiar el texto de búsqueda — el log vuelve a aparecer</li>
+    </ol>
+    <div class="visual-note">Editor de código en vivo + consola del navegador abierta.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Memoizar un cálculo simple</h2>
+    <ul>
+      <li><code>ResumenTareas</code> recalcula "pendientes" cada vez que cambia el tema</li>
+      <li>Agregá un console.log, comprobalo, y aplicá useMemo con la dependencia correcta</li>
+    </ul>
+    <div class="visual-note">Starter code disponible.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Filtrando productos</h2>
+    <ul>
+      <li>Lista de productos filtrada por categoría con useMemo</li>
+      <li>Comprobar con un estado no relacionado que el filtrado no se repite de más</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Búsqueda y orden en la TODO List</h2>
+    <ul>
+      <li>Combinar filtro por texto y orden (pendientes primero) con useMemo</li>
+      <li>Incluir todas las dependencias necesarias</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Midiendo la diferencia</h2>
+    <ul>
+      <li>Función costosa (primos o Fibonacci) con y sin useMemo</li>
+      <li>Medir con console.time / console.timeEnd</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ useMemo(funcion, dependencias) guarda un resultado y lo reutiliza si no cambiaron las dependencias</li>
+      <li>✅ Útil para cálculos costosos que se repiten sin necesidad</li>
+      <li>✅ Comparte forma con useEffect, pero calcula un valor en vez de ejecutar un efecto</li>
+      <li>✅ No hace falta usarlo en todos los cálculos, solo en los pesados</li>
+      <li>✅ El objetivo es reconocer el patrón, no dominar optimización avanzada</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide title-slide">
+    <h1>Cierre del módulo</h1>
+    <div class="subtitle">Módulo 08 — Ecosistema y Buenas Prácticas</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 14</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","3 min","5 min","3 min","10 min","8 min","10 min","12 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Última lección del módulo — cierra el trío custom hooks / useRef / useMemo.",
+    "Adelantar que useMemo comparte forma con useEffect, pero no propósito.",
+    "Ninguno adicional.",
+    "Conectar con algo cotidiano: repetir una cuenta que ya hiciste, solo porque alguien te preguntó de nuevo.",
+    "Preguntar: ¿en qué casos este código se re-ejecuta sin necesidad?",
+    "Frase ancla: useEffect hace algo, useMemo calcula algo.",
+    "Bajar la ansiedad de \"tengo que usarlo siempre\" — es una herramienta puntual, no una regla general.",
+    "El paso 4 es clave: useMemo no evita el cálculo para siempre, solo cuando no hace falta.",
+    "Insistir en comprobar el problema con el log antes de aplicar la solución.",
+    "Circular para chequear que el array de dependencias esté completo.",
+    "Pista: si el resultado no se actualiza, revisar primero las dependencias.",
+    "Solo para quienes terminaron antes — el objetivo es ver números reales, no solo teoría.",
+    "Ninguno adicional.",
+    "Recapitular brevemente todo el módulo: custom hooks, useRef, useMemo — ya tienen todas las herramientas para el TP final."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

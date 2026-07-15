@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Creando tu primer proyecto con Vite — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Creando tu primer proyecto con Vite</h1>
+    <div class="subtitle">Módulo 01 — Bienvenida a React · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que vimos la clase pasada</h2>
+    <ul>
+      <li>React es declarativo: describimos cómo se ve la UI, React la actualiza</li>
+      <li>Un componente = pieza reutilizable de interfaz</li>
+      <li>Hoy: primer proyecto de React funcionando</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a tener tu primer proyecto de React corriendo, y vas a saber para qué sirve cada archivo principal."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>¿Qué es Vite?</h2>
+    <ul>
+      <li>Herramienta que arma y "traduce" nuestro proyecto de React</li>
+      <li>Nos da un servidor local para ver la app mientras programamos</li>
+      <li>Actualiza los cambios al instante (Hot Module Reload)</li>
+    </ul>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Creando el proyecto</h2>
+    <pre><code>npm create vite@latest mi-primer-proyecto
+# Elegir: React + TypeScript
+cd mi-primer-proyecto && npm install
+npm run dev</code></pre>
+    <div class="visual-note">Snippet de terminal con los 4 comandos en orden.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Recorriendo la estructura del proyecto</h2>
+    <ul>
+      <li><code>index.html</code> → tiene el <code>&lt;div id="root"&gt;</code></li>
+      <li><code>src/main.tsx</code> → conecta React con ese div</li>
+      <li><code>src/App.tsx</code> → nuestro primer componente</li>
+      <li><code>src/</code> → donde va a vivir casi todo nuestro código</li>
+    </ul>
+    <div class="visual-note">Árbol de carpetas simplificado, resaltando index.html, main.tsx y App.tsx.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Demo en vivo: creando y corriendo el proyecto</h2>
+    <ul>
+      <li>1. Crear el proyecto con Vite (React + TypeScript)</li>
+      <li>2. Instalar y correr (<code>npm install</code>, <code>npm run dev</code>)</li>
+      <li>3. Modificar el texto de bienvenida en <code>App.tsx</code> y ver el cambio en vivo</li>
+      <li>4. Mostrar la conexión <code>index.html</code> → <code>main.tsx</code> → <code>App.tsx</code></li>
+    </ul>
+    <div class="visual-note">Pantalla compartida con terminal + editor + navegador visibles a la vez.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Creá tu proyecto</h2>
+    <ul>
+      <li>Creá tu propio proyecto con Vite (React + TypeScript)</li>
+      <li>Instalalo y corré <code>npm run dev</code></li>
+      <li>Confirmá que ves la pantalla de bienvenida en tu navegador</li>
+    </ul>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Hacé tuyo el proyecto</h2>
+    <ul>
+      <li>Cambiá el texto de bienvenida en <code>App.tsx</code></li>
+      <li>Cambiá al menos 2 propiedades visuales en el CSS</li>
+      <li>Confirmá que se actualiza solo en el navegador</li>
+    </ul>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Explorando App.tsx</h2>
+    <ul>
+      <li>Abrí <code>App.tsx</code> con calma</li>
+      <li>Identificá el <code>return</code> que "dibuja" lo que se ve en pantalla</li>
+      <li>Buscá partes que se parezcan a HTML conocido</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Personalización extra</h2>
+    <ul>
+      <li>Cambiá el ícono de la pestaña del navegador (carpeta <code>public/</code>)</li>
+      <li>Agregá una imagen propia a la app</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Vite arma el proyecto y nos da un servidor local con recarga instantánea</li>
+      <li>✅ Se crea con <code>npm create vite@latest</code>, se instala y se corre con <code>npm run dev</code></li>
+      <li>✅ <code>index.html</code> + <code>main.tsx</code> conectan React con el navegador; <code>App.tsx</code> es nuestro punto de partida</li>
+      <li>✅ De acá en más, casi todo pasa dentro de <code>src/</code></li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 03 — JSX y tu primer componente</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 13</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","4 min","5 min","10 min","10 min","8 min","8 min","10 min","2 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy dejamos la teoría y arrancamos a escribir/correr código de verdad.",
+    "Conectar rápido con la lección anterior sin extenderse — hoy es un día muy práctico.",
+    "Ninguno adicional.",
+    "No hace falta explicar el funcionamiento interno — alcanza con la idea de \"nos deja escribir React y verlo rápido, sin configurar nada a mano\".",
+    "Aclarar que TypeScript por ahora casi no se va a notar — solo cambia la extensión de archivo (.tsx).",
+    "Frase ancla: \"main.tsx conecta React con el HTML, App.tsx es donde empieza nuestra app real.\"",
+    "Remarcar el Hot Module Reload cuando el navegador se actualiza solo al guardar.",
+    "Circular ayudando con errores comunes de instalación (versión de Node, permisos, etc.).",
+    "Ninguno adicional.",
+    "Aclarar que no hace falta entender la sintaxis exacta todavía — eso es la próxima lección.",
+    "Ninguno adicional — desafío opcional solo para quienes lleguen.",
+    "Ninguno adicional.",
+    "Conectar con el Ejercicio 3 de hoy — hoy solo miraron App.tsx, mañana lo escriben desde cero."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Practicando props y composición — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Practicando props y composición</h1>
+    <div class="subtitle">Módulo 02 — Componentes y Props · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Pasar datos a un componente mediante props tipadas</li>
+      <li>Combinar componentes con composición</li>
+      <li>Usar <code>children</code> para armar contenedores reutilizables</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a tener armada la base visual completa de tu TODO List, combinando props y composición."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Qué vamos a construir hoy</h2>
+    <ul>
+      <li>Una TODO List que se ve completa, pero todavía no hace nada al hacer clic</li>
+      <li>Todas las tareas están "escritas a mano" como props, no generadas dinámicamente</li>
+      <li>La interactividad real llega en el Módulo 03</li>
+    </ul>
+    <div class="visual-note">Captura o mockup de la pantalla final de la TODO List estática.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>El plan de componentes</h2>
+    <ul>
+      <li><code>TarjetaTarea</code>: props <code>texto</code>, <code>prioridad</code></li>
+      <li><code>ListaDeTareas</code>: contenedor con <code>titulo</code> + <code>children</code></li>
+      <li><code>Encabezado</code> y <code>Footer</code>: props propias</li>
+      <li><code>App.tsx</code> combina todo</li>
+    </ul>
+    <div class="visual-note">Diagrama de árbol: App → Encabezado, ListaDeTareas (con varias TarjetaTarea adentro), Footer.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Buenas costumbres de hoy</h2>
+    <ul>
+      <li>Un componente, una responsabilidad clara</li>
+      <li>Nombres de props consistentes entre componentes</li>
+      <li>Datos hardcodeados están bien por ahora — el <code>.map()</code> llega en el Módulo 03</li>
+    </ul>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Demo en vivo: construyendo la TODO List estática</h2>
+    <ol>
+      <li>Crear <code>TarjetaTarea.tsx</code> (texto, prioridad)</li>
+      <li>Crear <code>ListaDeTareas.tsx</code> (titulo + children)</li>
+      <li>Combinar 3 TarjetaTarea dentro de ListaDeTareas en App.tsx</li>
+      <li>Agregar Encabezado y Footer</li>
+      <li>Ver el resultado completo en el navegador</li>
+    </ol>
+    <div class="visual-note">Código de los 4 archivos, y el resultado final en pantalla.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — TarjetaTarea</h2>
+    <ul>
+      <li>Props <code>texto: string</code>, <code>prioridad: "alta" | "media" | "baja"</code></li>
+      <li>Usala tres veces con datos distintos</li>
+    </ul>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — ListaDeTareas</h2>
+    <ul>
+      <li>Props <code>titulo: string</code>, <code>children: React.ReactNode</code></li>
+      <li>Envolvé las tres TarjetaTarea del Ejercicio 1</li>
+    </ul>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Pantalla completa</h2>
+    <ul>
+      <li>Combiná Encabezado + ListaDeTareas + Footer en App.tsx</li>
+      <li><code>totalTareas</code> se pasa "a mano" contando las tarjetas</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>EtiquetaPrioridad</h2>
+    <ul>
+      <li>Componente con color de fondo según <code>prioridad</code>, usando un objeto de mapeo</li>
+      <li>Sin if/else, sin renderizado condicional todavía</li>
+    </ul>
+    <div class="visual-note">Es solo una probadita de "valor de prop decide un estilo" — el tema completo viene en el Módulo 03.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Props y composición se combinan libremente en un proyecto real</li>
+      <li>✅ Un buen plan de componentes divide la pantalla en piezas con responsabilidad clara</li>
+      <li>✅ Todavía no usamos arrays ni <code>.map()</code> — eso viene en el próximo módulo</li>
+      <li>✅ Ya tenés la base visual completa de tu TODO List</li>
+      <li>✅ Nombres de props consistentes ayudan a mantener el código legible</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 03 — Estado e Interactividad</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 13</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","4 min","3 min","15 min","10 min","10 min","20 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Aclarar desde el arranque: hoy no hay conceptos nuevos, es una clase de práctica integradora.",
+    "Hoy juntamos las dos últimas clases en un solo proyecto real.",
+    "Ninguno adicional.",
+    "Bajar expectativas de \"por qué construir algo que no funciona\" — es un paso intermedio necesario.",
+    "Este diagrama es el mapa de toda la clase — volver a él si alguien se pierde.",
+    "Aclarar explícitamente por qué no usamos arrays todavía, para que no se sientan \"atrasados\".",
+    "Cerrar remarcando: \"ya se ve como una app real, aunque no reacciona a nada todavía.\"",
+    "Recordar la sintaxis de tipo unión (\"alta\" | \"media\" | \"baja\") si hace falta.",
+    "Ninguno adicional.",
+    "Es el ejercicio central de todo el módulo — dar tiempo generoso y circular activamente.",
+    "Aclarar que esto es solo una probadita de \"valor de prop decide un estilo\" — el tema completo viene en el Módulo 03.",
+    "Cerrar celebrando que ya tienen una pantalla que \"se ve\" como una app real.",
+    "Generar expectativa: la próxima clase por fin van a poder hacer clic y ver que algo cambia."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

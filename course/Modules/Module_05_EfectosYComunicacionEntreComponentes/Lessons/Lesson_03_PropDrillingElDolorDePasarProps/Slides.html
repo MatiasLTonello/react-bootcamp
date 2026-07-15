@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prop drilling: el dolor de pasar props — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .tree {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 1.2rem;
+    background: #f3f0f7;
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1rem;
+    color: var(--primary);
+  }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Prop drilling: el dolor de pasar props</h1>
+    <div class="subtitle">Módulo 05 — Efectos y Comunicación entre Componentes · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Pasar props de un componente padre a un hijo directo</li>
+      <li>useState para manejar estado en el componente que lo necesita</li>
+      <li>useEffect para sincronizar con localStorage (últimas dos clases)</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder identificar prop drilling en una jerarquía de componentes y explicar por qué es un problema."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Una jerarquía que crece</h2>
+    <ul>
+      <li>App → PanelDeTareas → ListaDeTareas → Tarea</li>
+      <li><code>eliminarTarea</code> vive en App, pero solo Tarea la usa de verdad</li>
+      <li>Tiene que "bajar" tres niveles para llegar a destino</li>
+    </ul>
+    <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Tarea (la usa de verdad) ✅</div>
+    <div class="visual-note">Señalar que cada nivel intermedio es un "cartero" que entrega un sobre sin abrirlo.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>El código que "funciona pero duele"</h2>
+    <ul>
+      <li>PanelDeTareas y ListaDeTareas declaran <code>eliminarTarea</code> en sus props</li>
+      <li>Ninguno de los dos la usa para nada propio, solo la reenvían</li>
+      <li>El código compila y funciona perfecto — el problema es otro</li>
+    </ul>
+    <pre><code>function PanelDeTareas({ tareas, eliminarTarea }) {
+  return &lt;ListaDeTareas tareas={tareas} eliminarTarea={eliminarTarea} /&gt;;
+}
+
+function ListaDeTareas({ tareas, eliminarTarea }) {
+  return tareas.map(t => &lt;Tarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} /&gt;);
+}
+
+function Tarea({ tarea, eliminarTarea }) {
+  return &lt;button onClick={() => eliminarTarea(tarea.id)}&gt;Eliminar&lt;/button&gt;; // acá sí se usa
+}</code></pre>
+    <div class="visual-note">Preguntar: "¿alguien nota algo raro en que PanelDeTareas reciba esta prop?"</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>¿Por qué es un problema si funciona?</h2>
+    <ul>
+      <li>Componentes intermedios más difíciles de leer</li>
+      <li>Agregar una prop nueva = tocar todos los niveles de la cadena</li>
+      <li>Reordenar la jerarquía puede romper el reenvío</li>
+    </ul>
+    <div class="visual-note">Conectar con la Lección 01 del Módulo 01: "mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM".</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>El problema no es usar props</h2>
+    <ul>
+      <li>Props siguen siendo correctas para padre → hijo directo</li>
+      <li>El problema es la cadena larga de reenvío sin uso real en el medio</li>
+      <li>Cuantos más niveles y más datos compartidos, peor el dolor</li>
+    </ul>
+    <div class="visual-note">Aclarar esto explícitamente para que no saquen la conclusión de "las props están mal".</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo en vivo: Construyendo (y sintiendo) el prop drilling</h2>
+    <ul>
+      <li>1. Armar App → PanelDeTareas → ListaDeTareas → Tarea con <code>eliminarTarea</code></li>
+      <li>2. Marcar en voz alta dónde se usa de verdad y dónde solo "pasa"</li>
+      <li>3. Agregar una prop nueva (<code>marcarComoFavorita</code>) y contar cuántos archivos hay que tocar</li>
+      <li>4. Cerrar sin resolver: "esto se llama prop drilling, y useContext lo resuelve"</li>
+    </ul>
+    <div class="visual-note">Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Detectar el prop drilling</h2>
+    <ul>
+      <li>Código dado: App → Encabezado → MenuUsuario → BotonCerrarSesion</li>
+      <li>Marcá dónde <code>cerrarSesion</code> se usa de verdad y dónde solo pasa de largo</li>
+    </ul>
+    <div class="visual-note">Ejercicio de lectura, no de escritura — sirve para entrenar el "ojo" antes de programarlo.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Armar la cadena vos mismo</h2>
+    <ul>
+      <li>Starter: App con estado <code>usuario</code>, y <code>TarjetaUsuario</code> vacío</li>
+      <li>Creá <code>Layout</code> y <code>Sidebar</code> intermedios y pasá <code>usuario</code> por los 3 niveles</li>
+    </ul>
+    <div class="visual-note">Recordar que hay que tipar las props en cada componente intermedio.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — El dolor de agregar una prop nueva</h2>
+    <ul>
+      <li>Agregá <code>cambiarTema</code> a la cadena del Ejercicio 2</li>
+      <li>Contá cuántos archivos tuviste que tocar para que llegue a destino</li>
+    </ul>
+    <div class="visual-note">Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>La jerarquía más dolorosa</h2>
+    <ul>
+      <li>Diseñá en papel la jerarquía de una red social (Feed → Post → Comentarios → Comentario → BotonLike)</li>
+      <li>Marcá qué props atravesarían toda la cadena</li>
+    </ul>
+    <div class="visual-note">No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Prop drilling = una prop atraviesa componentes intermedios que no la usan</li>
+      <li>✅ El código funciona, pero se vuelve difícil de leer y de extender</li>
+      <li>✅ Las props siguen siendo correctas para padre → hijo directo</li>
+      <li>✅ El dolor crece con más niveles y más datos compartidos</li>
+      <li>✅ Este problema tiene solución: la vamos a ver en el próximo módulo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 06 — useContext en la Práctica</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 14</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","4 min","4 min","4 min","3 min","10 min","8 min","10 min","10 min","10 min (solo para quienes lleguen)","3 min","2 min"];
+  const talkingPoints = [
+    "Aclarar que hoy no se resuelve el problema todavía — es una lección para \"sentirlo\" antes de resolverlo la próxima semana.",
+    "Hoy combinamos props y jerarquías de componentes para encontrar un problema nuevo.",
+    "Ninguno adicional.",
+    "Señalar que cada nivel intermedio es un \"cartero\" que entrega un sobre sin abrirlo.",
+    "Preguntar: ¿alguien nota algo raro en que PanelDeTareas reciba esta prop?",
+    "Conectar con la Lección 01 del Módulo 01: mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM.",
+    "Aclarar esto explícitamente para que no saquen la conclusión de \"las props están mal\".",
+    "Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.",
+    "Ejercicio de lectura, no de escritura — sirve para entrenar el \"ojo\" antes de programarlo.",
+    "Recordar que hay que tipar las props en cada componente intermedio.",
+    "Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.",
+    "No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.",
+    "Ninguno adicional.",
+    "Cerrar con expectativa: \"la próxima semana van a poder borrar buena parte del reenvío de props que hicieron hoy\"."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

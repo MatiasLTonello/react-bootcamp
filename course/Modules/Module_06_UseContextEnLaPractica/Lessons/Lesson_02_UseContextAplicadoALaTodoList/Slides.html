@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>useContext aplicado a la TODO List — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>useContext aplicado a la TODO List</h1>
+    <div class="subtitle">Módulo 06 — useContext en la Práctica · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que vimos ayer</h2>
+    <ul>
+      <li>Patrón de tres pasos: createContext → Provider → useContext</li>
+      <li>Practicado con contador, tema y carrito</li>
+      <li>Hoy: aplicarlo al código real de la TODO List</li>
+    </ul>
+    <div class="visual-note">Ícono de flecha conectando "ejemplos de práctica" con "TP final".</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder crear un TareasContext propio y eliminar el prop drilling de tu TODO List."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema en nuestra propia app</h2>
+    <ul>
+      <li><code>App</code> tiene <code>tareas</code> y las funciones de agregar/completar/eliminar</li>
+      <li><code>FormularioTarea</code>, <code>ListaDeTareas</code>, <code>Tarea</code>, <code>Contador</code> las necesitan</li>
+      <li>Algunas viajan por componentes intermedios que no las usan</li>
+    </ul>
+    <div class="visual-note">Diagrama del árbol real de la TODO List, resaltando en rojo las props "de paso".</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Paso 1 — Qué viaja por el contexto</h2>
+    <ul>
+      <li><code>tareas</code>: array de tareas</li>
+      <li><code>agregarTarea</code>, <code>completarTarea</code>, <code>eliminarTarea</code></li>
+      <li>Todo agrupado en un mismo contexto, no uno por dato</li>
+    </ul>
+    <div class="visual-note">Remarcar por qué van agrupados: pertenecen conceptualmente juntos.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Paso 2 — Crear el TareasContext</h2>
+    <ul>
+      <li><code>createContext&lt;TareasContextType | undefined&gt;(undefined)</code></li>
+      <li>Tipo <code>Tarea</code> y tipo <code>TareasContextType</code></li>
+      <li>Hook propio <code>useTareas()</code></li>
+    </ul>
+    <pre><code>type Tarea = { id: string; texto: string; completada: boolean };
+type TareasContextType = {
+  tareas: Tarea[];
+  agregarTarea: (texto: string) =&gt; void;
+  completarTarea: (id: string) =&gt; void;
+  eliminarTarea: (id: string) =&gt; void;
+};
+const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefined);</code></pre>
+    <div class="visual-note">Mismo patrón que ayer, aplicado a un caso real.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Paso 3 — TareasProvider propio</h2>
+    <ul>
+      <li>Componente que encapsula el <code>useState</code> y las 3 funciones</li>
+      <li>Recibe <code>children</code> y envuelve con <code>TareasContext.Provider</code></li>
+      <li>Toda la lógica de estado vive acá, no en <code>App</code></li>
+    </ul>
+    <pre><code>function TareasProvider({ children }: { children: React.ReactNode }) {
+  const [tareas, setTareas] = useState&lt;Tarea[]&gt;([]);
+  function agregarTarea(texto: string) { /* ... */ }
+  function completarTarea(id: string) { /* ... */ }
+  function eliminarTarea(id: string) { /* ... */ }
+  return (
+    &lt;TareasContext.Provider value={{ tareas, agregarTarea, completarTarea, eliminarTarea }}&gt;
+      {children}
+    &lt;/TareasContext.Provider&gt;
+  );
+}</code></pre>
+    <div class="visual-note">Explicar brevemente qué es children si no lo vieron antes con ese nombre.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Paso 4 y 5 — Envolver y consumir</h2>
+    <ul>
+      <li><code>App</code> envuelve todo con <code>&lt;TareasProvider&gt;</code> y queda mucho más simple</li>
+      <li>Cada componente usa <code>useTareas()</code> en vez de recibir props</li>
+      <li><code>Tarea</code> sigue recibiendo <code>tarea</code> como prop directa — eso no es prop drilling</li>
+    </ul>
+    <div class="visual-note">Snippet de App.tsx, FormularioTarea.tsx y Tarea.tsx lado a lado. Insistir en la distinción: Context saca las props "de paso", no todas las props.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo en vivo: Refactorizando la TODO List</h2>
+    <ol>
+      <li>Mostrar props "de paso" en el código actual del TP</li>
+      <li>Crear TareasContext y TareasProvider</li>
+      <li>Envolver App, sacar props componente por componente</li>
+      <li>Correr la app entre cada paso</li>
+    </ol>
+    <div class="visual-note">Código real de la TODO List (versión previa al refactor) en pantalla completa. Correr la app antes y después del refactor completo para mostrar que el comportamiento no cambió.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 1 — Migrar tu propia TODO List</h2>
+    <ul>
+      <li>Aplicar los 5 pasos a tu propio código del TP</li>
+      <li>Crear contexto, provider, envolver, reemplazar props, verificar</li>
+    </ul>
+    <div class="visual-note">Recomendar hacerlo de a un componente por vez, probando en cada paso.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 2 — Función editarTarea</h2>
+    <ul>
+      <li>Agregar <code>editarTarea(id, nuevoTexto)</code> al contexto</li>
+      <li>Botón "Editar" en el componente Tarea</li>
+    </ul>
+    <div class="visual-note">Recordar el patrón de map que ya usaron en completarTarea.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Filtro de tareas</h2>
+    <ul>
+      <li>Estado <code>filtro</code> y función <code>cambiarFiltro</code> en el contexto</li>
+      <li>Componente <code>FiltrosTareas</code> con 3 botones</li>
+      <li>Ningún componente intermedio recibe el filtro como prop</li>
+    </ul>
+    <div class="visual-note">Verificar en cada grupo que el filtrado se haga leyendo directamente del contexto, sin estado duplicado.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Persistencia con localStorage</h2>
+    <ul>
+      <li>Leer tareas guardadas al iniciar el TareasProvider</li>
+      <li>Guardar en localStorage con useEffect cada vez que cambian las tareas</li>
+    </ul>
+    <div class="visual-note">Aclarar que combina useState + useEffect + Context, ya vistos por separado.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Agrupar en un contexto los datos y funciones que pertenecen juntos</li>
+      <li>✅ Un TareasProvider propio encapsula el useState y la lógica de actualización</li>
+      <li>✅ Context saca las props "de paso", no todas las props</li>
+      <li>✅ Migrar de a un componente por vez, probando en cada paso</li>
+      <li>✅ La TODO List queda con una arquitectura más cercana a apps reales</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 07 — Custom Hooks, useRef y useMemo</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","2 min","4 min","5 min","5 min","15 min","25 min","15 min","15 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy trabajan directamente sobre el código del TP, no sobre ejemplos sueltos.",
+    "Preguntar si alguien ya intentó anticiparse y tocar el código del TP por su cuenta.",
+    "Ninguno adicional.",
+    "Pedir que identifiquen en su propio código cuáles de sus props son \"de paso\".",
+    "Remarcar por qué van agrupados: pertenecen conceptualmente juntos.",
+    "Mismo patrón que ayer, aplicado a un caso real.",
+    "Explicar brevemente qué es children si no lo vieron antes con ese nombre.",
+    "Insistir en la distinción: Context saca las props \"de paso\", no todas las props.",
+    "Correr la app antes y después del refactor completo para mostrar que el comportamiento no cambió.",
+    "Recomendar hacerlo de a un componente por vez, probando en cada paso.",
+    "Recordar el patrón de map que ya usaron en completarTarea.",
+    "Verificar en cada grupo que el filtrado se haga leyendo directamente del contexto, sin estado duplicado.",
+    "Aclarar que combina useState + useEffect + Context, ya vistos por separado.",
+    "Ninguno adicional.",
+    "Anticipar que la TODO List sigue creciendo con estas herramientas nuevas."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

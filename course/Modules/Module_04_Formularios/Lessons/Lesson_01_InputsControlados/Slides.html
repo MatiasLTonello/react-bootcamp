@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inputs controlados — Lección 01</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Inputs controlados</h1>
+    <div class="subtitle">Módulo 04 — Formularios · Lección 01</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li><code>useState</code> para guardar datos que cambian, y manejo de eventos con <code>onClick</code></li>
+      <li>Renderizado condicional con ternarios y <code>&amp;&amp;</code></li>
+      <li>Renderizado de listas con <code>.map()</code> para generar una <code>Tarea</code> por elemento</li>
+    </ul>
+    <div class="visual-note">Señalar el hueco pendiente: hasta ahora, el texto de una tarea nueva siempre estuvo escrito a mano en el código.</div>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder conectar un input de texto al estado de React y capturar en tiempo real lo que escribe el usuario."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema del input "suelto"</h2>
+    <ul>
+      <li>Un <code>&lt;input&gt;</code> sin conectar guarda su valor en el navegador, no en React</li>
+      <li>React no tiene forma de "saber" qué hay adentro sin ir a buscarlo al DOM</li>
+      <li>Perdemos justo lo que más nos interesa: reaccionar en el momento</li>
+    </ul>
+    <div class="visual-note">Diagrama simple: input con un candado que dice "el navegador es dueño de este valor".</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>La idea de input controlado</h2>
+    <ul>
+      <li><code>value</code>: le dice al input qué mostrar en todo momento (viene del estado)</li>
+      <li><code>onChange</code>: se dispara en cada tecla, actualiza el estado con el nuevo valor</li>
+      <li>El estado es la única fuente de verdad — React "controla" el input</li>
+    </ul>
+    <div class="visual-note">Frase ancla: "el input ya no tiene memoria propia, todo sale del estado de React."</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Tipando el evento onChange</h2>
+    <ul>
+      <li><code>React.ChangeEvent&lt;HTMLInputElement&gt;</code> cuando el manejador es una función aparte</li>
+      <li><code>e.target.value</code> da el nuevo valor como <code>string</code></li>
+      <li>Con función flecha en línea, TypeScript infiere el tipo solo</li>
+    </ul>
+    <div class="visual-note">Snippet de código comparando función flecha en línea vs. función aparte tipada.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Mostrar el valor en tiempo real</h2>
+    <ul>
+      <li>El valor en estado se puede usar en cualquier parte del componente</li>
+      <li>Ejemplo: vista previa en vivo, contador de caracteres</li>
+      <li>Mismo principio declarativo del Módulo 01, ahora con texto que escribe el usuario</li>
+    </ul>
+    <div class="visual-note">Captura simulada de un input con un &lt;p&gt; de vista previa debajo actualizándose letra por letra.</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>El valor inicial importa</h2>
+    <ul>
+      <li>Un input de texto siempre arranca con <code>useState("")</code>, nunca sin inicializar</li>
+      <li>Si arranca en <code>undefined</code>, React avisa "input no controlado que pasó a ser controlado"</li>
+      <li>Elegir siempre un valor inicial del tipo correcto</li>
+    </ul>
+    <div class="visual-note">Captura del warning típico de la consola del navegador.</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Demo: Del input suelto al input controlado</h2>
+    <ul>
+      <li>1. Input sin <code>value</code> ni <code>onChange</code> — funciona, pero React no sabe nada</li>
+      <li>2. Se agrega <code>useState</code>, <code>value</code> y <code>onChange</code> — vista previa en tiempo real</li>
+      <li>3. Error a propósito: <code>value</code> sin <code>onChange</code> → input "trabado"</li>
+      <li>4. Aplicado a la TODO List: input de <code>nuevaTarea</code> con vista previa arriba de la lista</li>
+    </ul>
+    <div class="visual-note">Editor de código en vivo, proyecto de la TODO List.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Tu primer input controlado</h2>
+    <ul>
+      <li>Componente <code>SaludoEnVivo.tsx</code> con input controlado por <code>nombre</code></li>
+      <li><code>&lt;h2&gt;</code> que salude en tiempo real, con "desconocido" si está vacío</li>
+    </ul>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Contador de caracteres con límite</h2>
+    <ul>
+      <li>Componente <code>CampoConLimite.tsx</code> con estado <code>mensaje</code></li>
+      <li>Mostrar "X / 50" y ponerlo en rojo si se pasa del límite</li>
+    </ul>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Input controlado en la TODO List</h2>
+    <ul>
+      <li>Agregar estado <code>nuevaTarea</code> en <code>App.tsx</code></li>
+      <li>Input controlado arriba de <code>ListaDeTareas</code></li>
+      <li>Vista previa: "Vas a agregar: {nuevaTarea}"</li>
+    </ul>
+    <div class="visual-note">Aclarar que todavía no se agrega la tarea a la lista — eso es la próxima lección.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Selector de color en vivo</h2>
+    <ul>
+      <li>Componente <code>SelectorDeColor.tsx</code> con <code>input type="color"</code></li>
+      <li>Un <code>&lt;div&gt;</code> que cambia de color de fondo en tiempo real</li>
+    </ul>
+    <div class="visual-note">Mostrar que la misma idea de input controlado aplica a cualquier tipo de input, no solo texto.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Input no controlado = el navegador es dueño del valor</li>
+      <li>✅ Input controlado = <code>value</code> + <code>onChange</code> conectados al estado</li>
+      <li>✅ El evento se tipa como <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code> cuando hace falta</li>
+      <li>✅ El valor inicial del estado siempre debe ser del tipo correcto</li>
+      <li>✅ Tener el valor en estado permite usarlo en cualquier parte del componente</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 02 — Formularios y el evento submit</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 15</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","3 min","4 min","3 min","3 min","2 min","10 min","8 min","8 min","10 min","10 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Anunciar que hoy resolvemos la trampa que venían arrastrando: agregar tareas \"a mano\" con texto fijo en el código.",
+    "Señalar el hueco pendiente: hasta ahora, el texto de una tarea nueva siempre estuvo escrito a mano en el código.",
+    "Ninguno adicional.",
+    "Conectar con ejemplos cotidianos: buscadores, contadores de caracteres, formularios de registro.",
+    "Usar la frase ancla: \"el input ya no tiene memoria propia, todo sale del estado de React.\"",
+    "Aclarar que no hace falta memorizar el tipo — con autocompletado del editor alcanza para recordarlo.",
+    "Recordar: \"nadie escribió código que diga actualizá este párrafo — React lo hace solo.\"",
+    "Mostrar el warning real la primera vez que aparece, para que lo reconozcan si les pasa.",
+    "Cerrar con: \"esto es lo que nos va a permitir, la próxima clase, agregar la tarea de verdad.\"",
+    "Recordar la pista del valor inicial useState(\"\").",
+    "Ninguno adicional.",
+    "Aclarar que todavía no se agrega la tarea a la lista — eso es la próxima lección.",
+    "Mostrar que la misma idea de input controlado aplica a cualquier tipo de input, no solo texto.",
+    "Ninguno adicional.",
+    "El input de hoy es la mitad del camino — la próxima clase cerramos el círculo."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

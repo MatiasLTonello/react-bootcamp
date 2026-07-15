@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ecosistema React y Flujo de Trabajo con GitHub — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul, .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Ecosistema React y Flujo de Trabajo con GitHub</h1>
+    <div class="subtitle">Módulo 08 — Ecosistema y Buenas Prácticas · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que vimos la clase pasada</h2>
+    <ul>
+      <li>Estructura de carpetas simple: <code>components/</code>, <code>hooks/</code>, <code>context/</code></li>
+      <li>Nombres claros para componentes, funciones, variables y props</li>
+      <li>Cómo leer un error de React sin pánico</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder nombrar herramientas del ecosistema de React y trabajar tu TODO List con ramas, commits claros y Pull Requests."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide title-slide">
+    <h1>Ecosistema de React</h1>
+    <div class="subtitle">Lo que no vamos a construir nosotros mismos</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>React Router</h2>
+    <ul>
+      <li>Sirve para tener varias "páginas" dentro de una misma app, sin recargar el navegador</li>
+      <li>Ejemplo: vista de "Tareas" y vista de "Perfil"</li>
+      <li>No lo usamos en este curso — nuestra TODO List tiene una sola vista</li>
+    </ul>
+    <div class="visual-note">Es la librería que más van a escuchar mencionar apenas terminen este curso.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Estado global y datos remotos</h2>
+    <ul>
+      <li>Redux / Zustand: para estado compartido en apps muy grandes (nosotros ya resolvimos esto con <code>useContext</code>)</li>
+      <li>React Query: para pedir y sincronizar datos de un servidor (nuestra app no tiene backend real)</li>
+    </ul>
+    <div class="visual-note">Remarcar que <code>useContext</code> alcanza perfectamente para el tamaño de nuestro proyecto — estas librerías resuelven problemas de escala mayor.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Librerías de componentes UI</h2>
+    <ul>
+      <li>Material UI, Chakra UI, y similares: botones, modales y formularios ya armados con estilo</li>
+      <li>Nosotros seguimos escribiendo nuestro propio CSS</li>
+    </ul>
+    <div class="visual-note">Frase de cierre del bloque: "no hace falta usar nada de esto hoy — alcanza con reconocerlo cuando lo escuchen."</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide title-slide">
+    <h1>Flujo de trabajo con GitHub</h1>
+    <div class="subtitle">Ramas, commits y Pull Requests</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Commits chicos y claros</h2>
+    <ul>
+      <li>Un commit = un paso concreto, no "todos los cambios del día"</li>
+      <li>El mensaje responde: "¿qué logré con este cambio?"</li>
+      <li>Ejemplos: "agrega componente Tarea", "corrige bug de key en la lista"</li>
+    </ul>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Ramas simples</h2>
+    <ul>
+      <li>Una rama = copia paralela del proyecto para probar sin romper <code>main</code></li>
+      <li><code>git checkout -b nombre-de-la-rama</code></li>
+      <li>Trabajar, commitear, subir, y abrir un Pull Request hacia <code>main</code></li>
+    </ul>
+    <div class="visual-note">Aclarar que este flujo sirve incluso trabajando solos, no solo en equipo.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <h2>Pull Request y merge</h2>
+    <ul>
+      <li>El PR muestra el diff (los cambios) antes de unirlos a <code>main</code></li>
+      <li>Revisarlo (uno mismo, un compañero o el docente) antes de hacer merge</li>
+      <li>Ventaja: <code>main</code> siempre queda funcionando</li>
+    </ul>
+    <div class="visual-note">Este es exactamente el flujo que van a usar durante todo el Módulo 09.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <h2>Demo en vivo: Rama, commits y PR en vivo</h2>
+    <ol>
+      <li>Crear rama <code>agregar-contador-pendientes</code></li>
+      <li>Agregar la funcionalidad con 2-3 commits chicos y descriptivos</li>
+      <li>Subir la rama, abrir el PR, revisar el diff y hacer merge</li>
+    </ol>
+    <div class="visual-note">Señalar cómo el historial de commits cuenta la historia del cambio.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Nombrar el ecosistema</h2>
+    <ul>
+      <li>6 situaciones para emparejar con la librería correcta</li>
+      <li>React Router, Redux/Zustand, React Query, librerías de UI</li>
+    </ul>
+    <div class="visual-note">No hace falta usar ninguna librería — solo reconocerla.</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Buenos mensajes de commit</h2>
+    <ul>
+      <li>5 diffs de código sin mensaje</li>
+      <li>Escribir un mensaje claro para cada uno, que diga qué se logró</li>
+    </ul>
+    <div class="visual-note">Al cierre, comparar algunas respuestas en grupo.</div>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Rama, commits y PR en tu proyecto</h2>
+    <ul>
+      <li>Crear una rama para una funcionalidad chica en tu TODO List</li>
+      <li>Al menos 2 commits claros, subir la rama, abrir PR, hacer merge</li>
+    </ul>
+    <div class="visual-note">Pista: usar <code>git push -u origin nombre-de-la-rama</code> la primera vez que se sube una rama nueva.</div>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Resolver un conflicto</h2>
+    <ul>
+      <li>Repositorio de práctica con dos ramas que chocan en la misma línea</li>
+      <li>Mergear, ver el conflicto, entenderlo y resolverlo</li>
+    </ul>
+    <div class="visual-note">Aclarar que ver un conflicto no es un error propio — es parte normal de trabajar con ramas.</div>
+  </section>
+
+  <!-- Slide 17 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ React resuelve componentes y estado; el ecosistema resuelve el resto (routing, estado global, datos remotos, UI)</li>
+      <li>✅ React Router, Redux/Zustand, React Query y librerías de UI: reconocerlas, no usarlas hoy</li>
+      <li>✅ Un buen commit es chico y su mensaje dice qué se logró</li>
+      <li>✅ Ramas + Pull Requests permiten probar cosas sin miedo a romper <code>main</code></li>
+      <li>✅ Este flujo se usa desde ahora en todo el proyecto final</li>
+    </ul>
+  </section>
+
+  <!-- Slide 18 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 09 — Proyecto Final: TODO List</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 18</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","1 min","3 min","4 min","3 min","1 min","3 min","4 min","3 min","10 min","6 min","8 min","15 min","10 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Aclarar que las librerías del ecosistema se mencionan solo como referencia, no se van a usar en el proyecto final.",
+    "Conectar: hoy el foco pasa de \"cómo se ve el código adentro del proyecto\" a \"qué hay más allá de nuestro proyecto\" y \"cómo lo compartimos\".",
+    "Ninguno adicional.",
+    "Transición hacia el primer bloque.",
+    "Es la librería que más van a escuchar mencionar apenas terminen este curso.",
+    "Remarcar que useContext alcanza perfectamente para el tamaño de nuestro proyecto — estas librerías resuelven problemas de escala mayor.",
+    "Frase de cierre del bloque: \"no hace falta usar nada de esto hoy — alcanza con reconocerlo cuando lo escuchen.\"",
+    "Transición hacia el segundo bloque, el más práctico de la lección.",
+    "Ninguno adicional.",
+    "Aclarar que este flujo sirve incluso trabajando solos, no solo en equipo.",
+    "Este es exactamente el flujo que van a usar durante todo el Módulo 09.",
+    "Señalar cómo el historial de commits cuenta la historia del cambio.",
+    "No hace falta usar ninguna librería — solo reconocerla.",
+    "Al cierre, comparar algunas respuestas en grupo.",
+    "Pista: usar git push -u origin nombre-de-la-rama la primera vez que se sube una rama nueva.",
+    "Aclarar que ver un conflicto no es un error propio — es parte normal de trabajar con ramas.",
+    "Ninguno adicional.",
+    "De acá en adelante, cada avance del proyecto se trabaja en su propia rama con su propio Pull Request."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

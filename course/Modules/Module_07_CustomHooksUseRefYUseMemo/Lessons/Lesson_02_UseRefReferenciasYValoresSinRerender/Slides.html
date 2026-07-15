@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>useRef: referencias y valores sin re-render — Lección 02</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide.section-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.section-slide h2 { color: white; font-size: 2.6rem; }
+  .slide.section-slide ul { color: white; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul, .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+  }
+  table.compare th, table.compare td {
+    border: 1px solid #ccc;
+    padding: 0.6rem 1rem;
+    text-align: left;
+  }
+  table.compare th { background: var(--primary); color: white; }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>useRef: referencias y valores sin re-render</h1>
+    <div class="subtitle">Módulo 07 — Custom Hooks, useRef y useMemo · Lección 02</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya sabés hacer</h2>
+    <ul>
+      <li>Custom hooks para empaquetar y reutilizar lógica de estado</li>
+      <li><code>useState</code> dispara un render cada vez que cambia</li>
+      <li><code>useEffect</code> para sincronizar con el mundo externo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder usar useRef para acceder al DOM y para guardar valores sin re-render."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema — foco automático</h2>
+    <ul>
+      <li>Después de agregar una tarea, el cursor debería volver solo al input</li>
+      <li>Eso requiere tocar el elemento del DOM directamente</li>
+      <li>Hasta ahora dejamos que React maneje todo el DOM por nosotros</li>
+    </ul>
+    <div class="visual-note">GIF o secuencia de capturas mostrando el foco volviendo automáticamente al input.</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide section-slide">
+    <h2>useRef y el DOM</h2>
+    <ul style="text-align:left; display:inline-block;">
+      <li>Primer uso de useRef: acceder a un elemento real</li>
+    </ul>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>useRef para el DOM</h2>
+    <ul>
+      <li><code>useRef(null)</code> crea un objeto con una propiedad <code>.current</code></li>
+      <li>Se conecta a un elemento con el atributo <code>ref</code> en JSX</li>
+      <li><code>inputRef.current?.focus()</code> — acceso directo a métodos del DOM</li>
+    </ul>
+    <div class="visual-note">Código de FormularioTarea con inputRef, resaltando el atributo ref y el .current.</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide section-slide">
+    <h2>useRef como "cajita" de memoria</h2>
+    <ul style="text-align:left; display:inline-block;">
+      <li>Segundo uso de useRef: guardar valores sin re-render</li>
+    </ul>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>useRef para valores internos</h2>
+    <ul>
+      <li>Ejemplo: guardar el id de un <code>setInterval</code> para poder detenerlo</li>
+      <li>Ese dato no le importa a la pantalla, solo a la lógica interna</li>
+      <li>Guardarlo con <code>useState</code> generaría renders innecesarios</li>
+    </ul>
+    <div class="visual-note">Código de Cronometro, resaltando intervaloRef.current = setInterval(...).</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>useState vs. useRef</h2>
+    <table class="compare">
+      <tr><th></th><th>useState</th><th>useRef</th></tr>
+      <tr><td>¿Dispara render?</td><td>Sí</td><td>No</td></tr>
+      <tr><td>¿Se mantiene entre renders?</td><td>Sí</td><td>Sí</td></tr>
+    </table>
+    <ul>
+      <li>Regla simple: si el cambio debe verse en pantalla → useState; si es interno → useRef</li>
+    </ul>
+    <div class="visual-note">Pedir ejemplos propios de cada alumno antes de seguir, para chequear comprensión.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Demo en vivo: foco automático y cronómetro</h2>
+    <ol>
+      <li>Conectar <code>useRef</code> al input de <code>FormularioTarea</code></li>
+      <li>Enfocar y limpiar el input después de agregar una tarea</li>
+      <li>Armar el Cronometro y mostrar en consola que actualizar <code>.current</code> no re-renderiza</li>
+    </ol>
+    <div class="visual-note">Editor de código en vivo + consola del navegador abierta.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Foco automático al montar</h2>
+    <ul>
+      <li><code>CampoBusqueda</code> debe recibir el foco automáticamente al aparecer en pantalla</li>
+      <li>Combina <code>useRef</code> con <code>useEffect</code> (dependencias vacías)</li>
+    </ul>
+    <div class="visual-note">Starter code disponible.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Contador de clics silencioso</h2>
+    <ul>
+      <li>Guardar la cantidad de clics en un useRef, no en useState</li>
+      <li>Mostrar el valor solo cuando se consulta explícitamente (alert o texto)</li>
+    </ul>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Auto-foco en la TODO List</h2>
+    <ul>
+      <li>Después de agregar una tarea, limpiar y re-enfocar el input</li>
+      <li>Aplicado sobre tu propia TODO List o una versión simplificada</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Cronómetro con pausa</h2>
+    <ul>
+      <li>Botones Iniciar, Pausar y Reiniciar</li>
+      <li>Pausar no debe perder los segundos acumulados</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ useRef(valorInicial) devuelve un objeto con .current</li>
+      <li>✅ Cambiar .current no dispara un nuevo render</li>
+      <li>✅ Sirve para acceder al DOM (foco, scroll) usando el atributo ref</li>
+      <li>✅ Sirve para guardar valores internos que no afectan la pantalla</li>
+      <li>✅ Regla simple: si se debe ver en pantalla, useState; si es interno, useRef</li>
+    </ul>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 03 — useMemo: evitando cálculos innecesarios</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 16</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","2 min","1 min","5 min","1 min","5 min","4 min","12 min","8 min","10 min","12 min","15 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Aclarar que hoy es un hook nuevo, distinto en espíritu a los que vieron hasta ahora.",
+    "Contrastar: hoy vemos algo que \"recuerda\" sin disparar render.",
+    "Ninguno adicional.",
+    "Conectar con la frustración real de tener que hacer clic de nuevo cada vez.",
+    "Ninguno adicional.",
+    "Explicar el ?. como chequeo de seguridad mientras el DOM todavía no está listo.",
+    "Ninguno adicional.",
+    "Enfatizar: \"a la pantalla no le importa el id del intervalo, solo nos importa a nosotros.\"",
+    "Pedir ejemplos propios de cada alumno antes de seguir, para chequear comprensión.",
+    "Remarcar el console.log(\"render\") como evidencia visual del concepto.",
+    "Pista disponible si se traban con el useEffect.",
+    "El objetivo es que noten \"en carne propia\" que .current no re-renderiza.",
+    "Conectar directamente con el avance del TP final.",
+    "Solo para quienes terminaron antes.",
+    "Ninguno adicional.",
+    "Anticipar que useRef y useMemo se pueden combinar con los custom hooks ya vistos."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>

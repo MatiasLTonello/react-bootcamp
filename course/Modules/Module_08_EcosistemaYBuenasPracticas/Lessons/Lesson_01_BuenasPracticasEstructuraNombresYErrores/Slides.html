@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buenas Prácticas: Estructura, Nombres y Lectura de Errores — Lección 01</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul, .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .visual-note {
+    margin-top: 1.2rem;
+    font-style: italic;
+    color: #555;
+    font-size: 1rem;
+    border-left: 3px solid var(--secondary);
+    padding-left: 0.8rem;
+  }
+  .notes-toggle {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 20;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .notes-panel {
+    position: fixed;
+    bottom: 4rem;
+    right: 1rem;
+    width: 380px;
+    max-height: 40vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    font-size: 0.9rem;
+    z-index: 20;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .notes-panel.open { display: block; }
+  .notes-panel strong { color: var(--primary); }
+  .timing {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--secondary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Buenas Prácticas: Estructura, Nombres y Lectura de Errores</h1>
+    <div class="subtitle">Módulo 08 — Ecosistema y Buenas Prácticas · Lección 01</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que ya tenés en la caja de herramientas</h2>
+    <ul>
+      <li>Componentes, props, estado, eventos, listas y formularios</li>
+      <li><code>useEffect</code>, <code>useContext</code>, custom hooks, <code>useRef</code>, <code>useMemo</code></li>
+      <li>Con esto ya podés construir toda la lógica de la TODO List</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder organizar tu proyecto en carpetas, nombrar tus componentes con claridad y leer un error de React sin entrar en pánico."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide title-slide">
+    <h1>Estructura de carpetas</h1>
+    <div class="subtitle">Un lugar para cada cosa</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>Una estructura simple que alcanza</h2>
+    <ul>
+      <li><code>components/</code> → componentes reutilizables</li>
+      <li><code>hooks/</code> → custom hooks</li>
+      <li><code>context/</code> → contextos</li>
+      <li><code>App.jsx</code> y <code>main.jsx</code> sueltos en <code>src/</code></li>
+    </ul>
+    <div class="visual-note">Regla de oro: si dos personas no se ponen de acuerdo en dónde va un archivo, la estructura es demasiado compleja para el tamaño del proyecto.</div>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide title-slide">
+    <h1>Nombres claros</h1>
+    <div class="subtitle">Que el código se explique solo</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Convenciones de nombres</h2>
+    <ul>
+      <li>Componentes en PascalCase (<code>Tarea</code>, <code>ListaDeTareas</code>)</li>
+      <li>Funciones y variables en camelCase descriptivo (<code>agregarTarea</code>, no <code>data</code>)</li>
+      <li>Props claras, no genéricas (<code>texto</code>, no <code>a</code>)</li>
+      <li>Hooks siempre empiezan con <code>use</code></li>
+      <li>Booleanos que se leen como pregunta (<code>estaCompletada</code>, <code>esValido</code>)</li>
+    </ul>
+    <div class="visual-note">Pregunta ancla: "¿alguien que nunca vio este código entendería qué hace solo con el nombre?"</div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide title-slide">
+    <h1>Lectura de errores</h1>
+    <div class="subtitle">Leer sin pánico</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <h2>Cómo leer un error de React</h2>
+    <ol>
+      <li>¿Es <code>Error</code> (rompe la app) o <code>Warning</code> (funciona, pero algo no está bien)?</li>
+      <li>Leer el mensaje principal completo</li>
+      <li>Revisar el stack trace: archivo y línea señalados</li>
+    </ol>
+    <div class="visual-note">Insistir: leer todo el mensaje antes de tocar código.</div>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Errores comunes que vas a ver seguido</h2>
+    <ul>
+      <li><code>Cannot read properties of undefined</code> → acceso a algo que no existe todavía</li>
+      <li><code>Each child in a list should have a unique "key" prop</code> → falta <code>key</code> en un <code>.map()</code></li>
+      <li><code>Too many re-renders</code> → estado actualizado directamente en el render</li>
+      <li><code>useEffect has a missing dependency</code> → warning del linter, revisar el array de dependencias</li>
+      <li><code>Objects are not valid as a React child</code> → intentar renderizar un objeto directo</li>
+    </ul>
+    <div class="visual-note">No pedir que los memoricen — el objetivo es que los reconozcan cuando aparezcan.</div>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <h2>Demo en vivo: Ordenando y depurando en vivo</h2>
+    <ol>
+      <li>Reorganizar una carpeta desordenada en <code>components/</code>, <code>hooks/</code>, <code>context/</code></li>
+      <li>Renombrar un componente y una función mal nombrados</li>
+      <li>Provocar y leer, uno por uno, tres errores comunes en la consola</li>
+    </ol>
+    <div class="visual-note">Leer cada error en voz alta con el grupo antes de corregirlo.</div>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — Renombrar para que se entienda</h2>
+    <ul>
+      <li>Archivo <code>Componente1.jsx</code> con nombres pobres (<code>f()</code>, <code>x</code>, prop <code>a</code>)</li>
+      <li>Renombrar todo siguiendo las convenciones, sin cambiar el comportamiento</li>
+    </ul>
+    <div class="visual-note">Recordar que el comportamiento del componente no debe cambiar, solo los nombres.</div>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 2 — Ordenar una carpeta desordenada</h2>
+    <ul>
+      <li>Mini proyecto con 6 archivos sueltos en <code>src/</code></li>
+      <li>Crear <code>components/</code>, <code>hooks/</code>, <code>context/</code> y mover cada archivo</li>
+      <li>Actualizar los imports para que siga funcionando</li>
+    </ul>
+    <div class="visual-note">Circular para ayudar con errores de import tras mover archivos (ruta relativa mal actualizada).</div>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Cazar y arreglar errores</h2>
+    <ul>
+      <li>Mini TODO List con 3 bugs intencionales</li>
+      <li>Leer cada error en consola, anotar la causa en un comentario, corregirlo</li>
+    </ul>
+    <div class="visual-note">Pista: si el error menciona un componente desconocido, revisar primero el stack trace.</div>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Tu checklist de code review</h2>
+    <ul>
+      <li>Escribir 5 a 8 puntos propios para revisar antes de dar por terminado un componente</li>
+    </ul>
+    <div class="visual-note">Esta lista la van a reutilizar durante el proyecto final — vale la pena que sea genuinamente propia.</div>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Una estructura simple (<code>components/</code>, <code>hooks/</code>, <code>context/</code>) alcanza para este proyecto</li>
+      <li>✅ Un buen nombre se entiende sin leer el resto del código</li>
+      <li>✅ Los errores de React casi siempre dicen qué pasó y dónde: leer todo antes de tocar código</li>
+      <li>✅ Reconocer de memoria: falta de <code>key</code>, acceso a <code>undefined</code>, "too many re-renders"</li>
+      <li>✅ Orden y nombres claros reducen bugs y facilitan trabajar en equipo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 17 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Lección 02 — Ecosistema React y Flujo de Trabajo con GitHub</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 17</div>
+<div class="timing" id="timing">1 min</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+<div class="notes-panel" id="notesPanel"></div>
+
+<script>
+  const timings = ["1 min","2 min","1 min","1 min","4 min","1 min","5 min","1 min","4 min","5 min","10 min","8 min","10 min","12 min","8 min (solo para quienes lleguen)","3 min","1 min"];
+  const talkingPoints = [
+    "Marcar que hoy no hay conceptos técnicos nuevos de React — es la lección de \"criterio\", que van a usar todos los días durante el proyecto final.",
+    "Aclarar que técnicamente ya tienen todo lo necesario — lo que falta es orden y criterio, no más sintaxis.",
+    "Ninguno adicional.",
+    "Transición hacia el primer bloque de la explicación guiada.",
+    "Regla de oro: si dos personas no se ponen de acuerdo en dónde va un archivo, la estructura es demasiado compleja para el tamaño del proyecto.",
+    "Transición hacia el segundo bloque.",
+    "Pregunta ancla: \"¿alguien que nunca vio este código entendería qué hace solo con el nombre?\"",
+    "Transición hacia el tercer bloque.",
+    "Insistir: leer todo el mensaje antes de tocar código.",
+    "No pedir que los memoricen — el objetivo es que los reconozcan cuando aparezcan.",
+    "Leer cada error en voz alta con el grupo antes de corregirlo.",
+    "Recordar que el comportamiento del componente no debe cambiar, solo los nombres.",
+    "Circular para ayudar con errores de import tras mover archivos (ruta relativa mal actualizada).",
+    "Pista: si el error menciona un componente desconocido, revisar primero el stack trace.",
+    "Esta lista la van a reutilizar durante el proyecto final — vale la pena que sea genuinamente propia.",
+    "Ninguno adicional.",
+    "Los criterios de orden y nombres de hoy son justo lo que se va a revisar en cada commit del proyecto final."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const timingEl = document.getElementById('timing');
+  const notesPanel = document.getElementById('notesPanel');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    timingEl.textContent = timings[current];
+    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  document.getElementById('notesToggle').addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+  });
+
+  render();
+</script>
+
+</body>
+</html>
