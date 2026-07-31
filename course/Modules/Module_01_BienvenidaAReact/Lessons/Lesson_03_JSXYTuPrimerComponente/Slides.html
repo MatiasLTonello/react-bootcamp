@@ -63,13 +63,30 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
+  }
+  .rule-card {
+    background: #f3f0f7;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--secondary);
+  }
+  .rule-card .rule-title {
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
     font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  }
+  .rule-card pre {
+    margin: 0;
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
   }
   .notes-toggle {
     position: fixed;
@@ -206,7 +223,6 @@
       <li>No es HTML real — se transforma por detrás en código JS</li>
       <li>Nos deja describir la estructura visual dentro del componente</li>
     </ul>
-    <div class="visual-note">Aclarar que no hace falta entender la transformación interna, solo saber usarlo.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -218,7 +234,38 @@
       <li>Atributos en camelCase (<code>onClick</code>, <code>tabIndex</code>)</li>
       <li>JavaScript adentro del JSX con <code>{ }</code></li>
     </ul>
-    <div class="visual-note">4 snippets cortos, uno por regla, en formato de tarjetas.</div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <span class="rule-title">Un único elemento padre</span>
+        <pre><code>return (
+  &lt;div&gt;
+    &lt;h2&gt;...&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/div&gt;
+);</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">HTML: class → JSX: className</span>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;div class="tarjeta"&gt;
+
+// JSX
+&lt;div className="tarjeta"&gt;</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">Atributos en camelCase</span>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;button onclick="..."&gt;
+
+// JSX
+&lt;button onClick={...}&gt;</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">JS dentro del JSX con { }</span>
+        <pre><code>const nombre = "Valentina";
+return &lt;h1&gt;Hola, {nombre}!&lt;/h1&gt;;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -241,7 +288,6 @@
       <li>4. Meter una variable de JS dentro del JSX con <code>{ }</code></li>
       <li>5. Provocar el error de "elementos sin padre" y solucionarlo</li>
     </ul>
-    <div class="visual-note">El error de JSX sin padre es un clásico — vale la pena mostrarlo a propósito para que lo reconozcan después.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -309,14 +355,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

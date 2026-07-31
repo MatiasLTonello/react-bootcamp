@@ -63,13 +63,88 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .tree-compare {
+    display: flex;
+    gap: 1.5rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
+  }
+  .tree-col {
+    flex: 1;
+    background: #f6f4f9;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #e0dbe8;
+  }
+  .tree-label {
+    font-weight: 700;
     font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  .tree-col pre {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .compare {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+  }
+  .compare-col {
+    flex: 1;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid #e0dbe8;
+  }
+  .compare-col.compare-bad { background: #fbf2f2; border-color: #e6c8c8; }
+  .compare-col.compare-good { background: #f2f8ee; border-color: #cfe6bd; }
+  .compare-label {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .compare-bad .compare-label { color: #a33; }
+  .compare-good .compare-label { color: var(--secondary); }
+  .compare-col pre {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .console-demo {
+    margin-top: 1.2rem;
+    background: #1e1e1e;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .console-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #333;
+  }
+  .console-row:last-child { border-bottom: none; }
+  .console-tag {
+    flex: 0 0 auto;
+    background: var(--secondary);
+    color: #1e1e1e;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .console-text {
+    background: transparent;
+    color: #f0f0f0;
+    font-size: 0.95rem;
+    padding: 0;
   }
   .notes-toggle {
     position: fixed;
@@ -201,7 +276,33 @@
       <li><code>context/</code> → contextos</li>
       <li><code>App.jsx</code> y <code>main.jsx</code> sueltos en <code>src/</code></li>
     </ul>
-    <div class="visual-note">Regla de oro: si dos personas no se ponen de acuerdo en dónde va un archivo, la estructura es demasiado compleja para el tamaño del proyecto.</div>
+    <div class="tree-compare">
+      <div class="tree-col">
+        <div class="tree-label">Antes</div>
+<pre>src/
+  Tarea.jsx
+  ListaDeTareas.jsx
+  useTareas.js
+  useLocalStorage.js
+  TareasContext.jsx
+  App.jsx
+  main.jsx</pre>
+      </div>
+      <div class="tree-col">
+        <div class="tree-label">Después</div>
+<pre>src/
+  components/
+    Tarea.jsx
+    ListaDeTareas.jsx
+  hooks/
+    useTareas.js
+    useLocalStorage.js
+  context/
+    TareasContext.jsx
+  App.jsx
+  main.jsx</pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -221,7 +322,25 @@
       <li>Hooks siempre empiezan con <code>use</code></li>
       <li>Booleanos que se leen como pregunta (<code>estaCompletada</code>, <code>esValido</code>)</li>
     </ul>
-    <div class="visual-note">Pregunta ancla: "¿alguien que nunca vio este código entendería qué hace solo con el nombre?"</div>
+    <div class="compare">
+      <div class="compare-col compare-bad">
+        <div class="compare-label">Nombres pobres</div>
+<pre><code>function f(a) {
+  return a.map(x =&gt;
+    &lt;div&gt;{x.b}&lt;/div&gt;
+  );
+}</code></pre>
+      </div>
+      <div class="compare-col compare-good">
+        <div class="compare-label">Nombres claros</div>
+<pre><code>function ListaDeTareas({ tareas }) {
+  return tareas.map(tarea =&gt;
+    &lt;Tarea key={tarea.id}
+      texto={tarea.texto} /&gt;
+  );
+}</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 08 -->
@@ -239,7 +358,20 @@
       <li>Leer el mensaje principal completo</li>
       <li>Revisar el stack trace: archivo y línea señalados</li>
     </ol>
-    <div class="visual-note">Insistir: leer todo el mensaje antes de tocar código.</div>
+    <div class="console-demo">
+      <div class="console-row">
+        <span class="console-tag">1 · Tipo</span>
+        <code class="console-text">Warning</code>
+      </div>
+      <div class="console-row">
+        <span class="console-tag">2 · Mensaje</span>
+        <code class="console-text">Each child in a list should have a unique "key" prop.</code>
+      </div>
+      <div class="console-row">
+        <span class="console-tag">3 · Stack trace</span>
+        <code class="console-text">at ListaDeTareas (src/components/ListaDeTareas.jsx:12)</code>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 10 -->
@@ -252,7 +384,6 @@
       <li><code>useEffect has a missing dependency</code> → warning del linter, revisar el array de dependencias</li>
       <li><code>Objects are not valid as a React child</code> → intentar renderizar un objeto directo</li>
     </ul>
-    <div class="visual-note">No pedir que los memoricen — el objetivo es que los reconozcan cuando aparezcan.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -263,7 +394,6 @@
       <li>Renombrar un componente y una función mal nombrados</li>
       <li>Provocar y leer, uno por uno, tres errores comunes en la consola</li>
     </ol>
-    <div class="visual-note">Leer cada error en voz alta con el grupo antes de corregirlo.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -274,7 +404,6 @@
       <li>Archivo <code>Componente1.jsx</code> con nombres pobres (<code>f()</code>, <code>x</code>, prop <code>a</code>)</li>
       <li>Renombrar todo siguiendo las convenciones, sin cambiar el comportamiento</li>
     </ul>
-    <div class="visual-note">Recordar que el comportamiento del componente no debe cambiar, solo los nombres.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -286,7 +415,6 @@
       <li>Crear <code>components/</code>, <code>hooks/</code>, <code>context/</code> y mover cada archivo</li>
       <li>Actualizar los imports para que siga funcionando</li>
     </ul>
-    <div class="visual-note">Circular para ayudar con errores de import tras mover archivos (ruta relativa mal actualizada).</div>
   </section>
 
   <!-- Slide 14 -->
@@ -297,7 +425,6 @@
       <li>Mini TODO List con 3 bugs intencionales</li>
       <li>Leer cada error en consola, anotar la causa en un comentario, corregirlo</li>
     </ul>
-    <div class="visual-note">Pista: si el error menciona un componente desconocido, revisar primero el stack trace.</div>
   </section>
 
   <!-- Slide 15 -->
@@ -307,7 +434,6 @@
     <ul>
       <li>Escribir 5 a 8 puntos propios para revisar antes de dar por terminado un componente</li>
     </ul>
-    <div class="visual-note">Esta lista la van a reutilizar durante el proyecto final — vale la pena que sea genuinamente propia.</div>
   </section>
 
   <!-- Slide 16 -->
@@ -332,14 +458,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 17</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

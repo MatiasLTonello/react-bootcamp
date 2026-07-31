@@ -64,13 +64,23 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  table.compare {
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    border-collapse: collapse;
+    font-size: 1.2rem;
+    width: 100%;
+  }
+  table.compare th, table.compare td {
+    border: 1px solid #ddd;
+    padding: 0.6rem 1rem;
+    text-align: left;
+  }
+  table.compare th {
+    background: var(--primary);
+    color: white;
+  }
+  table.compare tr:nth-child(even) td {
+    background: #f7f5fa;
   }
   .notes-toggle {
     position: fixed;
@@ -179,7 +189,6 @@
       <li>Estado central en el contexto, expuesto con <code>useTareas</code></li>
       <li>Contador que se recalcula solo</li>
     </ul>
-    <div class="visual-note">Sobre esta base sólida vamos a sumar funcionalidad, no a rehacer nada.</div>
   </section>
 
   <!-- Slide 03 -->
@@ -204,7 +213,11 @@ const tareasFiltradas = tareas.filter(t => {
   if (filtro === "completadas") return t.completada;
   return true;
 });</code></pre>
-    <div class="visual-note"><code>ListaTareas</code> usa <code>tareasFiltradas</code>; <code>ContadorPendientes</code> sigue usando <code>tareas</code> completo.</div>
+    <table class="compare">
+      <tr><th>Componente</th><th>Qué lista usa</th></tr>
+      <tr><td><code>ListaTareas</code></td><td><code>tareasFiltradas</code></td></tr>
+      <tr><td><code>ContadorPendientes</code></td><td><code>tareas</code> completo, sin filtrar</td></tr>
+    </table>
   </section>
 
   <!-- Slide 06 -->
@@ -225,7 +238,6 @@ const tareasFiltradas = tareas.filter(t => {
 useEffect(() => {
   localStorage.setItem("tareas", JSON.stringify(tareas));
 }, [tareas]);</code></pre>
-    <div class="visual-note">La función de inicialización evita leer localStorage en cada render.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -238,7 +250,11 @@ inputRef.current?.focus();</code></pre>
       <li>Sirve para interactuar con el DOM directamente</li>
       <li>No es para guardar datos que afectan lo que se ve en pantalla</li>
     </ul>
-    <div class="visual-note">Diferenciar claramente useRef de useState — cuándo corresponde cada uno.</div>
+    <table class="compare">
+      <tr><th></th><th>useState</th><th>useRef</th></tr>
+      <tr><td>¿Dispara re-render al cambiar?</td><td>Sí</td><td>No</td></tr>
+      <tr><td>¿Para qué sirve?</td><td>Datos que se muestran en pantalla</td><td>Acceder al DOM o guardar un valor mutable entre renders</td></tr>
+    </table>
   </section>
 
   <!-- Slide 09 -->
@@ -251,7 +267,6 @@ inputRef.current?.focus();</code></pre>
       <li>Evita recalcular en renders que no dependen de <code>tareas</code> ni <code>filtro</code></li>
       <li>En una lista chica, el impacto real es mínimo — se usa para practicar el patrón con criterio</li>
     </ul>
-    <div class="visual-note">Ser honestos: no todo uso de useMemo es indispensable, pero hay que saber cuándo aplicarlo bien.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -264,7 +279,6 @@ inputRef.current?.focus();</code></pre>
       <li>useMemo en el filtrado, con explicación honesta del impacto</li>
       <li>Commit: "feat: agregar filtros, persistencia y mejoras con useRef/useMemo"</li>
     </ol>
-    <div class="visual-note">El momento de recargar la página (F5) y ver que las tareas persisten suele generar buena reacción — dejarlo respirar.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -329,14 +343,14 @@ inputRef.current?.focus();</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 16</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

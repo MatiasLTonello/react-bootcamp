@@ -63,14 +63,24 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .codecompare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
   }
+  .codecompare-col {
+    background: #f7f5fa;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+  }
+  .codecompare-col h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    color: var(--primary);
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+  }
+  .codecompare-col pre { margin: 0; font-size: 0.85rem; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -193,7 +203,33 @@
       <li>Escribir el mismo <code>useState</code> dos veces = duplicación</li>
       <li>Si cambia la lógica, hay que acordarse de cambiarla en los dos lugares</li>
     </ul>
-    <div class="visual-note">Dos bloques de código lado a lado, casi idénticos, resaltando la duplicación.</div>
+    <div class="codecompare">
+      <div class="codecompare-col">
+        <h3>JS puro — funciones sueltas</h3>
+<pre><code>let formularioVisible = false;
+let filtrosVisibles = false;
+
+function alternarFormulario() {
+  formularioVisible = !formularioVisible;
+}
+
+function alternarFiltros() {
+  filtrosVisibles = !filtrosVisibles;
+}</code></pre>
+      </div>
+      <div class="codecompare-col">
+        <h3>React — el mismo problema, duplicado</h3>
+<pre><code>function FormularioTarea() {
+  const [visible, setVisible] = useState(false);
+  // ...
+}
+
+function PanelFiltros() {
+  const [visible, setVisible] = useState(false);
+  // ...
+}</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -204,7 +240,15 @@
       <li>Su nombre empieza con <code>use</code></li>
       <li>Puede llamar a otros hooks por dentro (<code>useState</code>, <code>useEffect</code>, <code>useContext</code>)</li>
     </ul>
-    <div class="visual-note">Código de useToggle completo, resaltando el return.</div>
+    <pre><code>function useToggle(valorInicial = false) {
+  const [valor, setValor] = useState(valorInicial);
+
+  function alternar() {
+    setValor((actual) => !actual);
+  }
+
+  return { valor, alternar };
+}</code></pre>
   </section>
 
   <!-- Slide 06 -->
@@ -235,7 +279,18 @@
       <li>Se usa igual que <code>useState</code>, pero con memoria persistente</li>
       <li><code>const [tareas, setTareas] = useLocalStorage("tareas", [])</code></li>
     </ul>
-    <div class="visual-note">Código completo de useLocalStorage, con el useState y el useEffect resaltados por separado.</div>
+    <pre><code>function useLocalStorage(clave, valorInicial) {
+  const [valor, setValor] = useState(() => {
+    const guardado = localStorage.getItem(clave);
+    return guardado ? JSON.parse(guardado) : valorInicial;
+  });
+
+  useEffect(() => {
+    localStorage.setItem(clave, JSON.stringify(valor));
+  }, [clave, valor]);
+
+  return [valor, setValor];
+}</code></pre>
   </section>
 
   <!-- Slide 09 -->
@@ -246,7 +301,6 @@
       <li>Extraer la lógica a <code>useToggle</code> y reemplazarla en el componente</li>
       <li>Aplicar el mismo hook a un segundo componente sin reescribir nada</li>
     </ol>
-    <div class="visual-note">Editor de código en vivo, split antes/después.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -257,7 +311,6 @@
       <li>Reescribí <code>TarjetaInfo</code> para usar <code>useToggle</code> en vez de <code>useState</code> manual</li>
       <li>El comportamiento visual debe quedar igual</li>
     </ul>
-    <div class="visual-note">Starter code disponible.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -288,7 +341,6 @@
       <li><code>useArray(inicial)</code> con <code>agregar</code>, <code>quitar</code> y <code>limpiar</code></li>
       <li>Aplicarlo para manejar el array de tareas de la TODO List</li>
     </ul>
-    <div class="visual-note">Solo para quienes terminaron antes — no es obligatorio para avanzar.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -313,14 +365,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

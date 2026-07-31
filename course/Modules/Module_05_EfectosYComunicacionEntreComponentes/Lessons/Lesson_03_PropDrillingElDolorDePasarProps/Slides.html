@@ -63,14 +63,32 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    flex-wrap: wrap;
   }
+  .flow-step {
+    background: #f3f0f7;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .flow-step.dim { opacity: 0.55; border-style: dashed; }
+  .flow-step .flow-tag {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-top: 0.3rem;
+  }
+  .flow-arrow { font-size: 1.6rem; color: var(--secondary); font-weight: 700; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -203,7 +221,6 @@
       <li>Tiene que "bajar" tres niveles para llegar a destino</li>
     </ul>
     <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Tarea (la usa de verdad) ✅</div>
-    <div class="visual-note">Señalar que cada nivel intermedio es un "cartero" que entrega un sobre sin abrirlo.</div>
   </section>
 
   <!-- Slide 05 -->
@@ -225,7 +242,15 @@ function ListaDeTareas({ tareas, eliminarTarea }) {
 function Tarea({ tarea, eliminarTarea }) {
   return &lt;button onClick={() => eliminarTarea(tarea.id)}&gt;Eliminar&lt;/button&gt;; // acá sí se usa
 }</code></pre>
-    <div class="visual-note">Preguntar: "¿alguien nota algo raro en que PanelDeTareas reciba esta prop?"</div>
+    <div class="flow">
+      <div class="flow-step">App<span class="flow-tag">crea eliminarTarea</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dim">PanelDeTareas<span class="flow-tag">solo reenvía</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dim">ListaDeTareas<span class="flow-tag">solo reenvía</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Tarea<span class="flow-tag">usa eliminarTarea ✅</span></div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -236,7 +261,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Agregar una prop nueva = tocar todos los niveles de la cadena</li>
       <li>Reordenar la jerarquía puede romper el reenvío</li>
     </ul>
-    <div class="visual-note">Conectar con la Lección 01 del Módulo 01: "mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM".</div>
   </section>
 
   <!-- Slide 07 -->
@@ -247,7 +271,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>El problema es la cadena larga de reenvío sin uso real en el medio</li>
       <li>Cuantos más niveles y más datos compartidos, peor el dolor</li>
     </ul>
-    <div class="visual-note">Aclarar esto explícitamente para que no saquen la conclusión de "las props están mal".</div>
   </section>
 
   <!-- Slide 08 -->
@@ -259,7 +282,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>3. Agregar una prop nueva (<code>marcarComoFavorita</code>) y contar cuántos archivos hay que tocar</li>
       <li>4. Cerrar sin resolver: "esto se llama prop drilling, y useContext lo resuelve"</li>
     </ul>
-    <div class="visual-note">Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -270,7 +292,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Código dado: App → Encabezado → MenuUsuario → BotonCerrarSesion</li>
       <li>Marcá dónde <code>cerrarSesion</code> se usa de verdad y dónde solo pasa de largo</li>
     </ul>
-    <div class="visual-note">Ejercicio de lectura, no de escritura — sirve para entrenar el "ojo" antes de programarlo.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -281,7 +302,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Starter: App con estado <code>usuario</code>, y <code>TarjetaUsuario</code> vacío</li>
       <li>Creá <code>Layout</code> y <code>Sidebar</code> intermedios y pasá <code>usuario</code> por los 3 niveles</li>
     </ul>
-    <div class="visual-note">Recordar que hay que tipar las props en cada componente intermedio.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -292,7 +312,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Agregá <code>cambiarTema</code> a la cadena del Ejercicio 2</li>
       <li>Contá cuántos archivos tuviste que tocar para que llegue a destino</li>
     </ul>
-    <div class="visual-note">Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -302,8 +321,8 @@ function Tarea({ tarea, eliminarTarea }) {
     <ul>
       <li>Diseñá en papel la jerarquía de una red social (Feed → Post → Comentarios → Comentario → BotonLike)</li>
       <li>Marcá qué props atravesarían toda la cadena</li>
+      <li>No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código</li>
     </ul>
-    <div class="visual-note">No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -328,14 +347,14 @@ function Tarea({ tarea, eliminarTarea }) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

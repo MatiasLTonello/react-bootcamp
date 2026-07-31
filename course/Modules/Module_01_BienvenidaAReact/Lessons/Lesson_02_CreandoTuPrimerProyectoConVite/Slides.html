@@ -63,14 +63,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -202,7 +194,6 @@
 # Elegir: React + TypeScript
 cd mi-primer-proyecto && npm install
 npm run dev</code></pre>
-    <div class="visual-note">Snippet de terminal con los 4 comandos en orden.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -214,7 +205,11 @@ npm run dev</code></pre>
       <li><code>src/App.tsx</code> → nuestro primer componente</li>
       <li><code>src/</code> → donde va a vivir casi todo nuestro código</li>
     </ul>
-    <div class="visual-note">Árbol de carpetas simplificado, resaltando index.html, main.tsx y App.tsx.</div>
+    <pre><code>mi-primer-proyecto/
+├── index.html        → &lt;div id="root"&gt;
+└── src/
+    ├── main.tsx       → conecta App con index.html
+    └── App.tsx        → nuestro primer componente</code></pre>
   </section>
 
   <!-- Slide 07 -->
@@ -226,7 +221,6 @@ npm run dev</code></pre>
       <li>3. Modificar el texto de bienvenida en <code>App.tsx</code> y ver el cambio en vivo</li>
       <li>4. Mostrar la conexión <code>index.html</code> → <code>main.tsx</code> → <code>App.tsx</code></li>
     </ul>
-    <div class="visual-note">Pantalla compartida con terminal + editor + navegador visibles a la vez.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -293,14 +287,14 @@ npm run dev</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 13</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

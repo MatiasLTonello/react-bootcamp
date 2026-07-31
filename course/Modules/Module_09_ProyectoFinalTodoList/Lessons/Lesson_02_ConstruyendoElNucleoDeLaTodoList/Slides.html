@@ -64,14 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -179,7 +171,6 @@
       <li>Árbol de componentes con esqueletos vacíos</li>
       <li>Repositorio de GitHub con la estructura inicial</li>
     </ul>
-    <div class="visual-note">Hoy llenamos esas casillas con lógica real, empezando por el contexto.</div>
   </section>
 
   <!-- Slide 03 -->
@@ -195,7 +186,6 @@
       <li>Vive en <code>TareasProvider</code>, no en un componente puntual</li>
       <li>Se expone a través de un custom hook: <code>useTareas()</code></li>
     </ul>
-    <div class="visual-note">Conectar con el Módulo 07: esto es un custom hook aplicado en un caso real.</div>
   </section>
 
   <!-- Slide 05 -->
@@ -206,7 +196,6 @@ setTareas(prev => prev.map(t =>
   t.id === id ? { ...t, completada: !t.completada } : t
 ));                                                // completar
 setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
-    <div class="visual-note">Remarcar: ninguna mutación directa, siempre se devuelve un array nuevo.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -216,7 +205,14 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Estado local: el texto en edición</li>
       <li>Al confirmar: valida que no esté vacío, llama a <code>agregarTarea</code>, limpia el input</li>
     </ul>
-    <div class="visual-note">Es el mismo patrón del Módulo 04 — el input nunca tiene memoria propia.</div>
+    <pre><code>function manejarEnvio(evento: FormEvent) {
+  evento.preventDefault();
+  const textoLimpio = texto.trim();
+  if (textoLimpio === "") return;
+
+  agregarTarea(textoLimpio);
+  setTexto("");
+}</code></pre>
   </section>
 
   <!-- Slide 07 -->
@@ -227,7 +223,14 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li><code>Tarea</code>: checkbox, texto tachado si está completada, botón eliminar</li>
       <li><code>ContadorPendientes</code>: se recalcula solo, nadie lo actualiza a mano</li>
     </ul>
-    <div class="visual-note">El contador es la prueba viva de la idea declarativa de la Lección 01 del curso.</div>
+    <pre><code>if (tareas.length === 0) {
+  return &lt;p&gt;No tenés tareas todavía. ¡Agregá la primera!&lt;/p&gt;;
+}
+return (
+  &lt;ul&gt;
+    {tareas.map(t =&gt; &lt;Tarea key={t.id} tarea={t} /&gt;)}
+  &lt;/ul&gt;
+);</code></pre>
   </section>
 
   <!-- Slide 08 -->
@@ -240,7 +243,6 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Implementar <code>ContadorPendientes</code></li>
       <li>Commit: "feat: agregar, completar y eliminar tareas con contexto"</li>
     </ol>
-    <div class="visual-note">Ir probando en el navegador después de cada paso, no solo al final.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -251,7 +253,6 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Starter code con la función incompleta</li>
       <li>Completá el <code>map</code> siguiendo el patrón visto</li>
     </ul>
-    <div class="visual-note">Verificar que devuelvan un array nuevo, no que modifiquen el original.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -262,7 +263,6 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Starter code de <code>FormularioNuevaTarea</code> sin validación</li>
       <li>Agregá la validación de texto vacío o solo espacios</li>
     </ul>
-    <div class="visual-note">Recordar <code>trim()</code> para detectar espacios en blanco.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -274,7 +274,6 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Probá: agregar, completar, eliminar, revisar el contador</li>
       <li>Hacé un commit cuando funcione</li>
     </ul>
-    <div class="visual-note">Circular activamente — este es el ejercicio más largo y más importante de la lección.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -285,7 +284,6 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
       <li>Función <code>editarTarea(id, nuevoTexto)</code> en el contexto</li>
       <li>Doble click sobre el texto → input editable</li>
     </ul>
-    <div class="visual-note">Aclarar que no hay que resolverlo con <code>useRef</code> necesariamente — puede ser con <code>useState</code> simple.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -310,14 +308,14 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

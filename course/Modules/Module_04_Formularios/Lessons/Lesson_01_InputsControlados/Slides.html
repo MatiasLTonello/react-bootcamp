@@ -63,13 +63,52 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
+  .compare {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.3rem;
+  }
+  .compare .col {
+    flex: 1;
+    min-width: 0;
+    background: #f6f4f9;
+    border: 1px solid #e2ddea;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .compare .col h4 {
+    margin: 0 0 0.6rem 0;
     font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    color: var(--primary);
+  }
+  .compare .col pre {
+    margin: 0;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: visible;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+  }
+  .flow .step {
+    background: var(--primary);
+    color: white;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .flow .arrow {
+    color: var(--secondary);
+    font-size: 1.6rem;
+    font-weight: 700;
   }
   .notes-toggle {
     position: fixed;
@@ -178,7 +217,6 @@
       <li>Renderizado condicional con ternarios y <code>&amp;&amp;</code></li>
       <li>Renderizado de listas con <code>.map()</code> para generar una <code>Tarea</code> por elemento</li>
     </ul>
-    <div class="visual-note">Señalar el hueco pendiente: hasta ahora, el texto de una tarea nueva siempre estuvo escrito a mano en el código.</div>
   </section>
 
   <!-- Slide 03 -->
@@ -194,7 +232,25 @@
       <li>React no tiene forma de "saber" qué hay adentro sin ir a buscarlo al DOM</li>
       <li>Perdemos justo lo que más nos interesa: reaccionar en el momento</li>
     </ul>
-    <div class="visual-note">Diagrama simple: input con un candado que dice "el navegador es dueño de este valor".</div>
+    <div class="compare">
+      <div class="col">
+        <h4>JS puro</h4>
+        <pre><code>const input = document.querySelector('#nombre');
+
+input.addEventListener('input', (e) => {
+  console.log(e.target.value); // hay que ir a buscarlo
+});</code></pre>
+      </div>
+      <div class="col">
+        <h4>React (input controlado)</h4>
+        <pre><code>const [texto, setTexto] = useState("");
+
+&lt;input
+  value={texto}
+  onChange={e => setTexto(e.target.value)}
+/&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -205,7 +261,17 @@
       <li><code>onChange</code>: se dispara en cada tecla, actualiza el estado con el nuevo valor</li>
       <li>El estado es la única fuente de verdad — React "controla" el input</li>
     </ul>
-    <div class="visual-note">Frase ancla: "el input ya no tiene memoria propia, todo sale del estado de React."</div>
+    <div class="flow">
+      <span class="step">Usuario escribe</span>
+      <span class="arrow">→</span>
+      <span class="step">onChange</span>
+      <span class="arrow">→</span>
+      <span class="step">setEstado</span>
+      <span class="arrow">→</span>
+      <span class="step">re-render</span>
+      <span class="arrow">→</span>
+      <span class="step">value actualizado</span>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -216,7 +282,25 @@
       <li><code>e.target.value</code> da el nuevo valor como <code>string</code></li>
       <li>Con función flecha en línea, TypeScript infiere el tipo solo</li>
     </ul>
-    <div class="visual-note">Snippet de código comparando función flecha en línea vs. función aparte tipada.</div>
+    <div class="compare">
+      <div class="col">
+        <h4>Función flecha en línea</h4>
+        <pre><code>&lt;input
+  value={texto}
+  onChange={(e) => setTexto(e.target.value)}
+/&gt;</code></pre>
+      </div>
+      <div class="col">
+        <h4>Función aparte, tipada</h4>
+        <pre><code>function manejarCambio(
+  e: React.ChangeEvent&lt;HTMLInputElement&gt;
+) {
+  setTexto(e.target.value);
+}
+
+&lt;input value={texto} onChange={manejarCambio} /&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -227,7 +311,6 @@
       <li>Ejemplo: vista previa en vivo, contador de caracteres</li>
       <li>Mismo principio declarativo del Módulo 01, ahora con texto que escribe el usuario</li>
     </ul>
-    <div class="visual-note">Captura simulada de un input con un &lt;p&gt; de vista previa debajo actualizándose letra por letra.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -238,7 +321,6 @@
       <li>Si arranca en <code>undefined</code>, React avisa "input no controlado que pasó a ser controlado"</li>
       <li>Elegir siempre un valor inicial del tipo correcto</li>
     </ul>
-    <div class="visual-note">Captura del warning típico de la consola del navegador.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -250,7 +332,6 @@
       <li>3. Error a propósito: <code>value</code> sin <code>onChange</code> → input "trabado"</li>
       <li>4. Aplicado a la TODO List: input de <code>nuevaTarea</code> con vista previa arriba de la lista</li>
     </ul>
-    <div class="visual-note">Editor de código en vivo, proyecto de la TODO List.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -282,7 +363,6 @@
       <li>Input controlado arriba de <code>ListaDeTareas</code></li>
       <li>Vista previa: "Vas a agregar: {nuevaTarea}"</li>
     </ul>
-    <div class="visual-note">Aclarar que todavía no se agrega la tarea a la lista — eso es la próxima lección.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -293,7 +373,6 @@
       <li>Componente <code>SelectorDeColor.tsx</code> con <code>input type="color"</code></li>
       <li>Un <code>&lt;div&gt;</code> que cambia de color de fondo en tiempo real</li>
     </ul>
-    <div class="visual-note">Mostrar que la misma idea de input controlado aplica a cualquier tipo de input, no solo texto.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -318,14 +397,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

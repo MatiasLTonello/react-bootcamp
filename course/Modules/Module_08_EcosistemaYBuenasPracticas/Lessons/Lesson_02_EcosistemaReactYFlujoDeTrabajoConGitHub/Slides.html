@@ -63,13 +63,69 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 140px;
+    background: #f6f4f9;
+    border: 1px solid #e0dbe8;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+  }
+  .flow-step.flow-step-highlight {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .flow-step.flow-step-highlight .flow-label,
+  .flow-step.flow-step-highlight .flow-desc { color: white; }
+  .flow-label {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+  }
+  .flow-label code { font-size: 0.85rem; }
+  .flow-desc {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
     color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    color: var(--secondary);
+    font-weight: 700;
+  }
+  .tip {
+    margin-top: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #f2f8ee;
+    border: 1px solid #cfe6bd;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    flex-wrap: wrap;
+  }
+  .tip-badge {
+    background: var(--secondary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    flex: 0 0 auto;
+  }
+  .tip-desc {
+    font-size: 0.95rem;
+    color: #444;
   }
   .notes-toggle {
     position: fixed;
@@ -200,7 +256,6 @@
       <li>Ejemplo: vista de "Tareas" y vista de "Perfil"</li>
       <li>No lo usamos en este curso — nuestra TODO List tiene una sola vista</li>
     </ul>
-    <div class="visual-note">Es la librería que más van a escuchar mencionar apenas terminen este curso.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -210,7 +265,6 @@
       <li>Redux / Zustand: para estado compartido en apps muy grandes (nosotros ya resolvimos esto con <code>useContext</code>)</li>
       <li>React Query: para pedir y sincronizar datos de un servidor (nuestra app no tiene backend real)</li>
     </ul>
-    <div class="visual-note">Remarcar que <code>useContext</code> alcanza perfectamente para el tamaño de nuestro proyecto — estas librerías resuelven problemas de escala mayor.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -220,7 +274,6 @@
       <li>Material UI, Chakra UI, y similares: botones, modales y formularios ya armados con estilo</li>
       <li>Nosotros seguimos escribiendo nuestro propio CSS</li>
     </ul>
-    <div class="visual-note">Frase de cierre del bloque: "no hace falta usar nada de esto hoy — alcanza con reconocerlo cuando lo escuchen."</div>
   </section>
 
   <!-- Slide 08 -->
@@ -248,7 +301,27 @@
       <li><code>git checkout -b nombre-de-la-rama</code></li>
       <li>Trabajar, commitear, subir, y abrir un Pull Request hacia <code>main</code></li>
     </ul>
-    <div class="visual-note">Aclarar que este flujo sirve incluso trabajando solos, no solo en equipo.</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-label">main</div>
+        <div class="flow-desc">funcionando</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-label"><code>git checkout -b rama</code></div>
+        <div class="flow-desc">copia paralela</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-label">Commits en la rama</div>
+        <div class="flow-desc"><code>main</code> no se toca</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-label">Pull Request</div>
+        <div class="flow-desc">hacia <code>main</code></div>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 11 -->
@@ -259,7 +332,26 @@
       <li>Revisarlo (uno mismo, un compañero o el docente) antes de hacer merge</li>
       <li>Ventaja: <code>main</code> siempre queda funcionando</li>
     </ul>
-    <div class="visual-note">Este es exactamente el flujo que van a usar durante todo el Módulo 09.</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-label">Push de la rama</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-label">Pull Request</div>
+        <div class="flow-desc">muestra el diff</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-label">Revisión</div>
+        <div class="flow-desc">uno mismo, compañero o docente</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step flow-step-highlight">
+        <div class="flow-label">Merge</div>
+        <div class="flow-desc"><code>main</code> actualizado y funcionando</div>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 12 -->
@@ -270,7 +362,6 @@
       <li>Agregar la funcionalidad con 2-3 commits chicos y descriptivos</li>
       <li>Subir la rama, abrir el PR, revisar el diff y hacer merge</li>
     </ol>
-    <div class="visual-note">Señalar cómo el historial de commits cuenta la historia del cambio.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -281,7 +372,6 @@
       <li>6 situaciones para emparejar con la librería correcta</li>
       <li>React Router, Redux/Zustand, React Query, librerías de UI</li>
     </ul>
-    <div class="visual-note">No hace falta usar ninguna librería — solo reconocerla.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -292,7 +382,6 @@
       <li>5 diffs de código sin mensaje</li>
       <li>Escribir un mensaje claro para cada uno, que diga qué se logró</li>
     </ul>
-    <div class="visual-note">Al cierre, comparar algunas respuestas en grupo.</div>
   </section>
 
   <!-- Slide 15 -->
@@ -303,7 +392,11 @@
       <li>Crear una rama para una funcionalidad chica en tu TODO List</li>
       <li>Al menos 2 commits claros, subir la rama, abrir PR, hacer merge</li>
     </ul>
-    <div class="visual-note">Pista: usar <code>git push -u origin nombre-de-la-rama</code> la primera vez que se sube una rama nueva.</div>
+    <div class="tip">
+      <span class="tip-badge">Tip</span>
+      <code>git push -u origin nombre-de-la-rama</code>
+      <span class="tip-desc">la primera vez que subís una rama nueva</span>
+    </div>
   </section>
 
   <!-- Slide 16 -->
@@ -314,7 +407,6 @@
       <li>Repositorio de práctica con dos ramas que chocan en la misma línea</li>
       <li>Mergear, ver el conflicto, entenderlo y resolverlo</li>
     </ul>
-    <div class="visual-note">Aclarar que ver un conflicto no es un error propio — es parte normal de trabajar con ramas.</div>
   </section>
 
   <!-- Slide 17 -->
@@ -339,14 +431,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 18</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

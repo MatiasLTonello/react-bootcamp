@@ -63,14 +63,43 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .codecompare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
   }
+  .codecompare-col {
+    background: #f7f5fa;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+  }
+  .codecompare-col h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    color: var(--primary);
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+  }
+  .codecompare-col pre { margin: 0; font-size: 0.85rem; }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: #f3f0f7;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .flow-step.flow-highlight { background: var(--primary); color: white; }
+  .flow-arrow { font-size: 1.4rem; color: var(--secondary); font-weight: 700; }
+  .flow-caption { font-size: 1rem; color: #555; margin-top: 0.6rem; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -193,7 +222,14 @@
       <li>Si el componente se re-renderiza por otro motivo (ej: abrir un menú), el filtrado se repite igual</li>
       <li>Con listas chicas no se nota, con listas grandes sí</li>
     </ul>
-    <div class="visual-note">Diagrama simple: render → filtrado se ejecuta, aunque solo cambió "menuAbierto".</div>
+    <div class="flow">
+      <span class="flow-step">Se abre el menú</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">El componente se re-renderiza</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step flow-highlight">El filtrado se ejecuta otra vez</span>
+    </div>
+    <p class="flow-caption">Aunque lo único que cambió fue "menuAbierto" — no la lista ni el texto de búsqueda.</p>
   </section>
 
   <!-- Slide 05 -->
@@ -209,7 +245,6 @@
   );
   // ...
 }</code></pre>
-    <div class="visual-note">Preguntar: "¿en qué casos este código se re-ejecuta sin necesidad?"</div>
   </section>
 
   <!-- Slide 06 -->
@@ -220,11 +255,33 @@
       <li>Guarda el resultado y solo recalcula si cambian las dependencias</li>
       <li>Se parece a useEffect en forma, pero devuelve un valor en vez de ejecutar un efecto</li>
     </ul>
-    <pre><code>const filtradas = useMemo(
-  () => tareas.filter(t => t.texto.includes(busqueda)),
+    <div class="codecompare">
+      <div class="codecompare-col">
+        <h3>JS puro — cachear a mano</h3>
+<pre><code>let cacheBusqueda = null;
+let cacheResultado = null;
+
+function obtenerFiltradas(tareas, busqueda) {
+  if (busqueda === cacheBusqueda) {
+    return cacheResultado;
+  }
+  cacheResultado = tareas.filter(t =>
+    t.texto.includes(busqueda)
+  );
+  cacheBusqueda = busqueda;
+  return cacheResultado;
+}</code></pre>
+      </div>
+      <div class="codecompare-col">
+        <h3>React — con useMemo</h3>
+<pre><code>const filtradas = useMemo(
+  () => tareas.filter(t =>
+    t.texto.includes(busqueda)
+  ),
   [tareas, busqueda]
 );</code></pre>
-    <div class="visual-note">Frase ancla: "useEffect hace algo, useMemo calcula algo."</div>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -246,7 +303,6 @@
       <li>Envolver en useMemo y repetir — el log ya no aparece</li>
       <li>Cambiar el texto de búsqueda — el log vuelve a aparecer</li>
     </ol>
-    <div class="visual-note">Editor de código en vivo + consola del navegador abierta.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -257,7 +313,6 @@
       <li><code>ResumenTareas</code> recalcula "pendientes" cada vez que cambia el tema</li>
       <li>Agregá un console.log, comprobalo, y aplicá useMemo con la dependencia correcta</li>
     </ul>
-    <div class="visual-note">Starter code disponible.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -312,14 +367,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

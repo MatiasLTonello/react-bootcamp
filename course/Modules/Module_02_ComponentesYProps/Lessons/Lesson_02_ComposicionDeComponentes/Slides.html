@@ -64,13 +64,41 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
+  .tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.4rem;
+  }
+  .tree-branch {
+    width: 2px;
+    height: 1.2rem;
+    background: var(--secondary);
+  }
+  .tree-node {
+    background: #f3f0f7;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 0.5rem 1.1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .tree-node.tree-root { background: var(--primary); color: white; }
+  .tree-children {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.6rem;
+  }
+  .children-highlight {
+    background: rgba(102, 204, 0, 0.25);
+    border-radius: 4px;
+  }
+  .caption {
+    margin-top: 0.8rem;
     font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    color: #555;
+    text-align: center;
   }
   .notes-toggle {
     position: fixed;
@@ -202,7 +230,15 @@
       <li>Un componente puede usar otros componentes adentro de su JSX</li>
       <li>Esto forma un <strong>árbol de componentes</strong></li>
     </ul>
-    <div class="visual-note">Diagrama de árbol simple: App en la raíz, tres hijos debajo.</div>
+    <div class="tree">
+      <div class="tree-node tree-root">App</div>
+      <div class="tree-branch"></div>
+      <div class="tree-children">
+        <div class="tree-node">Encabezado</div>
+        <div class="tree-node">TarjetaPerfil</div>
+        <div class="tree-node">Footer</div>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -216,10 +252,10 @@ function Tarjeta({ children }: TarjetaProps) {
   return &lt;div className="tarjeta"&gt;{children}&lt;/div&gt;;
 }</code></pre>
     <pre><code>&lt;Tarjeta&gt;
-  &lt;h2&gt;Título&lt;/h2&gt;
-  &lt;p&gt;Contenido...&lt;/p&gt;
+<span class="children-highlight">  &lt;h2&gt;Título&lt;/h2&gt;
+  &lt;p&gt;Contenido...&lt;/p&gt;</span>
 &lt;/Tarjeta&gt;</code></pre>
-    <div class="visual-note">Resaltar visualmente qué parte del segundo bloque de código "es" el children.</div>
+    <p class="caption">Todo lo resaltado —entre la apertura y el cierre de <code>&lt;Tarjeta&gt;</code>— llega junto como una sola prop: <code>children</code>.</p>
   </section>
 
   <!-- Slide 06 -->
@@ -257,7 +293,6 @@ function Tarjeta({ children }: TarjetaProps) {
       <li>Mostrar el error de olvidarse de tipar <code>children</code></li>
       <li>Armar una mini página: Encabezado + 2 Tarjeta + Footer</li>
     </ol>
-    <div class="visual-note">Código de Tarjeta.tsx y App.tsx, más el diagrama de árbol.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -298,7 +333,6 @@ function Tarjeta({ children }: TarjetaProps) {
       <li>Creá <code>Boton.tsx</code> con <code>children</code> y <code>variante?: "primario" | "secundario"</code></li>
       <li>Combinalo dentro de una Tarjeta junto a otro componente</li>
     </ul>
-    <div class="visual-note">El objetivo es ver composición en varios niveles al mismo tiempo.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -323,14 +357,14 @@ function Tarjeta({ children }: TarjetaProps) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

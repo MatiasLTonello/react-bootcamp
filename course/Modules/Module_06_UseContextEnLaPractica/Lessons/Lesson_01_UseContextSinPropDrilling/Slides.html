@@ -64,14 +64,60 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.4rem;
+    flex-wrap: nowrap;
   }
+  .flow-step {
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+    background: var(--bg);
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .flow-step.passthrough { border-style: dashed; color: #888; }
+  .flow-step.target { border-color: var(--secondary); font-weight: 700; color: var(--primary); }
+  .flow-prop {
+    display: block;
+    font-size: 0.7rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--primary);
+    margin-top: 0.2rem;
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--primary); font-size: 1.2rem; flex: 0 0 auto; }
+  .flow-caption { margin-top: 1rem; font-size: 1rem; color: #555; }
+  .tree { margin-top: 1.4rem; font-size: 1.1rem; }
+  .tree-node {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background: var(--bg);
+    margin: 0.2rem 0;
+  }
+  .tree-node.tree-provider {
+    border-color: var(--secondary);
+    background: #f2fbe8;
+  }
+  .tree-children {
+    margin-left: 2.2rem;
+    padding-left: 1.2rem;
+    border-left: 2px dashed #ccc;
+    margin-top: 0.4rem;
+  }
+  .tree-provider > .tree-children { border-left-color: var(--secondary); }
+  .tree-caption { margin-top: 1rem; font-size: 1rem; color: #555; }
+  .compare { display: flex; gap: 1.5rem; margin-top: 1rem; }
+  .compare > div { flex: 1; min-width: 0; }
+  .compare h4 { margin: 0 0 0.4rem 0; font-size: 1rem; color: var(--primary); }
+  .compare pre { font-size: 0.85rem; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -179,7 +225,16 @@
       <li>El código se vuelve difícil de leer y de modificar</li>
       <li>Quedó el problema planteado, sin solución todavía</li>
     </ul>
-    <div class="visual-note">Ícono de flecha/conexión atravesando varios cuadros ("componentes intermedios").</div>
+    <div class="flow">
+      <div class="flow-step">App<span class="flow-prop">usuario</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step passthrough">Layout<span class="flow-prop">usuario (no lo usa)</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step passthrough">Sidebar<span class="flow-prop">usuario (no lo usa)</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step target">Perfil<span class="flow-prop">usuario ✓</span></div>
+    </div>
+    <p class="flow-caption">Los componentes del medio solo reciben la prop para reenviarla — no la usan.</p>
   </section>
 
   <!-- Slide 03 -->
@@ -195,7 +250,15 @@
       <li>Pasarlos por props por cada nivel sería un infierno de mantenimiento</li>
       <li>Context = un "canal" al que cualquier componente adentro del árbol se puede suscribir</li>
     </ul>
-    <div class="visual-note">Ilustración de una casa con radios en varias habitaciones, todas sintonizadas al mismo canal.</div>
+    <div class="tree">
+      <div class="tree-node tree-provider">📡 Canal (Context)</div>
+      <div class="tree-children">
+        <div class="tree-node">🔊 Habitación 1</div>
+        <div class="tree-node">🔊 Habitación 2</div>
+        <div class="tree-node">🔊 Habitación 3</div>
+      </div>
+    </div>
+    <p class="tree-caption">Todas las habitaciones escuchan el mismo canal, sin que nadie lleve el cable de cuarto en cuarto.</p>
   </section>
 
   <!-- Slide 05 -->
@@ -214,7 +277,6 @@
       <li>El valor inicial suele ser <code>undefined</code> (el real lo da el Provider)</li>
     </ul>
     <pre><code>const TemaContext = createContext&lt;TemaContextType | undefined&gt;(undefined);</code></pre>
-    <div class="visual-note">Aclarar que esto solo declara el contexto, todavía no lo usa nadie.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -228,7 +290,25 @@
     <pre><code>&lt;TemaContext.Provider value={{ tema, cambiarTema }}&gt;
   {children}
 &lt;/TemaContext.Provider&gt;</code></pre>
-    <div class="visual-note">Diagrama de árbol resaltando el subárbol cubierto por el Provider.</div>
+    <div class="tree">
+      <div class="tree-node">App</div>
+      <div class="tree-children">
+        <div class="tree-node tree-provider">
+          TemaContext.Provider
+          <div class="tree-children">
+            <div class="tree-node">Header</div>
+            <div class="tree-node">
+              Layout
+              <div class="tree-children">
+                <div class="tree-node">Sidebar</div>
+                <div class="tree-node">BotonTema</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tree-caption">Todo lo que queda adentro del recuadro puede leer el contexto, sin importar cuántos niveles de distancia.</p>
   </section>
 
   <!-- Slide 08 -->
@@ -245,7 +325,6 @@
   const { tema, cambiarTema } = contexto;
   // ...
 }</code></pre>
-    <div class="visual-note">Señalar que BotonTema podría estar 10 niveles más abajo y funcionaría igual.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -261,7 +340,6 @@
   if (!contexto) throw new Error("useTema debe usarse dentro de TemaProvider");
   return contexto;
 }</code></pre>
-    <div class="visual-note">No profundizar en "qué es un custom hook" — solo señalar el patrón como algo útil ya.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -273,7 +351,36 @@
       <li>Sacar las props de <code>Pagina</code> y <code>Sidebar</code></li>
       <li>Agregar botón "Cerrar sesión" que actualiza el estado vía contexto</li>
     </ol>
-    <div class="visual-note">Snippet completo de UsuarioContext.tsx, App.tsx y TarjetaPerfil.tsx. Correr la app antes y después del refactor para que se vea que el comportamiento no cambia, solo la organización del código.</div>
+    <div class="compare">
+      <div>
+        <h4>Antes — prop drilling</h4>
+        <pre><code>function Pagina({ usuario }) {
+  return (
+    &lt;Sidebar usuario={usuario} /&gt;
+  );
+}
+function Sidebar({ usuario }) {
+  return (
+    &lt;TarjetaPerfil
+      usuario={usuario}
+    /&gt;
+  );
+}</code></pre>
+      </div>
+      <div>
+        <h4>Después — con Context</h4>
+        <pre><code>function Pagina() {
+  return &lt;Sidebar /&gt;;
+}
+function Sidebar() {
+  return &lt;TarjetaPerfil /&gt;;
+}
+function TarjetaPerfil() {
+  const { usuario } = useUsuario();
+  // ...
+}</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 11 -->
@@ -284,7 +391,6 @@
       <li>Completar un <code>ContadorContext</code> a medio hacer</li>
       <li><code>BotonIncrementar</code>, 3 niveles debajo de <code>App</code>, debe leer y actualizar el contador sin props</li>
     </ul>
-    <div class="visual-note">Referencia al starter code. Recorrer y verificar que nadie deje props "de paso" en los componentes intermedios.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -295,7 +401,6 @@
       <li>Crear <code>TemaContext</code> con <code>tema</code> y <code>cambiarTema</code></li>
       <li><code>Header</code> cambia el tema, <code>Cuerpo</code> lo aplica como clase CSS</li>
     </ul>
-    <div class="visual-note">Sugerir crear el hook useTema() desde el principio, no como paso final.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -307,7 +412,6 @@
       <li>Crear <code>CarritoContext</code> y eliminar las props de paso</li>
       <li>Agregar botón que también escribe en el contexto</li>
     </ul>
-    <div class="visual-note">Starter code de la mini-app de carrito. Insistir en el orden: primero el contexto y el Provider, después sacar props de a un componente por vez.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -318,7 +422,6 @@
       <li>Sumar un <code>UsuarioContext</code> al ejercicio del carrito</li>
       <li><code>IconoCarrito</code> combina datos de ambos contextos en un mismo mensaje</li>
     </ul>
-    <div class="visual-note">Aclarar que es para quienes ya terminaron el Ejercicio 3.</div>
   </section>
 
   <!-- Slide 15 -->
@@ -343,14 +446,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 16</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

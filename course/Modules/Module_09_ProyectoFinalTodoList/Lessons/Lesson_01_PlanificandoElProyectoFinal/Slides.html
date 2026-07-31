@@ -65,14 +65,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -180,7 +172,6 @@
       <li>Formularios controlados, useEffect, prop drilling, useContext (Módulos 04-06)</li>
       <li>Custom hooks, useRef, useMemo, buenas prácticas y GitHub (Módulos 07-08)</li>
     </ul>
-    <div class="visual-note">Cada pieza se practicó por separado — hoy empieza el momento de unirlas todas en un solo proyecto real.</div>
   </section>
 
   <!-- Slide 03 -->
@@ -197,7 +188,6 @@
       <li>Filtrar por todas / pendientes / completadas</li>
       <li>Persistencia en <code>localStorage</code></li>
     </ul>
-    <div class="visual-note">Señalar que cada requisito ya lo trabajaron por separado en algún módulo anterior — hoy no hay nada 100% nuevo en concepto.</div>
   </section>
 
   <!-- Slide 05 -->
@@ -218,7 +208,6 @@
         ├── Filtros
         └── ListaTareas
             └── Tarea</code></pre>
-    <div class="visual-note">Aclarar que no es el único árbol válido — lo importante es la responsabilidad clara de cada pieza.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -229,7 +218,6 @@
       <li>Texto del input mientras se escribe → estado local de <code>FormularioNuevaTarea</code></li>
       <li>Filtro seleccionado → local o en contexto, según qué componente lo necesite</li>
     </ul>
-    <div class="visual-note">Es la misma pregunta del Módulo 06 sobre contexto — ahora la tienen que responder solos.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -242,7 +230,6 @@
 }
 
 type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
-    <div class="visual-note">Definir los tipos antes de programar componentes evita ambigüedad en las props más adelante.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -254,7 +241,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>Anidar todo en <code>App.tsx</code> según el árbol</li>
       <li>Crear repo en GitHub y hacer el primer commit</li>
     </ol>
-    <div class="visual-note">Remarcar que el objetivo de hoy es tener "casillas vacías" bien organizadas, no lógica funcionando.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -265,7 +251,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>Lista de 7 requisitos, desordenada</li>
       <li>Para cada uno, escribí qué componente es el principal responsable</li>
     </ul>
-    <div class="visual-note">Recordar que puede haber más de un componente involucrado, pero pedir que elijan el "principal".</div>
   </section>
 
   <!-- Slide 11 -->
@@ -276,7 +261,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>Completar la interfaz <code>Tarea</code> (falta el campo <code>completada</code>)</li>
       <li>Escribir el tipo <code>Filtro</code> con sus tres valores posibles</li>
     </ul>
-    <div class="visual-note">Recordar la sintaxis de union types vista en TypeScript liviano.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -288,7 +272,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>Anidar todo en <code>App.tsx</code></li>
       <li>Crear repo en GitHub y hacer el primer commit</li>
     </ul>
-    <div class="visual-note">Circular ayudando con la creación del repo en GitHub — suele ser donde más se traban por permisos o nombres.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -299,7 +282,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>La prioridad (alta/media/baja) ya existe desde los Módulos 03 y 04 — no es un requisito nuevo</li>
       <li>Sin programar: ¿el contexto la guarda? ¿el formulario la captura? ¿<code>Tarea</code> la muestra? ¿sobrevive a <code>localStorage</code>?</li>
     </ul>
-    <div class="visual-note">Es un ejercicio de diseño, no de código — sirve para anticipar dónde un campo existente se podría "perder" al integrar todas las piezas.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -324,14 +306,14 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">2 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

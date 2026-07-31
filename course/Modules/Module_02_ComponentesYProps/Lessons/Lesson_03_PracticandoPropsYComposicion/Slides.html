@@ -64,13 +64,88 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
+  }
+  .tree-branch {
+    width: 2px;
+    height: 1rem;
+    background: var(--secondary);
+  }
+  .tree-node {
+    background: #f3f0f7;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    font-weight: 600;
     font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  }
+  .tree-node.tree-root { background: var(--primary); color: white; }
+  .tree-children {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+    align-items: flex-start;
+  }
+  .tree-node.tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border-style: dashed;
+    padding-bottom: 0.7rem;
+  }
+  .tree-container .tree-children { margin-top: 0.5rem; }
+  .tree-node.tree-leaf {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.7rem;
+  }
+  .mockup {
+    margin-top: 1rem;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 1rem;
+  }
+  .mockup-header {
+    background: var(--primary);
+    color: white;
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+  }
+  .mockup-body {
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mockup-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+  }
+  .mockup-priority {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    color: white;
+  }
+  .mockup-priority.alta { background: #b03a2e; }
+  .mockup-priority.media { background: #cca300; }
+  .mockup-priority.baja { background: var(--secondary); }
+  .mockup-footer {
+    background: #eee;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: #555;
   }
   .notes-toggle {
     position: fixed;
@@ -194,7 +269,15 @@
       <li>Todas las tareas están "escritas a mano" como props, no generadas dinámicamente</li>
       <li>La interactividad real llega en el Módulo 03</li>
     </ul>
-    <div class="visual-note">Captura o mockup de la pantalla final de la TODO List estática.</div>
+    <div class="mockup">
+      <div class="mockup-header">Mi TODO List</div>
+      <div class="mockup-body">
+        <div class="mockup-task"><span>Terminar la tarea de React</span><span class="mockup-priority alta">alta</span></div>
+        <div class="mockup-task"><span>Repasar TypeScript</span><span class="mockup-priority media">media</span></div>
+        <div class="mockup-task"><span>Ordenar el escritorio</span><span class="mockup-priority baja">baja</span></div>
+      </div>
+      <div class="mockup-footer">Total: 3 tareas</div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -206,7 +289,22 @@
       <li><code>Encabezado</code> y <code>Footer</code>: props propias</li>
       <li><code>App.tsx</code> combina todo</li>
     </ul>
-    <div class="visual-note">Diagrama de árbol: App → Encabezado, ListaDeTareas (con varias TarjetaTarea adentro), Footer.</div>
+    <div class="tree">
+      <div class="tree-node tree-root">App</div>
+      <div class="tree-branch"></div>
+      <div class="tree-children">
+        <div class="tree-node">Encabezado</div>
+        <div class="tree-node tree-container">
+          ListaDeTareas
+          <div class="tree-children">
+            <div class="tree-node tree-leaf">TarjetaTarea</div>
+            <div class="tree-node tree-leaf">TarjetaTarea</div>
+            <div class="tree-node tree-leaf">TarjetaTarea</div>
+          </div>
+        </div>
+        <div class="tree-node">Footer</div>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -229,7 +327,6 @@
       <li>Agregar Encabezado y Footer</li>
       <li>Ver el resultado completo en el navegador</li>
     </ol>
-    <div class="visual-note">Código de los 4 archivos, y el resultado final en pantalla.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -270,7 +367,6 @@
       <li>Componente con color de fondo según <code>prioridad</code>, usando un objeto de mapeo</li>
       <li>Sin if/else, sin renderizado condicional todavía</li>
     </ul>
-    <div class="visual-note">Es solo una probadita de "valor de prop decide un estilo" — el tema completo viene en el Módulo 03.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -295,14 +391,14 @@
 </div>
 
 <div class="progress" id="progress">1 / 13</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

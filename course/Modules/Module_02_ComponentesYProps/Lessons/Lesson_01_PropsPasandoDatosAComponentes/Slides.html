@@ -64,14 +64,44 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .compare {
+    display: flex;
+    gap: 1.5rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
   }
+  .compare-col { flex: 1; }
+  .compare-col h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--primary);
+  }
+  .compare-col.bad h4 { color: #b03a2e; }
+  .compare-col.good h4 { color: var(--secondary); }
+  .compare-col pre { margin: 0; }
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .flow-box {
+    background: #f3f0f7;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .flow-arrow {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+  .flow-arrow.flow-arrow-blocked { color: #b03a2e; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -200,7 +230,27 @@
       <li>Hasta ahora, el relleno estaba "pegado" adentro del componente</li>
       <li>Las props son la forma de pasar el relleno desde afuera</li>
     </ul>
-    <div class="visual-note">Ilustración de un molde de alfajores con distintos rellenos entrando desde afuera.</div>
+    <div class="compare">
+      <div class="compare-col bad">
+        <h4>Sin props (repetir el molde)</h4>
+        <pre><code>function SaludoValentina() {
+  return &lt;h1&gt;Hola, Valentina!&lt;/h1&gt;;
+}
+
+function SaludoTomas() {
+  return &lt;h1&gt;Hola, Tomás!&lt;/h1&gt;;
+}</code></pre>
+      </div>
+      <div class="compare-col good">
+        <h4>Con props (un solo molde)</h4>
+        <pre><code>function Saludo({ nombre }) {
+  return &lt;h1&gt;Hola, {nombre}!&lt;/h1&gt;;
+}
+
+&lt;Saludo nombre="Valentina" /&gt;
+&lt;Saludo nombre="Tomás" /&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -266,7 +316,16 @@ function Saludo({ nombre }: SaludoProps) {
       <li>Un componente no debería "editar" sus propias props</li>
       <li>Este flujo de una sola dirección es central en React</li>
     </ul>
-    <div class="visual-note">Diagrama de flecha de un solo sentido, de un componente padre hacia un componente hijo.</div>
+    <div class="flow">
+      <div class="flow-box">Componente padre</div>
+      <div class="flow-arrow">— props →</div>
+      <div class="flow-box">Componente hijo</div>
+    </div>
+    <div class="flow">
+      <div class="flow-box">Componente hijo</div>
+      <div class="flow-arrow flow-arrow-blocked">✕</div>
+      <div class="flow-box">Componente padre</div>
+    </div>
   </section>
 
   <!-- Slide 10 -->
@@ -279,7 +338,6 @@ function Saludo({ nombre }: SaludoProps) {
       <li>Provocar un error de tipos a propósito y ver cómo lo marca TypeScript</li>
       <li>Agregar una prop opcional <code>esFavorito?: boolean</code></li>
     </ol>
-    <div class="visual-note">Código de TarjetaPerfil.tsx y App.tsx lado a lado.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -320,7 +378,6 @@ function Saludo({ nombre }: SaludoProps) {
       <li>Agregá <code>enOferta?: boolean</code> a <code>TarjetaProducto</code></li>
       <li>Creá una versión que reciba un objeto <code>producto</code> en vez de props sueltas</li>
     </ul>
-    <div class="visual-note">Comparar producto.nombre vs nombre suelto es el objetivo de aprendizaje del desafío.</div>
   </section>
 
   <!-- Slide 15 -->
@@ -345,14 +402,14 @@ function Saludo({ nombre }: SaludoProps) {
 </div>
 
 <div class="progress" id="progress">1 / 16</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

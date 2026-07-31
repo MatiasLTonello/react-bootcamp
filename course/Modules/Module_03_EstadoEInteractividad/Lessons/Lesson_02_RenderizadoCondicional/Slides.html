@@ -64,14 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .code-row {
     display: flex;
     gap: 1rem;
@@ -228,7 +220,20 @@
         <pre><code>{cantidad > 0 &amp;&amp; &lt;p&gt;Tenés {cantidad} likes&lt;/p&gt;}</code></pre>
       </div>
     </div>
-    <div class="visual-note">Este es uno de los errores más comunes de React en principiantes — vale la pena remarcarlo bien.</div>
+    <div class="code-row">
+      <div>
+        <div class="label">JS puro (imperativo)</div>
+        <pre><code>if (hayAviso) {
+  aviso.style.display = "block";
+} else {
+  aviso.style.display = "none";
+}</code></pre>
+      </div>
+      <div>
+        <div class="label">React (declarativo)</div>
+        <pre><code>{hayAviso &amp;&amp; &lt;p&gt;⚠️ Tenés tareas vencidas&lt;/p&gt;}</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -283,7 +288,6 @@ return &lt;p&gt;{mensaje}&lt;/p&gt;;</code></pre>
       <li>Mensaje de "lista vacía" con ternario en <code>ListaDeTareas</code></li>
       <li>Botón "Ver detalles" con estado propio en <code>TarjetaTarea</code></li>
     </ol>
-    <div class="visual-note">Editor + navegador visibles a la vez. Cerrar remarcando que no hay herramientas nuevas de React acá — es JavaScript que ya conocían, aplicado dentro del JSX.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -326,7 +330,6 @@ return &lt;p&gt;{mensaje}&lt;/p&gt;;</code></pre>
       <li>Mostrar "🔥 Urgente" solo si <code>prioridad === "alta"</code> Y no está completada</li>
       <li>Combinar dos condiciones con <code>&amp;&amp;</code></li>
     </ul>
-    <div class="visual-note">Solo para quienes lleguen.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -351,14 +354,14 @@ return &lt;p&gt;{mensaje}&lt;/p&gt;;</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>

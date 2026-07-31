@@ -63,14 +63,20 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  .code-compare {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
   }
+  .code-compare > div { flex: 1; min-width: 0; }
+  .code-compare .compare-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+  }
+  .code-compare pre { margin: 0; font-size: 0.85rem; }
   .notes-toggle {
     position: fixed;
     bottom: 1rem;
@@ -193,7 +199,6 @@
       <li>Al recargar la página, React arranca desde cero</li>
       <li>Necesitamos algo que persista entre recargas: localStorage</li>
     </ul>
-    <div class="visual-note">Pedir que alguien pruebe esto ahora mismo en su propia TODO List para sentir el problema.</div>
   </section>
 
   <!-- Slide 05 -->
@@ -208,7 +213,6 @@
 
 const texto = localStorage.getItem("tareas");
 const tareas = texto ? JSON.parse(texto) : [];</code></pre>
-    <div class="visual-note">Recordarles que esto ya lo vieron en JS puro — hoy solo lo combinamos con React.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -222,7 +226,29 @@ const tareas = texto ? JSON.parse(texto) : [];</code></pre>
     <pre><code>useEffect(() => {
   localStorage.setItem("tareas", JSON.stringify(tareas));
 }, [tareas]);</code></pre>
-    <div class="visual-note">Conectar con la Lección 01: esto es exactamente el mismo patrón que actualizar document.title.</div>
+    <div class="code-compare">
+      <div>
+        <span class="compare-label">Sin useEffect — disperso en cada función</span>
+        <pre><code>function agregarTarea(t) {
+  setTareas([...tareas, t]);
+  localStorage.setItem("tareas",
+    JSON.stringify([...tareas, t]));
+}
+function eliminarTarea(id) {
+  setTareas(tareas.filter(t => t.id !== id));
+  localStorage.setItem("tareas", /* de nuevo */
+    JSON.stringify(tareas.filter(t => t.id !== id)));
+}</code></pre>
+      </div>
+      <div>
+        <span class="compare-label">Con useEffect — un solo lugar</span>
+        <pre><code>useEffect(() => {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}, [tareas]);
+// se guarda solo, sin importar qué función
+// cambió "tareas"</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -239,7 +265,6 @@ const tareas = texto ? JSON.parse(texto) : [];</code></pre>
 }
 
 const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</code></pre>
-    <div class="visual-note">Remarcar la diferencia: pasar la función sin ejecutarla (sin paréntesis).</div>
   </section>
 
   <!-- Slide 08 -->
@@ -252,7 +277,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
       <li>4. Recargar la página y confirmar que persiste</li>
       <li>5. Abrir DevTools → Application → Local Storage para ver el JSON guardado</li>
     </ul>
-    <div class="visual-note">Marcar y celebrar el momento en que recargan y las tareas siguen ahí — es el punto más satisfactorio de la clase.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -263,7 +287,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
       <li>Starter: <code>Contador.tsx</code> con botón +1</li>
       <li>Guardá el valor en localStorage y recuperalo al recargar</li>
     </ul>
-    <div class="visual-note">Este ejercicio aísla el patrón antes de aplicarlo al TP, que es más grande.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -274,7 +297,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
       <li>Sobre tu propio proyecto del TP: aplicá el patrón visto en la demo</li>
       <li>Verificá agregando, completando y eliminando tareas, y recargando</li>
     </ul>
-    <div class="visual-note">Circular revisando la pestaña de Local Storage de cada alumno para confirmar que el formato es correcto.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -285,7 +307,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
       <li>Agregá un filtro "Solo pendientes / Todas"</li>
       <li>Guardalo en localStorage con su propia clave, independiente de las tareas</li>
     </ul>
-    <div class="visual-note">Reforzar que cada clave de localStorage es independiente — no hay que mezclar tareas y preferencias en la misma clave.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -296,7 +317,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
       <li>Botón que borra todas las tareas del estado y de localStorage</li>
       <li>¿Alcanza con <code>setTareas([])</code>? Probalo y confirmá mirando Local Storage</li>
     </ul>
-    <div class="visual-note">El objetivo es que descubran que setTareas([]) sí dispara el useEffect y actualiza localStorage solo, sin pasos extra.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -321,14 +341,14 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
+ 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
+ 
 <div class="notes-panel" id="notesPanel"></div>
 
 <script>
