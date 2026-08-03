@@ -63,14 +63,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -136,8 +128,7 @@
       <li>Actualizar la pantalla "a mano" cuando pasa algo (click, submit, etc.)</li>
       <li>Trabajar con datos: arrays, objetos, fetch, async/await</li>
     </ul>
-    <div class="visual-note">Talking point: todo lo de hoy se apoya en JS puro que ya manejan — no es magia nueva, es una forma distinta de organizar lo que ya saben hacer.</div>
-  </section>
+   </section>
 
   <!-- Slide 03 -->
   <section class="slide" style="align-items:center; text-align:center;">
@@ -162,8 +153,7 @@
       <li>Muestra una cosa en pantalla, pero los datos reales dicen otra</li>
       <li>Cuantos más lugares hay que tocar a mano, más fácil es que algo se rompa</li>
     </ul>
-    <div class="visual-note">Preguntar: "¿les pasó alguna vez que la pantalla no reflejaba lo que pensaban que tenían guardado?"</div>
-  </section>
+    </section>
 
   <!-- Slide 06 -->
   <section class="slide">
@@ -173,8 +163,7 @@
       <li><strong>Declarativo:</strong> describimos <em>cómo se ve</em> la interfaz para cada estado de los datos</li>
       <li>React se encarga de comparar y actualizar solo lo necesario</li>
     </ul>
-    <div class="visual-note">Frase ancla: "los datos mandan, la interfaz se dibuja sola en base a ellos."</div>
-  </section>
+   </section>
 
   <!-- Slide 07 -->
   <section class="slide">
@@ -188,13 +177,13 @@
 
   <!-- Slide 08 -->
   <section class="slide">
-    <h2>Demo en vivo: viendo el problema</h2>
+    <h2>¿Qué es React?</h2>
     <ul>
-      <li>1. Agregar tareas en la TODO List de JS puro — todo funciona bien</li>
-      <li>2. El docente rompe el código a propósito (olvida actualizar el contador)</li>
-      <li>3. Preguntá: "¿en cuántos lugares tuvimos que tocar código para que esto funcione?"</li>
+      <li>Librería de JavaScript para construir interfaces de usuario, creada por Meta (Facebook) en 2013</li>
+      <li>No es un lenguaje nuevo — se escribe con JavaScript</li>
+      <li>Usada en producción en Instagram, Netflix y miles de productos más</li>
+      <li>Resuelve exactamente el problema que vimos: mantiene la interfaz sincronizada con los datos, de forma automática</li>
     </ul>
-    <div class="visual-note">Cerrar con: "React existe para que este tipo de error no pase."</div>
   </section>
 
   <!-- Slide 09 -->
@@ -212,9 +201,28 @@
   <section class="slide">
     <span class="badge integracion">Integración</span>
     <h2>Ejercicio 2 — Puntos de sincronización</h2>
+    <pre style="font-size:0.85rem; padding:0.7rem 1rem;"><code>function agregarTarea(texto) {
+  tareas.push({ texto, completada: false });
+  const li = document.createElement("li");
+  li.textContent = texto;
+  lista.appendChild(li);
+  actualizarContador();
+  actualizarMensajeVacio();
+}
+function eliminarTarea(index) {
+  tareas.splice(index, 1);
+  lista.removeChild(lista.children[index]);
+  actualizarContador();
+  actualizarMensajeVacio();
+}
+function alternarCompletada(index) {
+  tareas[index].completada = !tareas[index].completada;
+  lista.children[index].classList.toggle("completada");
+  actualizarContador();
+}</code></pre>
     <ul>
-      <li>Usando el código de la demo, listen todos los lugares donde hay que actualizar algo a mano</li>
-      <li>Contador, mensaje de lista vacía, estilo de completada, etc.</li>
+      <li>Listen todos los lugares donde el código "se acuerda" de actualizar algo a mano</li>
+      <li>¿Qué pasaría si una función nueva se olvida de llamar a <code>actualizarContador()</code>?</li>
     </ul>
   </section>
 
@@ -226,8 +234,7 @@
       <li>Mockup de una app de red social simple (posts, comentarios, likes)</li>
       <li>Propongan qué componentes usarían y cómo se relacionan entre sí</li>
     </ul>
-    <div class="visual-note">No hay una única respuesta correcta — es para quienes terminaron antes.</div>
-  </section>
+   </section>
 
   <!-- Slide 12 -->
   <section class="slide">

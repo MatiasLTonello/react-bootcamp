@@ -41,16 +41,18 @@ Pensar en componentes nos permite:
 - Si necesitamos cambiar cómo se ve una tarea, lo cambiamos en un solo lugar y se actualiza en todos lados.
 - Dividir una interfaz grande y compleja en piezas chicas y manejables, cada una con una responsabilidad clara.
 
-## Demo en vivo
+## ¿Qué es React?
 
-El docente va a mostrar en vivo (sin escribir código React todavía) la TODO List hecha con JavaScript puro, y va a:
+Con el problema ya claro, pongámosle nombre a la solución. **React es una librería de JavaScript para construir interfaces de usuario**, creada por Meta (Facebook) en 2013 y usada hoy en producción por una enormidad de sitios y aplicaciones — desde Instagram y Netflix hasta miles de productos más chicos.
 
-1. Agregar varias tareas y mostrar cómo el contador, el mensaje de lista vacía y el estilo de "completada" se actualizan correctamente... mientras todo el código está prolijo.
-2. Modificar el código en vivo para simular un error común: agregar una tarea nueva pero "olvidarse" de actualizar el contador en ese punto del código. Mostrar cómo la interfaz queda desincronizada (la lista tiene 4 tareas pero el contador sigue diciendo 3).
-3. Preguntar a los alumnos: "¿en cuántos lugares del código tuvimos que tocar algo para que esto funcionara bien?" y contar juntos esos lugares.
-4. Cerrar señalando: "React existe para que este tipo de error no pase — nosotros describimos cómo se ve la interfaz según los datos, y React se encarga de que se actualice sola y de forma consistente en todos los lugares donde haga falta."
+Algunas aclaraciones importantes antes de seguir:
 
-No es necesario escribir código de React en esta demo — el objetivo es que vean el dolor real del enfoque imperativo antes de conocer la solución.
+- **React no es un lenguaje nuevo.** Se escribe con JavaScript (con algo de sintaxis extra que vamos a conocer en la Lección 03). Si sabés JS, ya tenés la base que necesitás.
+- **React no reemplaza al navegador ni al DOM.** Por debajo, sigue usando las mismas herramientas que ya conocen (`createElement`, `addEventListener`, etc.) — lo que cambia es que nosotros ya no las llamamos a mano todo el tiempo.
+- **React resuelve exactamente el problema que vimos recién:** en vez de que nosotros tengamos que acordarnos de actualizar el contador, el mensaje de lista vacía y el estilo de cada tarea en cada lugar del código, describimos **cómo se ve la interfaz según los datos**, y React se encarga de mantenerla sincronizada, siempre, en todos los lugares donde haga falta.
+- La pieza que usamos para describir esa interfaz es, justamente, el **componente** que acabamos de ver.
+
+En síntesis: React existe para que el tipo de bug de sincronización que vimos antes deje de depender de que un humano se acuerde de todo — pasa a ser una garantía del propio enfoque declarativo.
 
 ## Práctica guiada y ejercicios
 
@@ -60,7 +62,37 @@ El docente muestra 3 interfaces conocidas: una TODO List, una card de producto d
 - Escribir en una lista qué nombre le pondrían a ese "componente" (ej: `Tarea`, `TarjetaProducto`, `TarjetaPerfil`).
 
 **Ejercicio 2 — Encontrar los "puntos de sincronización" (integración)**
-Usando el código de la TODO List en JavaScript puro que vieron en la demo, los alumnos tienen que listar **todos los lugares del código** donde hay que actualizar algo manualmente cuando se agrega o elimina una tarea (el contador, el mensaje de lista vacía, el estilo de completada, etc.). El objetivo es que vean con sus propios ojos cuántos puntos de fallo hay.
+Se les da el siguiente fragmento de una TODO List en JavaScript puro:
+
+```js
+function agregarTarea(texto) {
+  tareas.push({ texto, completada: false });
+
+  const li = document.createElement("li");
+  li.textContent = texto;
+  lista.appendChild(li);
+
+  actualizarContador();
+  actualizarMensajeVacio();
+}
+
+function eliminarTarea(index) {
+  tareas.splice(index, 1);
+  lista.removeChild(lista.children[index]);
+
+  actualizarContador();
+  actualizarMensajeVacio();
+}
+
+function alternarCompletada(index) {
+  tareas[index].completada = !tareas[index].completada;
+  lista.children[index].classList.toggle("completada");
+
+  actualizarContador();
+}
+```
+
+Los alumnos tienen que listar **todos los lugares** donde el código tiene que "acordarse" de actualizar algo a mano (el array `tareas`, el DOM de la lista, el contador, el mensaje de lista vacía, la clase de completada) y responder: ¿qué pasaría si alguien agrega una función nueva, como `editarTarea`, y se olvida de llamar a `actualizarContador()`? El objetivo es que vean con sus propios ojos cuántos puntos de fallo hay, sin necesidad de romper nada en vivo.
 
 **Desafío opcional — Diseñar componentes para una interfaz más compleja**
 Mostrar el mockup de una interfaz más grande (por ejemplo, una app de red social simple: posts, comentarios, botón de like). Los alumnos tienen que proponer, en papel o en un documento, qué componentes usarían y cómo se relacionarían entre sí (por ejemplo: "un `Post` contiene varios `Comentario`, y cada uno tiene un botón de `Like`"). No hay una única respuesta correcta — el objetivo es practicar la mirada de "pensar en piezas".

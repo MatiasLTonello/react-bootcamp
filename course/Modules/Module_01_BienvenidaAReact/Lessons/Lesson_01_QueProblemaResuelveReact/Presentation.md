@@ -81,15 +81,16 @@
 
 ---
 
-## Slide 08 — Demo Slide: Viendo el problema en vivo
+## Slide 08 — Content Slide: ¿Qué es React?
 **Content:**
-1. Agregar tareas en la TODO List de JS puro — todo funciona bien
-2. El docente rompe el código a propósito (olvida actualizar el contador)
-3. Preguntá: "¿en cuántos lugares tuvimos que tocar código para que esto funcione?"
+- Librería de JavaScript para construir interfaces de usuario, creada por Meta (Facebook) en 2013
+- No es un lenguaje nuevo — se escribe con JavaScript
+- Usada en producción en Instagram, Netflix y miles de productos más
+- Resuelve exactamente el problema que vimos: mantiene la interfaz sincronizada con los datos, de forma automática
 
-**Visual note:** Snippet de código de la TODO List en JS puro, resaltando los puntos de actualización manual.
-**Talking points:** Cerrar la demo con la frase: "React existe para que este tipo de error no pase."
-**Timing:** 8 min
+**Visual note:** Logo de React o ícono de librería, sin código todavía.
+**Talking points:** Cerrar con la frase: "React existe para que este tipo de error no pase — nosotros describimos cómo se ve la interfaz, y React se encarga de que se actualice sola."
+**Timing:** 5 min
 
 ---
 
@@ -107,10 +108,11 @@
 
 ## Slide 10 — Practice Slide: Ejercicio 2 — Puntos de sincronización
 **Content:**
-- Usando el código de la demo, listen todos los lugares donde hay que actualizar algo a mano
-- Contador, mensaje de lista vacía, estilo de completada, etc.
+- Se les da un fragmento de código de una TODO List en JS puro (`agregarTarea`, `eliminarTarea`, `alternarCompletada`)
+- Listen todos los lugares donde el código "se acuerda" de actualizar algo a mano
+- ¿Qué pasaría si una función nueva se olvida de llamar a `actualizarContador()`?
 
-**Visual note:** Badge púrpura "Integración". Código de la demo disponible como referencia/archivo.
+**Visual note:** Badge púrpura "Integración". Fragmento de código completo visible en la slide.
 **Talking points:** El objetivo es que "vean con sus propios ojos" cuántos puntos de fallo hay — no que memoricen nada.
 **Timing:** 10 min
 
