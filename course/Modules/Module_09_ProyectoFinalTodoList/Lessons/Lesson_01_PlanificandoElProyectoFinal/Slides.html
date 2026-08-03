@@ -161,11 +161,11 @@
     <pre><code>App
 └── TareasProvider
     └── PaginaTodoList
-        ├── ContadorPendientes
-        ├── FormularioNuevaTarea
-        ├── Filtros
-        └── ListaTareas
-            └── Tarea</code></pre>
+        ├── Contador
+        ├── FormularioTarea
+        ├── FiltrosTareas
+        └── ListaDeTareas
+            └── TarjetaTarea</code></pre>
   </section>
 
   <!-- Slide 07 -->
@@ -173,7 +173,7 @@
     <h2>¿Dónde vive cada estado?</h2>
     <ul>
       <li>Lista de tareas → contexto (<code>TareasProvider</code>), la necesitan varios componentes lejanos</li>
-      <li>Texto del input mientras se escribe → estado local de <code>FormularioNuevaTarea</code></li>
+      <li>Texto del input mientras se escribe → estado local de <code>FormularioTarea</code></li>
       <li>Filtro seleccionado → local o en contexto, según qué componente lo necesite</li>
     </ul>
   </section>
@@ -182,8 +182,9 @@
   <section class="slide">
     <h2>Los tipos en TypeScript</h2>
     <pre><code>interface Tarea {
-  id: string;
+  id: number;
   texto: string;
+  prioridad: "alta" | "media" | "baja";
   completada: boolean;
 }
 

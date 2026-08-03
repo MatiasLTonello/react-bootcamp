@@ -18,7 +18,7 @@
 - Custom hooks, useRef, useMemo y buenas prácticas (Módulos 07-08)
 
 **Visual note:** Ícono de "mochila" o de piezas acumulándose.
-**Talking points:** Cada pieza se practicó por separado — hoy empieza el momento de unirlas todas en un solo proyecto real.
+**Talking points:** Cada pieza se practicó ya integrada en la misma TODO List, módulo a módulo — hoy empieza la etapa de consolidar y pulir ese prototipo hasta la versión final.
 **Timing:** 3 min
 
 ---
@@ -62,11 +62,11 @@
 App
 └── TareasProvider
     └── PaginaTodoList
-        ├── ContadorPendientes
-        ├── FormularioNuevaTarea
-        ├── Filtros
-        └── ListaTareas
-            └── Tarea
+        ├── Contador
+        ├── FormularioTarea
+        ├── FiltrosTareas
+        └── ListaDeTareas
+            └── TarjetaTarea
 ```
 
 **Visual note:** Diagrama de árbol full-width, cada nodo como una caja.
@@ -78,7 +78,7 @@ App
 ## Slide 07 — Content Slide: ¿Dónde vive cada estado?
 **Content:**
 - Lista de tareas → contexto (`TareasProvider`), la necesitan varios componentes lejanos
-- Texto del input mientras se escribe → estado local de `FormularioNuevaTarea`
+- Texto del input mientras se escribe → estado local de `FormularioTarea`
 - Filtro seleccionado → local o en contexto, según qué componente lo necesite
 
 **Visual note:** Tabla de dos columnas: "Estado" / "Dónde vive y por qué".
@@ -91,8 +91,9 @@ App
 **Content:**
 ```ts
 interface Tarea {
-  id: string;
+  id: number;
   texto: string;
+  prioridad: "alta" | "media" | "baja";
   completada: boolean;
 }
 

@@ -1,21 +1,21 @@
 # Construyendo el núcleo de la TODO List — Teacher Guide
 
 ## Lesson Summary
-Esta es la lección donde el proyecto pasa de ser un esqueleto a ser una aplicación que responde de verdad. Se implementa el contexto central de tareas (con sus tres operaciones: agregar, alternar completada y eliminar), el formulario controlado que lo alimenta, y los componentes que lo consumen (`ListaTareas`, `Tarea`, `ContadorPendientes`). Es una lección técnicamente densa porque integra estado, contexto, formularios y renderizado condicional de listas en simultáneo, así que el tiempo de práctica guiada es el más largo de todo el módulo. El resultado esperado es una TODO List funcional de punta a punta, aunque todavía sin filtros ni persistencia — eso llega en la Lección 03.
+Esta es la lección donde el proyecto pasa de ser un esqueleto a ser una aplicación que responde de verdad. Se implementa el contexto central de tareas (con sus tres operaciones: agregar, completar y eliminar), el formulario controlado que lo alimenta, y los componentes que lo consumen (`ListaDeTareas`, `TarjetaTarea`, `Contador`). Es una lección técnicamente densa porque integra estado, contexto, formularios y renderizado condicional de listas en simultáneo, así que el tiempo de práctica guiada es el más largo de todo el módulo. El resultado esperado es una TODO List funcional de punta a punta, aunque todavía sin filtros ni persistencia — eso llega en la Lección 03.
 
 ## Common Mistakes
 
 - **Mutar el array de tareas directamente**, por ejemplo con `tareas.push(nuevaTarea)` en vez de `setTareas(prev => [...prev, nuevaTarea])`. Es el error más común y el más importante de corregir, porque puede "funcionar" a veces pero rompe la detección de cambios de React de forma silenciosa.
-- **Olvidar la prop `key` en el `map` de `ListaTareas`**, o usar el índice del array como `key` en vez del `id` de la tarea — esto genera bugs sutiles al eliminar o reordenar tareas. Repasar por qué `id` es mejor que el índice.
+- **Olvidar la prop `key` en el `map` de `ListaDeTareas`**, o usar el índice del array como `key` en vez del `id` de la tarea — esto genera bugs sutiles al eliminar o reordenar tareas. Repasar por qué `id` es mejor que el índice.
 - **Llamar a `useTareas()` fuera de un componente envuelto por `TareasProvider`**, lo que dispara el error controlado que armamos a propósito ("useTareas debe usarse dentro de un TareasProvider"). Usarlo como oportunidad para explicar por qué ese chequeo es útil, no un error molesto.
 - **No validar el texto vacío en el formulario**, permitiendo crear tareas sin contenido. Suele pasar desapercibido hasta que alguien aprieta "Agregar" sin escribir nada.
-- **Confundir el estado local del input con el estado global de tareas** — algunos alumnos intentan guardar el texto de la tarea directamente en el contexto mientras se escribe, en vez de mantenerlo local en `FormularioNuevaTarea` hasta confirmar.
+- **Confundir el estado local del input con el estado global de tareas** — algunos alumnos intentan guardar el texto de la tarea directamente en el contexto mientras se escribe, en vez de mantenerlo local en `FormularioTarea` hasta confirmar.
 
 ## Facilitation Tips
 
 - Antes de escribir código, pedir a alguien que explique en voz alta por qué `alternarCompletada` necesita un `map` y no un `find` — ayuda a consolidar la diferencia entre "buscar un elemento" y "generar un array nuevo con un elemento modificado".
 - Ir probando cada pieza en el navegador inmediatamente después de implementarla, no esperar a tener todo listo para probar por primera vez. Esto ayuda a ubicar errores rápido y a que la clase se sienta con progreso constante.
-- Cuando se implemente `ContadorPendientes`, hacer una pausa y remarcar explícitamente que nadie llamó a ninguna función para "avisarle" al contador que algo cambió — es la prueba concreta y tangible de la idea declarativa que vieron el primer día del curso. Vale la pena conectar esto con la Lección 01 del Módulo 01.
+- Cuando se implemente `Contador`, hacer una pausa y remarcar explícitamente que nadie llamó a ninguna función para "avisarle" al contador que algo cambió — es la prueba concreta y tangible de la idea declarativa que vieron el primer día del curso. Vale la pena conectar esto con la Lección 01 del Módulo 01.
 - El Ejercicio 3 (integración completa) es largo — conviene dar señales de tiempo intermedias ("en 10 minutos deberían tener el formulario funcionando") para que el grupo no se quede atascado en una sola pieza.
 
 ## Differentiation
@@ -33,14 +33,14 @@ Esta es la lección donde el proyecto pasa de ser un esqueleto a ser una aplicac
 
 - [ ] Proyecto de la Lección 01 (con esqueletos vacíos) como punto de partida de cada alumno.
 - [ ] Starter code de los Ejercicios 1 y 2 con las funciones incompletas.
-- [ ] Solución de referencia completa del `TareasProvider`, `FormularioNuevaTarea`, `ListaTareas`, `Tarea` y `ContadorPendientes`, para comparar al final.
+- [ ] Solución de referencia completa del `TareasProvider`, `FormularioTarea`, `ListaDeTareas`, `TarjetaTarea` y `Contador`, para comparar al final.
 - [ ] Slides de la lección (`Presentation.md`).
 - [ ] Consola del navegador disponible para debugging en vivo durante la demo.
 
 ## Q&A Prep
 
-- **"¿Por qué usamos `crypto.randomUUID()` para el id en vez de, por ejemplo, `Date.now()`?"**
-  Ambos funcionan para este proyecto, pero `crypto.randomUUID()` genera un identificador único con muchísima menos probabilidad de colisión, incluso si se crean dos tareas en el mismo instante. Es una buena costumbre para cualquier lista de elementos con id.
+- **"¿Por qué usamos `Date.now()` para el id en vez de, por ejemplo, `crypto.randomUUID()`?"**
+  Los dos funcionan para este proyecto. Usamos `Date.now()` (que devuelve un `number`, el timestamp actual en milisegundos) para mantener la misma convención que ya vieron en los Módulos 05 y 06 al practicar con la TODO List. `crypto.randomUUID()` genera un string único con menos probabilidad de colisión, y es una alternativa válida en proyectos donde se crean muchos elementos por segundo — pero para nuestra TODO List, con un usuario agregando tareas de a una, `Date.now()` alcanza de sobra.
 
 - **"¿Por qué no puedo simplemente hacer `tareas.push(...)` y listo?"**
   Porque React necesita detectar que el array cambió para volver a renderizar. Si mutás el array existente, la referencia sigue siendo la misma y React puede no notar el cambio. Crear un array nuevo con spread, `map` o `filter` es lo que garantiza que React se entere.

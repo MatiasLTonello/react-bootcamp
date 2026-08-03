@@ -164,7 +164,7 @@
   <!-- Slide 05 -->
   <section class="slide">
     <h2>Filtro en el contexto</h2>
-    <pre><code>const [filtro, setFiltro] = useState&lt;Filtro&gt;("todas");
+    <pre><code>const [filtro, cambiarFiltro] = useState&lt;Filtro&gt;("todas");
 
 const tareasFiltradas = tareas.filter(t => {
   if (filtro === "pendientes") return !t.completada;
@@ -173,8 +173,8 @@ const tareasFiltradas = tareas.filter(t => {
 });</code></pre>
     <table class="compare">
       <tr><th>Componente</th><th>Qué lista usa</th></tr>
-      <tr><td><code>ListaTareas</code></td><td><code>tareasFiltradas</code></td></tr>
-      <tr><td><code>ContadorPendientes</code></td><td><code>tareas</code> completo, sin filtrar</td></tr>
+      <tr><td><code>ListaDeTareas</code></td><td><code>tareasFiltradas</code></td></tr>
+      <tr><td><code>Contador</code></td><td><code>tareas</code> completo, sin filtrar</td></tr>
     </table>
   </section>
 
@@ -231,11 +231,12 @@ inputRef.current?.focus();</code></pre>
   <section class="slide">
     <h2>Demo en vivo: sumando las tres piezas</h2>
     <ol>
-      <li>Filtro en el contexto + componente <code>Filtros</code></li>
+      <li>Filtro en el contexto + componente <code>FiltrosTareas</code></li>
+      <li><code>&lt;select&gt;</code> de prioridad en <code>FormularioTarea</code></li>
       <li>Persistencia con localStorage, probar con F5 y ver DevTools</li>
       <li>useRef para volver el foco al input</li>
       <li>useMemo en el filtrado, con explicación honesta del impacto</li>
-      <li>Commit: "feat: agregar filtros, persistencia y mejoras con useRef/useMemo"</li>
+      <li>Commit: "feat: agregar filtros, selección de prioridad, persistencia y mejoras con useRef/useMemo"</li>
     </ol>
   </section>
 

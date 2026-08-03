@@ -1,7 +1,7 @@
 # Planificando el proyecto final — Teacher Guide
 
 ## Lesson Summary
-Esta lección abre el módulo de cierre del curso y marca un cambio de modo: de acá en adelante los alumnos no resuelven ejercicios aislados, sino que construyen el TP final completo. El foco no es escribir lógica funcional todavía, sino planificar: definir los requisitos de la TODO List, diseñar el árbol de componentes completo, decidir dónde vive cada estado, definir los tipos de TypeScript, y dejar la estructura inicial del proyecto lista. Es una lección de diseño y organización, deliberadamente con poco código nuevo, para que el resto del módulo se apoye en un plan sólido en vez de ir improvisando sobre la marcha.
+Esta lección abre el módulo de cierre del curso. Los alumnos ya vienen construyendo la misma TODO List, módulo a módulo, desde el Módulo 02 — no es la primera vez que ven el proyecto ni que integran piezas entre sí. Lo que marca esta lección es un cambio de rol: de acá en adelante van a consolidar y terminar de pulir ese prototipo hasta la versión final, tomando ellos las decisiones de diseño en vez de que se las indiquen paso a paso. El foco no es escribir lógica funcional todavía, sino planificar: repasar los requisitos de la TODO List, diseñar el árbol de componentes definitivo, decidir dónde vive cada estado, definir los tipos de TypeScript, y dejar la estructura del proyecto lista para esta etapa final. Es una lección de diseño y organización, deliberadamente con poco código nuevo, para que el resto del módulo se apoye en un plan sólido en vez de ir improvisando sobre la marcha.
 
 ## Common Mistakes
 
@@ -21,7 +21,7 @@ Esta lección abre el módulo de cierre del curso y marca un cambio de modo: de 
 - Pedirles que, además, piensen un requisito propio (por ejemplo, "editar el texto de una tarea existente") y lo sumen a su documento de planificación, justificando qué componente se vería afectado.
 
 **Alumnos que se traban:**
-- Si el árbol de componentes no cierra, arrancar solo con los componentes de nivel superior (`FormularioNuevaTarea`, `ListaTareas`, `ContadorPendientes`) y dejar `Filtros` y el detalle de `Tarea` para después.
+- Si el árbol de componentes no cierra, arrancar solo con los componentes de nivel superior (`FormularioTarea`, `ListaDeTareas`, `Contador`) y dejar `FiltrosTareas` y el detalle de `TarjetaTarea` para después.
 - Para la definición de tipos en TypeScript, si el union type de `Filtro` no queda claro, mostrar primero un ejemplo más simple y cotidiano (por ejemplo `type Semaforo = "rojo" | "amarillo" | "verde"`) antes de aplicarlo al caso real.
 
 ## Materials Needed
@@ -33,8 +33,8 @@ Esta lección abre el módulo de cierre del curso y marca un cambio de modo: de 
 
 ## Q&A Prep
 
-- **"¿Por qué no arrancamos directamente a programar? Total ya sabemos todo esto por separado."**
-  Porque un proyecto real falla más por falta de planificación que por falta de conocimiento técnico. Ya vimos todas las piezas — lo que falta practicar es decidir cómo se combinan, y eso se hace mejor pensando antes de escribir código.
+- **"¿Por qué no arrancamos directamente a programar? Total ya tenemos un prototipo que funciona."**
+  Porque un proyecto terminado falla más por falta de planificación que por falta de conocimiento técnico. Tienen un prototipo funcional, pero armado guiados de cerca en cada módulo — lo que falta practicar es mirarlo con criterio propio, decidir qué consolidar o rehacer, y eso se hace mejor pensando antes de escribir código.
 
 - **"¿Tengo que usar exactamente el mismo árbol de componentes que el de la demo?"**
   No, mientras puedan justificar sus decisiones. Lo que se evalúa no es que coincida con un modelo único, sino que cada componente tenga una responsabilidad clara y que el diseño resuelva los 7 requisitos.

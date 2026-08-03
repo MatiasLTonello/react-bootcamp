@@ -169,20 +169,20 @@
     <h2>El problema en nuestra propia app</h2>
     <ul>
       <li><code>App</code> tiene <code>tareas</code> y las funciones de agregar/completar/eliminar</li>
-      <li><code>FormularioTarea</code>, <code>ListaDeTareas</code>, <code>Tarea</code>, <code>Contador</code> las necesitan</li>
+      <li><code>FormularioTarea</code>, <code>ListaDeTareas</code>, <code>TarjetaTarea</code>, <code>Contador</code> las necesitan</li>
       <li>Algunas viajan por componentes intermedios que no las usan</li>
     </ul>
     <div class="tree">
-      <div class="tree-node">App<span class="tree-props">tareas, agregarTarea, completarTarea, eliminarTarea</span></div>
+      <div class="tree-node">App<span class="tree-props">tareas, agregarTarea, alternarCompletada, eliminarTarea</span></div>
       <div class="tree-children">
         <div class="tree-node">FormularioTarea<span class="tree-props">agregarTarea</span></div>
         <div class="tree-node tree-passthrough">
-          Layout<span class="tree-props">tareas, completarTarea, eliminarTarea (no las usa)</span>
+          PanelDeTareas<span class="tree-props">tareas, alternarCompletada, eliminarTarea (no las usa)</span>
           <div class="tree-children">
             <div class="tree-node">
-              ListaDeTareas<span class="tree-props">tareas, completarTarea, eliminarTarea</span>
+              ListaDeTareas<span class="tree-props">tareas, alternarCompletada, eliminarTarea</span>
               <div class="tree-children">
-                <div class="tree-node">Tarea<span class="tree-props">tarea (prop directa)</span></div>
+                <div class="tree-node">TarjetaTarea<span class="tree-props">tarea (prop directa)</span></div>
               </div>
             </div>
             <div class="tree-node">Contador<span class="tree-props">tareas</span></div>
@@ -190,7 +190,7 @@
         </div>
       </div>
     </div>
-    <p class="tree-caption"><code>Layout</code> recibe props que no usa, solo para que lleguen a sus hijos.</p>
+    <p class="tree-caption"><code>PanelDeTareas</code> recibe props que no usa, solo para que lleguen a sus hijos.</p>
   </section>
 
   <!-- Slide 05 -->
@@ -198,7 +198,7 @@
     <h2>Paso 1 — Qué viaja por el contexto</h2>
     <ul>
       <li><code>tareas</code>: array de tareas</li>
-      <li><code>agregarTarea</code>, <code>completarTarea</code>, <code>eliminarTarea</code></li>
+      <li><code>agregarTarea</code>, <code>alternarCompletada</code>, <code>eliminarTarea</code></li>
       <li>Todo agrupado en un mismo contexto, no uno por dato</li>
     </ul>
   </section>
@@ -211,12 +211,12 @@
       <li>Tipo <code>Tarea</code> y tipo <code>TareasContextType</code></li>
       <li>Hook propio <code>useTareas()</code></li>
     </ul>
-    <pre><code>type Tarea = { id: string; texto: string; completada: boolean };
+    <pre><code>type Tarea = { id: number; texto: string; prioridad: "alta" | "media" | "baja"; completada: boolean };
 type TareasContextType = {
   tareas: Tarea[];
-  agregarTarea: (texto: string) =&gt; void;
-  completarTarea: (id: string) =&gt; void;
-  eliminarTarea: (id: string) =&gt; void;
+  agregarTarea: (texto: string, prioridad: "alta" | "media" | "baja") =&gt; void;
+  alternarCompletada: (id: number) =&gt; void;
+  eliminarTarea: (id: number) =&gt; void;
 };
 const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefined);</code></pre>
   </section>
@@ -226,16 +226,22 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <h2>Paso 3 — TareasProvider propio</h2>
     <ul>
       <li>Componente que encapsula el <code>useState</code> y las 3 funciones</li>
+      <li>También se muda acá la persistencia con <code>localStorage</code> del Módulo 05 (función inicializadora + <code>useEffect</code>)</li>
       <li>Recibe <code>children</code> y envuelve con <code>TareasContext.Provider</code></li>
       <li>Toda la lógica de estado vive acá, no en <code>App</code></li>
     </ul>
     <pre><code>function TareasProvider({ children }: { children: React.ReactNode }) {
-  const [tareas, setTareas] = useState&lt;Tarea[]&gt;([]);
-  function agregarTarea(texto: string) { /* ... */ }
-  function completarTarea(id: string) { /* ... */ }
-  function eliminarTarea(id: string) { /* ... */ }
+  const [tareas, setTareas] = useState&lt;Tarea[]&gt;(leerTareasGuardadas);
+
+  useEffect(() =&gt; {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+  }, [tareas]);
+
+  function agregarTarea(texto: string, prioridad: "alta" | "media" | "baja") { /* ... */ }
+  function alternarCompletada(id: number) { /* ... */ }
+  function eliminarTarea(id: number) { /* ... */ }
   return (
-    &lt;TareasContext.Provider value={{ tareas, agregarTarea, completarTarea, eliminarTarea }}&gt;
+    &lt;TareasContext.Provider value={{ tareas, agregarTarea, alternarCompletada, eliminarTarea }}&gt;
       {children}
     &lt;/TareasContext.Provider&gt;
   );
@@ -248,7 +254,7 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <ul>
       <li><code>App</code> envuelve todo con <code>&lt;TareasProvider&gt;</code> y queda mucho más simple</li>
       <li>Cada componente usa <code>useTareas()</code> en vez de recibir props</li>
-      <li><code>Tarea</code> sigue recibiendo <code>tarea</code> como prop directa — eso no es prop drilling</li>
+      <li><code>TarjetaTarea</code> sigue recibiendo <code>tarea</code> como prop directa — eso no es prop drilling</li>
     </ul>
     <pre style="font-size:0.85rem"><code>function App() {
   return (
@@ -260,10 +266,10 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
 }
 function ListaDeTareas() {
   const { tareas } = useTareas();
-  return tareas.map(t =&gt; &lt;Tarea key={t.id} tarea={t} /&gt;);
+  return tareas.map(t =&gt; &lt;TarjetaTarea key={t.id} tarea={t} /&gt;);
 }
-function Tarea({ tarea }) {
-  const { completarTarea } = useTareas();
+function TarjetaTarea({ tarea }) {
+  const { alternarCompletada } = useTareas();
   // "tarea" es prop directa — no es prop drilling
 }</code></pre>
   </section>
@@ -273,9 +279,9 @@ function Tarea({ tarea }) {
     <h2>Demo en vivo: Refactorizando la TODO List</h2>
     <ol>
       <li>Mostrar props "de paso" en el código actual del TP</li>
-      <li>Crear TareasContext y TareasProvider</li>
+      <li>Crear TareasContext y TareasProvider (moviendo también la persistencia con localStorage del Módulo 05)</li>
       <li>Envolver App, sacar props componente por componente</li>
-      <li>Correr la app entre cada paso</li>
+      <li>Correr la app entre cada paso, confirmando que las tareas siguen persistiendo</li>
     </ol>
   </section>
 
@@ -286,6 +292,7 @@ function Tarea({ tarea }) {
     <ul>
       <li>Aplicar los 5 pasos a tu propio código del TP</li>
       <li>Crear contexto, provider, envolver, reemplazar props, verificar</li>
+      <li>Llevar también la persistencia con localStorage del Módulo 05 al Provider</li>
     </ul>
   </section>
 
@@ -295,7 +302,7 @@ function Tarea({ tarea }) {
     <h2>Ejercicio 2 — Función editarTarea</h2>
     <ul>
       <li>Agregar <code>editarTarea(id, nuevoTexto)</code> al contexto</li>
-      <li>Botón "Editar" en el componente Tarea</li>
+      <li>Botón "Editar" en el componente TarjetaTarea</li>
     </ul>
   </section>
 
@@ -313,10 +320,11 @@ function Tarea({ tarea }) {
   <!-- Slide 13 -->
   <section class="slide">
     <span class="badge desafio">Desafío opcional</span>
-    <h2>Persistencia con localStorage</h2>
+    <h2>Sincronizar pestañas abiertas</h2>
     <ul>
-      <li>Leer tareas guardadas al iniciar el TareasProvider</li>
-      <li>Guardar en localStorage con useEffect cada vez que cambian las tareas</li>
+      <li>Escuchar el evento <code>storage</code> de <code>window</code> dentro de <code>TareasProvider</code></li>
+      <li>Actualizar <code>tareas</code> cuando otra pestaña modifica la clave <code>"tareas"</code></li>
+      <li>Recordar remover el listener en el cleanup del efecto</li>
     </ul>
   </section>
 

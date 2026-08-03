@@ -50,7 +50,7 @@ const [tareas, setTareas] = useState<Tarea[]>([]);
 ## Slide 05 — Content Slide: Agregar, completar y eliminar sin mutar
 **Content:**
 ```tsx
-setTareas(prev => [...prev, nuevaTarea]);        // agregar
+setTareas(prev => [...prev, nuevaTarea]);        // agregar (id: Date.now())
 setTareas(prev => prev.map(t =>
   t.id === id ? { ...t, completada: !t.completada } : t
 ));                                                // completar
@@ -68,7 +68,7 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar
 - Estado local: el texto en edición
 - Al confirmar: valida que no esté vacío, llama a `agregarTarea`, limpia el input
 
-**Visual note:** Snippet de `FormularioNuevaTarea` completo.
+**Visual note:** Snippet de `FormularioTarea` completo.
 **Talking points:** Es el mismo patrón del Módulo 04 — el input nunca tiene memoria propia.
 **Timing:** 4 min
 
@@ -76,9 +76,9 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar
 
 ## Slide 07 — Content Slide: Lista, tarea y contador
 **Content:**
-- `ListaTareas`: si no hay tareas, muestra mensaje; si hay, mapea con `key`
-- `Tarea`: checkbox, texto tachado si está completada, botón eliminar
-- `ContadorPendientes`: se recalcula solo, nadie lo actualiza a mano
+- `ListaDeTareas`: si no hay tareas, muestra mensaje; si hay, mapea con `key`
+- `TarjetaTarea`: checkbox, texto tachado si está completada, etiqueta de prioridad, botón eliminar
+- `Contador`: se recalcula solo, nadie lo actualiza a mano
 
 **Visual note:** Tres columnas, un snippet corto por componente.
 **Talking points:** El contador es la prueba viva de la idea declarativa de la Lección 01 del curso.
@@ -89,9 +89,9 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar
 ## Slide 08 — Demo Slide: Integrando todo en vivo
 **Content:**
 1. Implementar `TareasProvider` completo
-2. Implementar `FormularioNuevaTarea`
-3. Implementar `ListaTareas` y `Tarea`
-4. Implementar `ContadorPendientes`
+2. Implementar `FormularioTarea`
+3. Implementar `ListaDeTareas` y `TarjetaTarea`
+4. Implementar `Contador`
 5. Commit: "feat: agregar, completar y eliminar tareas con contexto"
 
 **Visual note:** Editor de código + navegador lado a lado, mostrando la app funcionando en vivo.
@@ -113,7 +113,7 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar
 
 ## Slide 10 — Practice Slide: Ejercicio 2 — Validar texto vacío
 **Content:**
-- Starter code de `FormularioNuevaTarea` sin validación
+- Starter code de `FormularioTarea` sin validación
 - Agregá la validación de texto vacío o solo espacios
 
 **Visual note:** Badge verde "Fijación".

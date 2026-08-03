@@ -32,7 +32,7 @@ Un problema común en un proyecto que creció en varias lecciones es que aparezc
 
 ```tsx
 // Antes: la misma condición repetida en dos componentes
-const pendientes = tareas.filter((t) => !t.completada).length; // en ContadorPendientes
+const pendientes = tareas.filter((t) => !t.completada).length; // en Contador
 const hayPendientes = tareas.some((t) => !t.completada);        // en otro componente
 
 // Después: una sola fuente de verdad en el contexto

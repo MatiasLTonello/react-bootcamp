@@ -190,7 +190,7 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
   <section class="slide">
     <h2>Generando componentes con <code>.map()</code></h2>
     <ul>
-      <li><code>tareas.map((tarea) =&gt; &lt;Tarea key={tarea.id} ... /&gt;)</code></li>
+      <li><code>tareas.map((tarea) =&gt; &lt;TarjetaTarea key={tarea.id} ... /&gt;)</code></li>
       <li>El resultado de <code>.map()</code> es un array de JSX — React lo dibuja igual que uno solo</li>
     </ul>
     <pre><code>function ListaDeTareas({ tareas }: { tareas: Tarea[] }) {

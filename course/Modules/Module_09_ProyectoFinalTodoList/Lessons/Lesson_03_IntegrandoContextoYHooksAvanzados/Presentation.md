@@ -46,7 +46,7 @@
 ## Slide 05 — Content Slide: Filtro en el contexto
 **Content:**
 ```tsx
-const [filtro, setFiltro] = useState<Filtro>("todas");
+const [filtro, cambiarFiltro] = useState<Filtro>("todas");
 
 const tareasFiltradas = tareas.filter(t => {
   if (filtro === "pendientes") return !t.completada;
@@ -56,7 +56,7 @@ const tareasFiltradas = tareas.filter(t => {
 ```
 
 **Visual note:** Snippet de código grande.
-**Talking points:** `ListaTareas` usa `tareasFiltradas`; `ContadorPendientes` sigue usando `tareas` completo.
+**Talking points:** `ListaDeTareas` usa `tareasFiltradas`; `Contador` sigue usando `tareas` completo.
 **Timing:** 5 min
 
 ---
@@ -124,11 +124,12 @@ const tareasFiltradas = useMemo(() => {
 
 ## Slide 10 — Demo Slide: Sumando las tres piezas en vivo
 **Content:**
-1. Filtro en el contexto + componente `Filtros`
-2. Persistencia con localStorage, probar con F5 y ver DevTools
-3. useRef para volver el foco al input
-4. useMemo en el filtrado, con explicación honesta del impacto
-5. Commit: "feat: agregar filtros, persistencia y mejoras con useRef/useMemo"
+1. Filtro en el contexto + componente `FiltrosTareas`
+2. `<select>` de prioridad en `FormularioTarea`
+3. Persistencia con localStorage, probar con F5 y ver DevTools
+4. useRef para volver el foco al input
+5. useMemo en el filtrado, con explicación honesta del impacto
+6. Commit: "feat: agregar filtros, selección de prioridad, persistencia y mejoras con useRef/useMemo"
 
 **Visual note:** Editor + navegador + DevTools abiertas mostrando localStorage.
 **Talking points:** El momento de recargar la página (F5) y ver que las tareas persisten suele generar buena reacción — dejarlo respirar.

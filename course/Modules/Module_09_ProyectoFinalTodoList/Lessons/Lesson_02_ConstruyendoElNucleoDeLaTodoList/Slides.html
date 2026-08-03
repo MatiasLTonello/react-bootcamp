@@ -149,7 +149,7 @@
   <!-- Slide 05 -->
   <section class="slide">
     <h2>Agregar, completar y eliminar sin mutar</h2>
-    <pre><code>setTareas(prev => [...prev, nuevaTarea]);        // agregar
+    <pre><code>setTareas(prev => [...prev, nuevaTarea]);        // agregar (id: Date.now())
 setTareas(prev => prev.map(t =>
   t.id === id ? { ...t, completada: !t.completada } : t
 ));                                                // completar
@@ -177,16 +177,16 @@ setTareas(prev => prev.filter(t => t.id !== id)); // eliminar</code></pre>
   <section class="slide">
     <h2>Lista, tarea y contador</h2>
     <ul>
-      <li><code>ListaTareas</code>: si no hay tareas, muestra mensaje; si hay, mapea con <code>key</code></li>
-      <li><code>Tarea</code>: checkbox, texto tachado si está completada, botón eliminar</li>
-      <li><code>ContadorPendientes</code>: se recalcula solo, nadie lo actualiza a mano</li>
+      <li><code>ListaDeTareas</code>: si no hay tareas, muestra mensaje; si hay, mapea con <code>key</code></li>
+      <li><code>TarjetaTarea</code>: checkbox, texto tachado si está completada, etiqueta de prioridad, botón eliminar</li>
+      <li><code>Contador</code>: se recalcula solo, nadie lo actualiza a mano</li>
     </ul>
     <pre><code>if (tareas.length === 0) {
   return &lt;p&gt;No tenés tareas todavía. ¡Agregá la primera!&lt;/p&gt;;
 }
 return (
   &lt;ul&gt;
-    {tareas.map(t =&gt; &lt;Tarea key={t.id} tarea={t} /&gt;)}
+    {tareas.map(t =&gt; &lt;TarjetaTarea key={t.id} tarea={t} /&gt;)}
   &lt;/ul&gt;
 );</code></pre>
   </section>
@@ -196,9 +196,9 @@ return (
     <h2>Demo en vivo: integrando todo</h2>
     <ol>
       <li>Implementar <code>TareasProvider</code> completo</li>
-      <li>Implementar <code>FormularioNuevaTarea</code></li>
-      <li>Implementar <code>ListaTareas</code> y <code>Tarea</code></li>
-      <li>Implementar <code>ContadorPendientes</code></li>
+      <li>Implementar <code>FormularioTarea</code></li>
+      <li>Implementar <code>ListaDeTareas</code> y <code>TarjetaTarea</code></li>
+      <li>Implementar <code>Contador</code></li>
       <li>Commit: "feat: agregar, completar y eliminar tareas con contexto"</li>
     </ol>
   </section>
@@ -218,7 +218,7 @@ return (
     <span class="badge fijacion">Fijación</span>
     <h2>Ejercicio 2 — Validar texto vacío</h2>
     <ul>
-      <li>Starter code de <code>FormularioNuevaTarea</code> sin validación</li>
+      <li>Starter code de <code>FormularioTarea</code> sin validación</li>
       <li>Agregá la validación de texto vacío o solo espacios</li>
     </ul>
   </section>

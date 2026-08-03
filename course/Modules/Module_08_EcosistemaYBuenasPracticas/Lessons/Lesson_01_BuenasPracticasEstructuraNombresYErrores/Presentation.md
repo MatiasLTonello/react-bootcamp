@@ -48,7 +48,7 @@
 - `components/` → componentes reutilizables
 - `hooks/` → custom hooks
 - `context/` → contextos
-- `App.jsx` y `main.jsx` sueltos en `src/`
+- `App.tsx` y `main.tsx` sueltos en `src/`
 
 **Visual note:** Árbol de carpetas de ejemplo a la derecha.
 **Talking points:** Regla de oro: si dos personas no se ponen de acuerdo en dónde va un archivo, la estructura es demasiado compleja para el tamaño del proyecto.
@@ -130,7 +130,7 @@
 
 ## Slide 12 — Practice Slide: Ejercicio 1 — Renombrar para que se entienda
 **Content:**
-- Archivo `Componente1.jsx` con nombres pobres (`f()`, `x`, prop `a`)
+- Archivo `Componente1.tsx` con nombres pobres (`f()`, `x`, prop `a`)
 - Renombrar todo siguiendo las convenciones, sin cambiar el comportamiento
 
 **Visual note:** Badge verde "Fijación".

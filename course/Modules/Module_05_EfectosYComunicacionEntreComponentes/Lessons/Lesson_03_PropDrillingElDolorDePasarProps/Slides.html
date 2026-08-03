@@ -174,11 +174,11 @@
   <section class="slide">
     <h2>Una jerarquía que crece</h2>
     <ul>
-      <li>App → PanelDeTareas → ListaDeTareas → Tarea</li>
-      <li><code>eliminarTarea</code> vive en App, pero solo Tarea la usa de verdad</li>
+      <li>App → PanelDeTareas → ListaDeTareas → TarjetaTarea</li>
+      <li><code>eliminarTarea</code> vive en App, pero solo TarjetaTarea la usa de verdad</li>
       <li>Tiene que "bajar" tres niveles para llegar a destino</li>
     </ul>
-    <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Tarea (la usa de verdad) ✅</div>
+    <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ TarjetaTarea (la usa de verdad) ✅</div>
   </section>
 
   <!-- Slide 05 -->
@@ -194,10 +194,10 @@
 }
 
 function ListaDeTareas({ tareas, eliminarTarea }) {
-  return tareas.map(t => &lt;Tarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} /&gt;);
+  return tareas.map(t => &lt;TarjetaTarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} /&gt;);
 }
 
-function Tarea({ tarea, eliminarTarea }) {
+function TarjetaTarea({ tarea, eliminarTarea }) {
   return &lt;button onClick={() => eliminarTarea(tarea.id)}&gt;Eliminar&lt;/button&gt;; // acá sí se usa
 }</code></pre>
     <div class="flow">
@@ -207,7 +207,7 @@ function Tarea({ tarea, eliminarTarea }) {
       <div class="flow-arrow">→</div>
       <div class="flow-step dim">ListaDeTareas<span class="flow-tag">solo reenvía</span></div>
       <div class="flow-arrow">→</div>
-      <div class="flow-step">Tarea<span class="flow-tag">usa eliminarTarea ✅</span></div>
+      <div class="flow-step">TarjetaTarea<span class="flow-tag">usa eliminarTarea ✅</span></div>
     </div>
   </section>
 
@@ -235,7 +235,7 @@ function Tarea({ tarea, eliminarTarea }) {
   <section class="slide">
     <h2>Demo en vivo: Construyendo (y sintiendo) el prop drilling</h2>
     <ul>
-      <li>1. Armar App → PanelDeTareas → ListaDeTareas → Tarea con <code>eliminarTarea</code></li>
+      <li>1. Armar App → PanelDeTareas → ListaDeTareas → TarjetaTarea con <code>eliminarTarea</code></li>
       <li>2. Marcar en voz alta dónde se usa de verdad y dónde solo "pasa"</li>
       <li>3. Agregar una prop nueva (<code>marcarComoFavorita</code>) y contar cuántos archivos hay que tocar</li>
       <li>4. Cerrar sin resolver: "esto se llama prop drilling, y useContext lo resuelve"</li>

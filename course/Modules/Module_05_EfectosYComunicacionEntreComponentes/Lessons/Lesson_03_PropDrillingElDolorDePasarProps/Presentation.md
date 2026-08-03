@@ -35,8 +35,8 @@
 
 ## Slide 04 — Content Slide: Una jerarquía que crece
 **Content:**
-- App → PanelDeTareas → ListaDeTareas → Tarea
-- `eliminarTarea` vive en App, pero solo Tarea la usa de verdad
+- App → PanelDeTareas → ListaDeTareas → TarjetaTarea
+- `eliminarTarea` vive en App, pero solo TarjetaTarea la usa de verdad
 - Tiene que "bajar" tres niveles para llegar a destino
 
 **Visual note:** Diagrama de árbol con los 4 componentes y una flecha larga marcando el recorrido de `eliminarTarea`.
@@ -83,7 +83,7 @@
 
 ## Slide 08 — Demo Slide: Construyendo (y sintiendo) el prop drilling
 **Content:**
-1. Armar App → PanelDeTareas → ListaDeTareas → Tarea con `eliminarTarea`
+1. Armar App → PanelDeTareas → ListaDeTareas → TarjetaTarea con `eliminarTarea`
 2. Marcar en voz alta dónde se usa de verdad y dónde solo "pasa"
 3. Agregar una prop nueva (`marcarComoFavorita`) y contar cuántos archivos hay que tocar
 4. Cerrar sin resolver: "esto se llama prop drilling, y useContext lo resuelve"

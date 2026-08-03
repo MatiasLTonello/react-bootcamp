@@ -36,7 +36,7 @@
 ## Slide 04 — Content Slide: El problema en nuestra propia app
 **Content:**
 - `App` tiene `tareas` y las funciones de agregar/completar/eliminar
-- `FormularioTarea`, `ListaDeTareas`, `Tarea`, `Contador` las necesitan
+- `FormularioTarea`, `ListaDeTareas`, `TarjetaTarea`, `Contador` las necesitan
 - Algunas viajan por componentes intermedios que no las usan
 
 **Visual note:** Diagrama del árbol real de la TODO List, resaltando en rojo las props "de paso".
@@ -48,7 +48,7 @@
 ## Slide 05 — Content Slide: Paso 1 — Qué viaja por el contexto
 **Content:**
 - `tareas`: array de tareas
-- `agregarTarea`, `completarTarea`, `eliminarTarea`
+- `agregarTarea`, `alternarCompletada`, `eliminarTarea`
 - Todo agrupado en un mismo contexto, no uno por dato
 
 **Visual note:** Lista simple con los 4 elementos.
@@ -72,11 +72,12 @@
 ## Slide 07 — Content Slide: Paso 3 — TareasProvider propio
 **Content:**
 - Componente que encapsula el `useState` y las 3 funciones
+- También se muda acá la persistencia con `localStorage` del Módulo 05 (función inicializadora + `useEffect`)
 - Recibe `children` y envuelve con `TareasContext.Provider`
 - Toda la lógica de estado vive acá, no en `App`
 
 **Visual note:** Snippet de `TareasProvider.tsx` completo.
-**Talking points:** Explicar brevemente qué es `children` si no lo vieron antes con ese nombre.
+**Talking points:** Explicar brevemente qué es `children` si no lo vieron antes con ese nombre. Remarcar que el `useEffect` de `localStorage` no es código nuevo, es el que ya tenían en `App` desde el Módulo 05.
 **Timing:** 5 min
 
 ---
@@ -85,9 +86,9 @@
 **Content:**
 - `App` envuelve todo con `<TareasProvider>` y queda mucho más simple
 - Cada componente usa `useTareas()` en vez de recibir props
-- `Tarea` sigue recibiendo `tarea` como prop directa — eso no es prop drilling
+- `TarjetaTarea` sigue recibiendo `tarea` como prop directa — eso no es prop drilling
 
-**Visual note:** Snippet de `App.tsx`, `FormularioTarea.tsx` y `Tarea.tsx` lado a lado.
+**Visual note:** Snippet de `App.tsx`, `FormularioTarea.tsx` y `TarjetaTarea.tsx` lado a lado.
 **Talking points:** Insistir en la distinción: Context saca las props "de paso", no todas las props.
 **Timing:** 5 min
 
@@ -96,9 +97,9 @@
 ## Slide 09 — Demo Slide: Refactorizando la TODO List en vivo
 **Content:**
 1. Mostrar props "de paso" en el código actual del TP
-2. Crear TareasContext y TareasProvider
+2. Crear TareasContext y TareasProvider (moviendo también la persistencia con localStorage del Módulo 05)
 3. Envolver App, sacar props componente por componente
-4. Correr la app entre cada paso
+4. Correr la app entre cada paso, confirmando que las tareas siguen persistiendo
 
 **Visual note:** Código real de la TODO List (versión previa al refactor) en pantalla completa.
 **Talking points:** Correr la app antes y después del refactor completo para mostrar que el comportamiento no cambió.
@@ -110,9 +111,10 @@
 **Content:**
 - Aplicar los 5 pasos a tu propio código del TP
 - Crear contexto, provider, envolver, reemplazar props, verificar
+- Llevar también la persistencia con localStorage del Módulo 05 al Provider
 
 **Visual note:** Badge púrpura "Integración".
-**Talking points:** Recomendar hacerlo de a un componente por vez, probando en cada paso.
+**Talking points:** Recomendar hacerlo de a un componente por vez, probando en cada paso. Aclarar que el `useEffect` de localStorage no es nuevo — es el que ya tienen, y también se muda al Provider.
 **Timing:** 25 min
 
 ---
@@ -120,10 +122,10 @@
 ## Slide 11 — Practice Slide: Ejercicio 2 — Función editarTarea
 **Content:**
 - Agregar `editarTarea(id, nuevoTexto)` al contexto
-- Botón "Editar" en el componente Tarea
+- Botón "Editar" en el componente TarjetaTarea
 
 **Visual note:** Badge púrpura "Integración".
-**Talking points:** Recordar el patrón de `map` que ya usaron en `completarTarea`.
+**Talking points:** Recordar el patrón de `map` que ya usaron en `alternarCompletada`.
 **Timing:** 15 min
 
 ---
@@ -140,13 +142,14 @@
 
 ---
 
-## Slide 13 — Practice Slide: Desafío opcional — Persistencia con localStorage
+## Slide 13 — Practice Slide: Desafío opcional — Sincronizar pestañas abiertas
 **Content:**
-- Leer tareas guardadas al iniciar el TareasProvider
-- Guardar en localStorage con useEffect cada vez que cambian las tareas
+- Escuchar el evento `storage` de `window` dentro de `TareasProvider`
+- Actualizar `tareas` cuando otra pestaña modifica la clave `"tareas"`
+- Recordar remover el listener en el cleanup del efecto
 
 **Visual note:** Badge con borde punteado "Desafío opcional".
-**Talking points:** Aclarar que combina useState + useEffect + Context, ya vistos por separado.
+**Talking points:** Aclarar que la persistencia con localStorage ya la tienen (viene del Módulo 05, migrada al Provider); este desafío suma sincronización entre pestañas como concepto nuevo.
 **Timing:** 15 min (solo para quienes lleguen)
 
 ---
