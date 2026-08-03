@@ -100,48 +100,6 @@
     color: #555;
     text-align: center;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -357,50 +315,26 @@ function Tarjeta({ children }: TarjetaProps) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","6 min","4 min","3 min","12 min","8 min","8 min","15 min","15 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anticipar que hoy le ponemos nombre a algo que ya vienen haciendo hace rato sin darse cuenta.",
-    "Conectar: hoy vamos a pasar de \"pasar datos\" a \"pasar interfaz entera\".",
-    "Ninguno adicional.",
-    "Preguntar: ¿cuál es la raíz de este árbol? ¿cuáles son los hijos?",
-    "Remarcar: children es todo lo que va entre la etiqueta de apertura y cierre del componente.",
-    "Ejemplo clave: Tarjeta no sabe qué hay adentro, solo le da estructura.",
-    "Contrastar con la alternativa: un App gigante con todo el JSX mezclado.",
-    "El paso 3 (dibujar el árbol) es clave para instalar la idea visualmente.",
-    "Circular verificando que tipeen children con React.ReactNode.",
-    "Ninguno adicional.",
-    "Es el ejercicio principal del día — dar tiempo generoso.",
-    "Aclarar que el objetivo es ver composición en varios niveles al mismo tiempo.",
-    "Ninguno adicional.",
-    "Sin conceptos nuevos la próxima clase — es toda práctica integradora."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -415,9 +349,6 @@ function Tarjeta({ children }: TarjetaProps) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

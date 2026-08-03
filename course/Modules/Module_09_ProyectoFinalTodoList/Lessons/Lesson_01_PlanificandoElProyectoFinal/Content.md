@@ -2,19 +2,19 @@
 
 **Módulo:** Módulo 09 — Proyecto Final: TODO List
 **Lección:** 01
-**Objetivo de aprendizaje:** Poder definir los requisitos funcionales completos de la TODO List, diseñar su árbol de componentes de punta a punta antes de escribir código, y dejar el repositorio de GitHub listo con la estructura inicial del proyecto.
+**Objetivo de aprendizaje:** Poder definir los requisitos funcionales completos de la TODO List, diseñar su árbol de componentes de punta a punta antes de escribir código, y dejar la estructura inicial del proyecto lista.
 
 ---
 
 ## Repaso
 
-Llegaron hasta acá habiendo recorrido, en ejercicios independientes, casi todas las piezas que necesita una aplicación de React real: componentes y props (Módulo 02), estado y eventos (Módulo 03), formularios controlados (Módulo 04), `useEffect` y el problema del prop drilling (Módulo 05), `useContext` aplicado puntualmente a una TODO List (Módulo 06), custom hooks, `useRef` y `useMemo` (Módulo 07), y buenas prácticas de estructura, nombres y GitHub (Módulo 08). Hasta ahora cada pieza vivió en su propio ejercicio, separada de las demás. A partir de hoy, todas esas piezas se juntan en un solo proyecto: el TP final.
+Llegaron hasta acá habiendo recorrido, en ejercicios independientes, casi todas las piezas que necesita una aplicación de React real: componentes y props (Módulo 02), estado y eventos (Módulo 03), formularios controlados (Módulo 04), `useEffect` y el problema del prop drilling (Módulo 05), `useContext` aplicado puntualmente a una TODO List (Módulo 06), custom hooks, `useRef` y `useMemo` (Módulo 07), y buenas prácticas de estructura y nombres (Módulo 08). Hasta ahora cada pieza vivió en su propio ejercicio, separada de las demás. A partir de hoy, todas esas piezas se juntan en un solo proyecto: el TP final.
 
 ## Introducción
 
 Todo lo que programaron hasta ahora fueron ejercicios de práctica: cada uno enseñaba una herramienta a la vez, en un contexto chico y controlado. Un proyecto real es distinto. Nadie te dice "acá usá `useState`" o "acá te toca `useContext`" — vos tenés que mirar un problema completo y decidir, con criterio propio, qué herramienta corresponde en cada parte.
 
-Por eso, antes de escribir una sola línea de código de la versión final, vamos a hacer lo que hace cualquier equipo de desarrollo profesional antes de empezar a programar: **planificar**. Vamos a definir con precisión qué tiene que hacer la aplicación, vamos a diseñar en papel (o en un documento) qué componentes va a tener y cómo se relacionan entre sí, y vamos a dejar el repositorio de GitHub listo para trabajar. Esta lección no tiene casi código nuevo — es la lección donde pensamos antes de construir, y es la que va a hacer que las próximas lecciones sean mucho más fluidas.
+Por eso, antes de escribir una sola línea de código de la versión final, vamos a hacer lo que hace cualquier equipo de desarrollo profesional antes de empezar a programar: **planificar**. Vamos a definir con precisión qué tiene que hacer la aplicación, vamos a diseñar en papel (o en un documento) qué componentes va a tener y cómo se relacionan entre sí, y vamos a dejar la estructura del proyecto lista para trabajar. Esta lección no tiene casi código nuevo — es la lección donde pensamos antes de construir, y es la que va a hacer que las próximas lecciones sean mucho más fluidas.
 
 ## Explicación guiada
 
@@ -103,8 +103,7 @@ export function ContadorPendientes() {
 ```
 
 4. Armar `App.tsx` importando y anidando los componentes según el árbol diseñado, aunque todavía no hagan nada real.
-5. Inicializar el repositorio de Git, crear el repo en GitHub, y hacer el primer commit: `"chore: estructura inicial del proyecto TODO List"`.
-6. Cerrar mostrando cómo, con el esqueleto ya armado, cada componente es una casilla vacía lista para llenar en las próximas lecciones — el trabajo de hoy fue pensar, no programar la lógica final.
+5. Cerrar mostrando cómo, con el esqueleto ya armado, cada componente es una casilla vacía lista para llenar en las próximas lecciones — el trabajo de hoy fue pensar, no programar la lógica final.
 
 ## Práctica guiada y ejercicios
 
@@ -119,7 +118,6 @@ Usando el proyecto creado en la demo (o uno propio si prefieren empezar desde ce
 - Crear la estructura de carpetas (`components/`, `context/`, `types/`).
 - Crear un archivo por componente con un esqueleto mínimo que compile (puede devolver un `<div>` con el nombre del componente adentro, como placeholder).
 - Armar `App.tsx` anidando todo según su propio árbol de componentes (puede ser igual al de la demo o tener variantes justificadas).
-- Crear el repositorio en GitHub y hacer el primer commit con esta estructura.
 
 *Pista:* si no están seguros de qué carpeta usar para algo, prioricen que el nombre del archivo y de la carpeta expliquen claramente qué contiene — eso es más importante que seguir una convención exacta.
 
@@ -132,7 +130,7 @@ La tarea ya tiene el campo **prioridad** (alta, media, baja) desde los Módulos 
 - Un buen árbol de componentes separa la interfaz en piezas con responsabilidad clara, buscando partes que se repiten o que tienen lógica propia.
 - La pregunta "¿este estado lo necesita un solo componente, o varios que no son padre-hijo?" sigue siendo la guía para decidir entre estado local y contexto.
 - Definir los tipos de TypeScript (como `Tarea` y `Filtro`) antes de escribir componentes ayuda a que las props queden claras desde el arranque.
-- Dejar el repositorio de GitHub con la estructura inicial y un primer commit es parte del trabajo de planificación, no un paso aparte.
+- Dejar la estructura inicial del proyecto lista y organizada es parte del trabajo de planificación, no un paso aparte.
 
 ## Qué sigue
 

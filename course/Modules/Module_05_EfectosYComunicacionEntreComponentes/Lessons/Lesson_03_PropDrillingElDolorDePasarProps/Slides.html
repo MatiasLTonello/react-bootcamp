@@ -89,48 +89,6 @@
     margin-top: 0.3rem;
   }
   .flow-arrow { font-size: 1.6rem; color: var(--secondary); font-weight: 700; }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -347,50 +305,26 @@ function Tarea({ tarea, eliminarTarea }) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","4 min","4 min","3 min","10 min","8 min","10 min","10 min","10 min (solo para quienes lleguen)","3 min","2 min"];
-  const talkingPoints = [
-    "Aclarar que hoy no se resuelve el problema todavía — es una lección para \"sentirlo\" antes de resolverlo la próxima semana.",
-    "Hoy combinamos props y jerarquías de componentes para encontrar un problema nuevo.",
-    "Ninguno adicional.",
-    "Señalar que cada nivel intermedio es un \"cartero\" que entrega un sobre sin abrirlo.",
-    "Preguntar: ¿alguien nota algo raro en que PanelDeTareas reciba esta prop?",
-    "Conectar con la Lección 01 del Módulo 01: mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM.",
-    "Aclarar esto explícitamente para que no saquen la conclusión de \"las props están mal\".",
-    "Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.",
-    "Ejercicio de lectura, no de escritura — sirve para entrenar el \"ojo\" antes de programarlo.",
-    "Recordar que hay que tipar las props en cada componente intermedio.",
-    "Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.",
-    "No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.",
-    "Ninguno adicional.",
-    "Cerrar con expectativa: \"la próxima semana van a poder borrar buena parte del reenvío de props que hicieron hoy\"."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -405,9 +339,6 @@ function Tarea({ tarea, eliminarTarea }) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

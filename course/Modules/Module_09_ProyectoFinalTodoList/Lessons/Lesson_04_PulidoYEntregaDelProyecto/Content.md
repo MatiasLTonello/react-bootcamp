@@ -2,7 +2,7 @@
 
 **Módulo:** Módulo 09 — Proyecto Final: TODO List
 **Lección:** 04
-**Objetivo de aprendizaje:** Poder revisar el propio proyecto con criterio de buenas prácticas (nombres, estructura, código repetido), corregir lo encontrado, y completar la entrega final del TP a través de GitHub con un historial de commits claro.
+**Objetivo de aprendizaje:** Poder revisar el propio proyecto con criterio de buenas prácticas (nombres, estructura, código repetido), corregir lo encontrado, y completar la entrega final del TP con un historial de commits claro.
 
 ---
 
@@ -14,7 +14,7 @@ En las últimas dos lecciones construyeron una TODO List que agrega, completa, e
 
 Cualquiera que programó algo alguna vez sabe que "que funcione" y "que esté bien hecho" no son exactamente lo mismo. Un código puede andar perfecto y, aun así, tener nombres confusos, partes repetidas que deberían estar en un solo lugar, o una estructura de carpetas que a otra persona (o a ustedes mismos, dentro de un mes) le costaría entender.
 
-Esta última lección del curso es sobre eso: revisar, pulir y entregar. Es la misma tarea que hace cualquier desarrollador antes de mostrar su trabajo a otra persona, y es una habilidad tan importante como escribir el código en primer lugar. Al terminar hoy, no solo van a tener una TODO List que funciona — van a tener un proyecto del que puedan estar orgullosos de mostrar, con un repositorio de GitHub que cuenta la historia clara de cómo lo construyeron.
+Esta última lección del curso es sobre eso: revisar, pulir y entregar. Es la misma tarea que hace cualquier desarrollador antes de mostrar su trabajo a otra persona, y es una habilidad tan importante como escribir el código en primer lugar. Al terminar hoy, no solo van a tener una TODO List que funciona — van a tener un proyecto del que puedan estar orgullosos de mostrar, con un historial de commits que cuenta la historia clara de cómo lo construyeron.
 
 ## Explicación guiada
 
@@ -52,7 +52,7 @@ Antes de dar por cerrado el proyecto, conviene probar deliberadamente los casos 
 
 ### Revisar el historial de commits
 
-Un buen historial de commits en GitHub cuenta la historia de cómo se construyó el proyecto, con mensajes claros que describen qué cambió y por qué. Antes de la entrega final, revisen:
+Un buen historial de commits cuenta la historia de cómo se construyó el proyecto, con mensajes claros que describen qué cambió y por qué. Antes de la entrega final, revisen:
 
 - ¿Los mensajes de commit describen la funcionalidad agregada (`"feat: agregar filtros de tareas"`) en vez de ser genéricos (`"cambios"`, `"arreglos"`)?
 - ¿Hay algún archivo que no debería estar en el repositorio, como `node_modules/` (debería estar en `.gitignore`)?
@@ -77,7 +77,7 @@ TODO List construida con React, TypeScript y Vite como proyecto final del React 
 
 ### Preparar la entrega
 
-La entrega final consiste en tener el repositorio de GitHub actualizado, con:
+La entrega final consiste en tener el proyecto actualizado, con:
 - El código completo y funcionando (probado una última vez desde cero: clonar el repo en una carpeta nueva, correr `npm install` y `npm run dev`, para asegurarse de que no falta nada).
 - Un historial de commits claro.
 - Un `README.md` breve.
@@ -121,13 +121,13 @@ Elijan una mejora que quieran sumarle a su proyecto antes de la entrega final: p
 ## Resumen
 
 - Que un proyecto "funcione" y que esté "bien hecho" son cosas relacionadas pero distintas — revisar nombres, código repetido y casos límite es parte del trabajo, no un extra.
-- Un buen historial de commits en GitHub cuenta la historia de cómo se construyó el proyecto, con mensajes claros y específicos.
+- Un buen historial de commits cuenta la historia de cómo se construyó el proyecto, con mensajes claros y específicos.
 - Un `README.md` breve permite que cualquier persona entienda qué es el proyecto y cómo correrlo, sin tener que preguntarle al autor.
 - Probar los casos límite (vacío, sin resultados, recarga de página) antes de dar algo por terminado evita sorpresas al momento de mostrarlo.
 - Clonar el propio repositorio en una carpeta nueva y correrlo desde cero es la forma más confiable de verificar que la entrega está realmente completa.
 
 ## Qué sigue
 
-Acá termina el recorrido del React Bootcamp. Empezaron preguntándose qué problema resolvía React frente a manipular el DOM a mano, y hoy terminan con una aplicación propia, completa, construida con componentes, estado, contexto, hooks y buenas prácticas, versionada en su propio repositorio de GitHub. Ese salto — de no saber qué era un componente a poder planificar, construir y entregar un proyecto real de punta a punta — es el verdadero objetivo de este curso, mucho más que memorizar sintaxis.
+Acá termina el recorrido del React Bootcamp. Empezaron preguntándose qué problema resolvía React frente a manipular el DOM a mano, y hoy terminan con una aplicación propia, completa, construida con componentes, estado, contexto, hooks y buenas prácticas, con su propio historial de commits contando cómo la construyeron. Ese salto — de no saber qué era un componente a poder planificar, construir y entregar un proyecto real de punta a punta — es el verdadero objetivo de este curso, mucho más que memorizar sintaxis.
 
 Lo que sigue después de hoy ya no depende de una lección más: depende de seguir practicando, de animarse a romper cosas y arreglarlas, de leer código de otras personas y de seguir construyendo. Ya tienen la base y, más importante todavía, ya demostraron que pueden aprender una herramienta nueva desde cero y llegar a construir algo real con ella. Eso no se olvida, y es exactamente lo que van a necesitar para lo que decidan aprender después de React. Felicitaciones por haber llegado hasta acá.

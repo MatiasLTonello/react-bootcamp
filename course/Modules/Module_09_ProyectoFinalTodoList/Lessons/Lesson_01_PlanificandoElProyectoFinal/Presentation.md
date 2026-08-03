@@ -15,7 +15,7 @@
 **Content:**
 - Componentes, props, estado, eventos, listas condicionales (Módulos 02-03)
 - Formularios controlados, useEffect, prop drilling, useContext (Módulos 04-06)
-- Custom hooks, useRef, useMemo, buenas prácticas y GitHub (Módulos 07-08)
+- Custom hooks, useRef, useMemo y buenas prácticas (Módulos 07-08)
 
 **Visual note:** Ícono de "mochila" o de piezas acumulándose.
 **Talking points:** Cada pieza se practicó por separado — hoy empieza el momento de unirlas todas en un solo proyecto real.
@@ -25,7 +25,7 @@
 
 ## Slide 03 — Objective Slide: Objetivo de hoy
 **Content:**
-- "Al terminar esta lección vas a poder definir los requisitos de tu TODO List, diseñar su árbol de componentes completo, y tener el repositorio listo para empezar a construir."
+- "Al terminar esta lección vas a poder definir los requisitos de tu TODO List, diseñar su árbol de componentes completo, y tener la estructura del proyecto lista para empezar a construir."
 
 **Visual note:** Texto grande centrado, acento en color secundario (#66CC00).
 **Talking points:** Ninguno adicional.
@@ -110,7 +110,6 @@ type Filtro = "todas" | "pendientes" | "completadas";
 1. Crear proyecto con Vite + React + TS
 2. Armar carpetas `components/`, `context/`, `types/` con esqueletos vacíos
 3. Anidar todo en `App.tsx` según el árbol
-4. Crear repo en GitHub y hacer el primer commit
 
 **Visual note:** Terminal + explorador de archivos proyectado, mostrando la estructura final de carpetas.
 **Talking points:** Remarcar que el objetivo de hoy es tener "casillas vacías" bien organizadas, no lógica funcionando.
@@ -140,14 +139,13 @@ type Filtro = "todas" | "pendientes" | "completadas";
 
 ---
 
-## Slide 12 — Practice Slide: Ejercicio 3 — Tu propio árbol y repo
+## Slide 12 — Practice Slide: Ejercicio 3 — Tu propio árbol
 **Content:**
 - Crear estructura de carpetas y esqueletos de componentes
 - Anidar todo en `App.tsx`
-- Crear repo en GitHub y hacer el primer commit
 
 **Visual note:** Badge púrpura "Integración".
-**Talking points:** Circular ayudando con la creación del repo en GitHub — suele ser donde más se traban por permisos o nombres.
+**Talking points:** Circular ayudando con la organización de la estructura de carpetas.
 **Timing:** 20 min
 
 ---
@@ -169,7 +167,7 @@ type Filtro = "todas" | "pendientes" | "completadas";
 - Un buen árbol de componentes separa responsabilidades con claridad
 - La pregunta "¿local o contexto?" ahora la responden ustedes, sin ayuda
 - Definir tipos de TypeScript antes de programar aclara las props desde el arranque
-- El repo con estructura inicial y primer commit ya es parte del trabajo del TP
+- La estructura inicial del proyecto ya es parte del trabajo del TP
 
 **Visual note:** Ícono de check por bullet.
 **Talking points:** Ninguno adicional.

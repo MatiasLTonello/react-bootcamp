@@ -15,7 +15,7 @@
 **Content:**
 - Requisitos funcionales definidos
 - Árbol de componentes con esqueletos vacíos
-- Repositorio de GitHub con la estructura inicial
+- Estructura inicial del proyecto ya lista
 
 **Visual note:** Miniatura del árbol de componentes de la Lección 01.
 **Talking points:** Hoy llenamos esas casillas con lógica real, empezando por el contexto.

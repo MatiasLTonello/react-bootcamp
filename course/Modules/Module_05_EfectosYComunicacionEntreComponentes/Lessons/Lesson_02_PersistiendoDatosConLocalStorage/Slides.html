@@ -77,48 +77,6 @@
     margin-bottom: 0.4rem;
   }
   .code-compare pre { margin: 0; font-size: 0.85rem; }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -341,50 +299,26 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","3 min","4 min","5 min","12 min","8 min","15 min","10 min","8 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy la TODO List del TP deja de perder las tareas al recargar la página — un cambio muy visible para ellos.",
-    "Hoy usamos exactamente esas tres ideas, pero aplicadas a un problema real del TP.",
-    "Ninguno adicional.",
-    "Pedir que alguien pruebe esto ahora mismo en su propia TODO List para sentir el problema.",
-    "Recordarles que esto ya lo vieron en JS puro — hoy solo lo combinamos con React.",
-    "Conectar con la Lección 01: esto es exactamente el mismo patrón que actualizar document.title.",
-    "Remarcar la diferencia: pasar la función sin ejecutarla (sin paréntesis).",
-    "Marcar y celebrar el momento en que recargan y las tareas siguen ahí — es el punto más satisfactorio de la clase.",
-    "Este ejercicio aísla el patrón antes de aplicarlo al TP, que es más grande.",
-    "Circular revisando la pestaña de Local Storage de cada alumno para confirmar que el formato es correcto.",
-    "Reforzar que cada clave de localStorage es independiente — no hay que mezclar tareas y preferencias en la misma clave.",
-    "El objetivo es que descubran que setTareas([]) sí dispara el useEffect y actualiza localStorage solo, sin pasos extra.",
-    "Ninguno adicional.",
-    "Anticipar que van a \"sufrir\" un poco el problema antes de resolverlo con useContext en el Módulo 06."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -399,9 +333,6 @@ const [tareas, setTareas] = useState(leerTareasGuardadas); // sin paréntesis</c
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

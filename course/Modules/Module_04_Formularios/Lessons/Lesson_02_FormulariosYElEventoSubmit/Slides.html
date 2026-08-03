@@ -92,48 +92,6 @@
     word-break: break-word;
     overflow-x: visible;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -378,51 +336,26 @@ form.addEventListener('submit', (e) => {
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","3 min","4 min","3 min","4 min","12 min","8 min","8 min","15 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy la TODO List deja de tener datos fijos: va a crecer con lo que el usuario escribe.",
-    "Repasar el \"círculo\" del input controlado antes de sumar el formulario completo.",
-    "Ninguno adicional.",
-    "Preguntar: ¿alguien probó qué pasa si aprietan Enter en vez de tocar el botón?.",
-    "Mostrar en vivo (o recordar la demo) el efecto de la recarga sin preventDefault.",
-    "Señalar el uso de as para convertir el string del select al tipo \"alta\" | \"media\" | \"baja\".",
-    "Aclarar que esto no es \"validación avanzada\" — es un if común, aplicado a formularios.",
-    "Usar la frase ancla: \"la lista crece sola, nosotros solo describimos cómo se arma una tarea nueva.\"",
-    "Cerrar con: \"hoy la TODO List dejó de tener datos fijos en el código.\"",
-    "Recordar que pueden usar renderizado condicional para alternar formulario/mensaje.",
-    "Señalar la diferencia entre checked y value para el checkbox.",
-    "Este es el ejercicio central del módulo — dar tiempo extra si hace falta.",
-    "Aclarar que combina formularios, arrays y renderizado condicional juntos.",
-    "Ninguno adicional.",
-    "La TODO List ya tiene su ciclo completo — ahora falta que persista los datos y que el estado se comparta mejor entre componentes."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -437,9 +370,6 @@ form.addEventListener('submit', (e) => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

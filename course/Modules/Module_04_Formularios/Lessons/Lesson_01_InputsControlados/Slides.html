@@ -110,48 +110,6 @@
     font-size: 1.6rem;
     font-weight: 700;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -397,51 +355,26 @@ input.addEventListener('input', (e) => {
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","4 min","3 min","3 min","2 min","10 min","8 min","8 min","10 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy resolvemos la trampa que venían arrastrando: agregar tareas \"a mano\" con texto fijo en el código.",
-    "Señalar el hueco pendiente: hasta ahora, el texto de una tarea nueva siempre estuvo escrito a mano en el código.",
-    "Ninguno adicional.",
-    "Conectar con ejemplos cotidianos: buscadores, contadores de caracteres, formularios de registro.",
-    "Usar la frase ancla: \"el input ya no tiene memoria propia, todo sale del estado de React.\"",
-    "Aclarar que no hace falta memorizar el tipo — con autocompletado del editor alcanza para recordarlo.",
-    "Recordar: \"nadie escribió código que diga actualizá este párrafo — React lo hace solo.\"",
-    "Mostrar el warning real la primera vez que aparece, para que lo reconozcan si les pasa.",
-    "Cerrar con: \"esto es lo que nos va a permitir, la próxima clase, agregar la tarea de verdad.\"",
-    "Recordar la pista del valor inicial useState(\"\").",
-    "Ninguno adicional.",
-    "Aclarar que todavía no se agrega la tarea a la lista — eso es la próxima lección.",
-    "Mostrar que la misma idea de input controlado aplica a cualquier tipo de input, no solo texto.",
-    "Ninguno adicional.",
-    "El input de hoy es la mitad del camino — la próxima clase cerramos el círculo."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -456,9 +389,6 @@ input.addEventListener('input', (e) => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

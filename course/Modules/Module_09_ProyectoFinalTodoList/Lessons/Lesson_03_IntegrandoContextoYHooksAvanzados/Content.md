@@ -180,4 +180,4 @@ Agreguen, al lado de cada botón de `Filtros`, un número que muestre cuántas t
 
 ## Qué sigue
 
-En la última lección del módulo — **Lección 04: Pulido y entrega del proyecto** — vamos a revisar el proyecto completo con ojo crítico: nombres, estructura de carpetas, código repetido, mensajes de commit, y vamos a preparar la entrega final vía GitHub. La aplicación ya funciona de punta a punta — lo que queda es dejarla prolija y lista para mostrar.
+En la última lección del módulo — **Lección 04: Pulido y entrega del proyecto** — vamos a revisar el proyecto completo con ojo crítico: nombres, estructura de carpetas, código repetido, mensajes de commit, y vamos a preparar la entrega final del proyecto. La aplicación ya funciona de punta a punta — lo que queda es dejarla prolija y lista para mostrar.

@@ -65,48 +65,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -170,13 +128,13 @@
     <ul>
       <li>Componentes, props, estado, eventos, listas condicionales (Módulos 02-03)</li>
       <li>Formularios controlados, useEffect, prop drilling, useContext (Módulos 04-06)</li>
-      <li>Custom hooks, useRef, useMemo, buenas prácticas y GitHub (Módulos 07-08)</li>
+      <li>Custom hooks, useRef, useMemo y buenas prácticas (Módulos 07-08)</li>
     </ul>
   </section>
 
   <!-- Slide 03 -->
   <section class="slide" style="align-items:center; text-align:center;">
-    <p class="big">"Al terminar esta lección vas a poder definir los requisitos de tu TODO List, diseñar su árbol de componentes completo, y tener el repositorio listo para empezar a construir."</p>
+    <p class="big">"Al terminar esta lección vas a poder definir los requisitos de tu TODO List, diseñar su árbol de componentes completo, y tener la estructura del proyecto lista para empezar a construir."</p>
   </section>
 
   <!-- Slide 04 -->
@@ -239,7 +197,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>Crear proyecto con Vite + React + TS</li>
       <li>Armar carpetas <code>components/</code>, <code>context/</code>, <code>types/</code> con esqueletos vacíos</li>
       <li>Anidar todo en <code>App.tsx</code> según el árbol</li>
-      <li>Crear repo en GitHub y hacer el primer commit</li>
     </ol>
   </section>
 
@@ -266,11 +223,10 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
   <!-- Slide 12 -->
   <section class="slide">
     <span class="badge integracion">Integración</span>
-    <h2>Ejercicio 3 — Tu propio árbol y repo</h2>
+    <h2>Ejercicio 3 — Tu propio árbol</h2>
     <ul>
       <li>Crear estructura de carpetas y esqueletos de componentes</li>
       <li>Anidar todo en <code>App.tsx</code></li>
-      <li>Crear repo en GitHub y hacer el primer commit</li>
     </ul>
   </section>
 
@@ -292,7 +248,7 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
       <li>✅ Un buen árbol de componentes separa responsabilidades con claridad</li>
       <li>✅ La pregunta "¿local o contexto?" ahora la responden ustedes, sin ayuda</li>
       <li>✅ Definir tipos de TypeScript antes de programar aclara las props desde el arranque</li>
-      <li>✅ El repo con estructura inicial y primer commit ya es parte del trabajo del TP</li>
+      <li>✅ La estructura inicial del proyecto ya es parte del trabajo del TP</li>
     </ul>
   </section>
 
@@ -306,51 +262,26 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["2 min","3 min","1 min","4 min","1 min","5 min","4 min","3 min","12 min","8 min","6 min","20 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Marcar el quiebre: arranca el TP final de verdad. Aclarar que hoy hay poco código — el foco es pensar antes de construir.",
-    "Cada pieza se practicó por separado — hoy empieza el momento de unirlas todas en un solo proyecto real.",
-    "Ninguno adicional.",
-    "Señalar que cada requisito ya lo trabajaron por separado en algún módulo anterior — hoy no hay nada 100% nuevo en concepto.",
-    "Recordar la pregunta guía: ¿qué partes se repiten, o tienen lógica propia?",
-    "Aclarar que no es el único árbol válido — lo importante es la responsabilidad clara de cada pieza.",
-    "Es la misma pregunta del Módulo 06 sobre contexto — ahora la tienen que responder solos.",
-    "Definir los tipos antes de programar componentes evita ambigüedad en las props más adelante.",
-    "Remarcar que el objetivo de hoy es tener \"casillas vacías\" bien organizadas, no lógica funcionando.",
-    "Recordar que puede haber más de un componente involucrado, pero pedir que elijan el \"principal\".",
-    "Recordar la sintaxis de union types vista en TypeScript liviano.",
-    "Circular ayudando con la creación del repo en GitHub — suele ser donde más se traban por permisos o nombres.",
-    "Es un ejercicio de diseño, no de código — sirve para anticipar dónde un campo existente se podría \"perder\" al integrar todas las piezas.",
-    "Ninguno adicional.",
-    "El árbol y los tipos de hoy son el mapa que van a seguir el resto del proyecto."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -365,9 +296,6 @@ type Filtro = "todas" | "pendientes" | "completadas";</code></pre>
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

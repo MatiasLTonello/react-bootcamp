@@ -8,7 +8,7 @@
 
 ## Repaso
 
-En la lección anterior planificaron todo el proyecto: definieron los 7 requisitos funcionales, diseñaron el árbol de componentes (`App`, `TareasProvider`, `FormularioNuevaTarea`, `ListaTareas`, `Tarea`, `ContadorPendientes`, `Filtros`), decidieron dónde vive cada estado, y dejaron el repositorio de GitHub con la estructura inicial y los esqueletos vacíos. Hoy esas casillas vacías empiezan a llenarse de verdad: vamos a programar el corazón de la aplicación.
+En la lección anterior planificaron todo el proyecto: definieron los 7 requisitos funcionales, diseñaron el árbol de componentes (`App`, `TareasProvider`, `FormularioNuevaTarea`, `ListaTareas`, `Tarea`, `ContadorPendientes`, `Filtros`), decidieron dónde vive cada estado, y dejaron la estructura inicial y los esqueletos vacíos listos. Hoy esas casillas vacías empiezan a llenarse de verdad: vamos a programar el corazón de la aplicación.
 
 ## Introducción
 

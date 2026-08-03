@@ -64,48 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -169,7 +127,7 @@
     <ul>
       <li>Requisitos funcionales definidos</li>
       <li>Árbol de componentes con esqueletos vacíos</li>
-      <li>Repositorio de GitHub con la estructura inicial</li>
+      <li>Estructura inicial del proyecto ya lista</li>
     </ul>
   </section>
 
@@ -308,50 +266,26 @@ return (
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","5 min","4 min","5 min","18 min","8 min","6 min","30 min","15 min (solo para quienes lleguen)","2 min","1 min"];
-  const talkingPoints = [
-    "Hoy las casillas vacías de la lección anterior empiezan a funcionar de verdad.",
-    "Hoy llenamos esas casillas con lógica real, empezando por el contexto.",
-    "Ninguno adicional.",
-    "Conectar con el Módulo 07: esto es un custom hook aplicado en un caso real.",
-    "Remarcar: ninguna mutación directa, siempre se devuelve un array nuevo.",
-    "Es el mismo patrón del Módulo 04 — el input nunca tiene memoria propia.",
-    "El contador es la prueba viva de la idea declarativa de la Lección 01 del curso.",
-    "Ir probando en el navegador después de cada paso, no solo al final.",
-    "Verificar que devuelvan un array nuevo, no que modifiquen el original.",
-    "Recordar trim() para detectar espacios en blanco.",
-    "Circular activamente — este es el ejercicio más largo y más importante de la lección.",
-    "Aclarar que no hay que resolverlo con useRef necesariamente — puede ser con useState simple.",
-    "Ninguno adicional.",
-    "El núcleo de hoy queda estable — ahora se le suma funcionalidad encima."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -366,9 +300,6 @@ return (
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

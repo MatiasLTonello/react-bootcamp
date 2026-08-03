@@ -127,48 +127,6 @@
     font-size: 0.95rem;
     color: #444;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -431,54 +389,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 18</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","1 min","3 min","4 min","3 min","1 min","3 min","4 min","3 min","10 min","6 min","8 min","15 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Aclarar que las librerías del ecosistema se mencionan solo como referencia, no se van a usar en el proyecto final.",
-    "Conectar: hoy el foco pasa de \"cómo se ve el código adentro del proyecto\" a \"qué hay más allá de nuestro proyecto\" y \"cómo lo compartimos\".",
-    "Ninguno adicional.",
-    "Transición hacia el primer bloque.",
-    "Es la librería que más van a escuchar mencionar apenas terminen este curso.",
-    "Remarcar que useContext alcanza perfectamente para el tamaño de nuestro proyecto — estas librerías resuelven problemas de escala mayor.",
-    "Frase de cierre del bloque: \"no hace falta usar nada de esto hoy — alcanza con reconocerlo cuando lo escuchen.\"",
-    "Transición hacia el segundo bloque, el más práctico de la lección.",
-    "Ninguno adicional.",
-    "Aclarar que este flujo sirve incluso trabajando solos, no solo en equipo.",
-    "Este es exactamente el flujo que van a usar durante todo el Módulo 09.",
-    "Señalar cómo el historial de commits cuenta la historia del cambio.",
-    "No hace falta usar ninguna librería — solo reconocerla.",
-    "Al cierre, comparar algunas respuestas en grupo.",
-    "Pista: usar git push -u origin nombre-de-la-rama la primera vez que se sube una rama nueva.",
-    "Aclarar que ver un conflicto no es un error propio — es parte normal de trabajar con ramas.",
-    "Ninguno adicional.",
-    "De acá en adelante, cada avance del proyecto se trabaja en su propia rama con su propio Pull Request."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -493,9 +423,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

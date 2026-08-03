@@ -101,48 +101,6 @@
     text-align: left;
   }
   table.compare th { background: var(--primary); color: white; }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -402,52 +360,26 @@ function detener() {
 </div>
 
 <div class="progress" id="progress">1 / 16</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","2 min","1 min","5 min","1 min","5 min","4 min","12 min","8 min","10 min","12 min","15 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Aclarar que hoy es un hook nuevo, distinto en espíritu a los que vieron hasta ahora.",
-    "Contrastar: hoy vemos algo que \"recuerda\" sin disparar render.",
-    "Ninguno adicional.",
-    "Conectar con la frustración real de tener que hacer clic de nuevo cada vez.",
-    "Ninguno adicional.",
-    "Explicar el ?. como chequeo de seguridad mientras el DOM todavía no está listo.",
-    "Ninguno adicional.",
-    "Enfatizar: \"a la pantalla no le importa el id del intervalo, solo nos importa a nosotros.\"",
-    "Pedir ejemplos propios de cada alumno antes de seguir, para chequear comprensión.",
-    "Remarcar el console.log(\"render\") como evidencia visual del concepto.",
-    "Pista disponible si se traban con el useEffect.",
-    "El objetivo es que noten \"en carne propia\" que .current no re-renderiza.",
-    "Conectar directamente con el avance del TP final.",
-    "Solo para quienes terminaron antes.",
-    "Ninguno adicional.",
-    "Anticipar que useRef y useMemo se pueden combinar con los custom hooks ya vistos."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -462,9 +394,6 @@ function detener() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

@@ -100,48 +100,6 @@
   .flow-step.flow-highlight { background: var(--primary); color: white; }
   .flow-arrow { font-size: 1.4rem; color: var(--secondary); font-weight: 700; }
   .flow-caption { font-size: 1rem; color: #555; margin-top: 0.6rem; }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -367,50 +325,26 @@ function obtenerFiltradas(tareas, busqueda) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
- 
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
- 
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","3 min","5 min","3 min","10 min","8 min","10 min","12 min","15 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Última lección del módulo — cierra el trío custom hooks / useRef / useMemo.",
-    "Adelantar que useMemo comparte forma con useEffect, pero no propósito.",
-    "Ninguno adicional.",
-    "Conectar con algo cotidiano: repetir una cuenta que ya hiciste, solo porque alguien te preguntó de nuevo.",
-    "Preguntar: ¿en qué casos este código se re-ejecuta sin necesidad?",
-    "Frase ancla: useEffect hace algo, useMemo calcula algo.",
-    "Bajar la ansiedad de \"tengo que usarlo siempre\" — es una herramienta puntual, no una regla general.",
-    "El paso 4 es clave: useMemo no evita el cálculo para siempre, solo cuando no hace falta.",
-    "Insistir en comprobar el problema con el log antes de aplicar la solución.",
-    "Circular para chequear que el array de dependencias esté completo.",
-    "Pista: si el resultado no se actualiza, revisar primero las dependencias.",
-    "Solo para quienes terminaron antes — el objetivo es ver números reales, no solo teoría.",
-    "Ninguno adicional.",
-    "Recapitular brevemente todo el módulo: custom hooks, useRef, useMemo — ya tienen todas las herramientas para el TP final."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -425,9 +359,6 @@ function obtenerFiltradas(tareas, busqueda) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

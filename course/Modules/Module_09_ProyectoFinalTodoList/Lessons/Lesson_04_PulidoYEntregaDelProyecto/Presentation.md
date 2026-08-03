@@ -25,7 +25,7 @@
 
 ## Slide 03 — Objective Slide: Objetivo de hoy
 **Content:**
-- "Al terminar esta lección vas a poder revisar tu proyecto con criterio de buenas prácticas y completar la entrega final vía GitHub."
+- "Al terminar esta lección vas a poder revisar tu proyecto con criterio de buenas prácticas y completar la entrega final del proyecto."
 
 **Visual note:** Texto grande centrado, acento en color secundario (#66CC00).
 **Talking points:** Ninguno adicional.
