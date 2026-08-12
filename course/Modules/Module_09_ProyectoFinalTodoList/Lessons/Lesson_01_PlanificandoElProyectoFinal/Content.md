@@ -8,7 +8,7 @@
 
 ## Repaso
 
-Llegaron hasta acá habiendo construido, de forma incremental y módulo a módulo, la misma TODO List que es nuestro TP final: componentes y props (Módulo 02, donde armaron su base visual completa), estado y eventos (Módulo 03), formularios controlados (Módulo 04), `useEffect` y el problema del prop drilling (Módulo 05), `useContext` aplicado puntualmente a esa misma TODO List (Módulo 06), custom hooks, `useRef` y `useMemo` (Módulo 07), y buenas prácticas de estructura y nombres (Módulo 08). Es decir: ya tienen un prototipo funcional, construido pieza por pieza en cada módulo. Lo que hace este último módulo no es juntar todo por primera vez, sino **consolidar, formalizar y terminar de pulir** ese prototipo hasta convertirlo en la versión final y prolija del proyecto.
+Llegaron hasta acá habiendo construido, de forma incremental y módulo a módulo, la misma TODO List que es nuestro TP final: componentes y props (Módulo 02, donde armaron su base visual completa), estado y eventos (Módulo 03), formularios controlados (Módulo 04), `useEffect` y el problema del prop drilling (Módulo 05), estados globales — `useContext` aplicado puntualmente a esa misma TODO List, con Zustand como alternativa (Módulo 06) —, custom hooks, `useRef` y `useMemo` (Módulo 07), y buenas prácticas de estructura y nombres (Módulo 08). Es decir: ya tienen un prototipo funcional, construido pieza por pieza en cada módulo. Lo que hace este último módulo no es juntar todo por primera vez, sino **consolidar, formalizar y terminar de pulir** ese prototipo hasta convertirlo en la versión final y prolija del proyecto.
 
 ## Introducción
 
@@ -69,6 +69,8 @@ Con el árbol definido, el último paso de planificación es decidir **qué esta
 - El **filtro seleccionado** (todas / pendientes / completadas) puede vivir como estado local en `FiltrosTareas`, o en el contexto si `ListaDeTareas` necesita leerlo directamente. Ambas son válidas; lo importante es justificar la decisión.
 
 Esta pregunta — "¿este estado lo necesita un solo componente, o varios que no son padre-hijo directo?" — es la misma que usaron para decidir cuándo conviene contexto en el Módulo 06, y de acá en adelante van a tener que hacérsela ustedes mismos, sin que nadie se las señale.
+
+> **Nota para quienes eligieron Zustand en el Módulo 06:** de acá en adelante, este módulo (y el resto del curso) está escrito asumiendo la versión de Context (`TareasProvider` / `useTareas()`) de la Lección 02 de ese módulo. Si en cambio te quedaste con la versión de Zustand, la traducción es directa: donde estas guías digan `TareasProvider`, es tu store (`tareasStore.ts`); donde digan `useTareas()`, es tu hook de `create()`. La lógica de negocio — qué hace cada función, qué estado vive dónde — es exactamente la misma en ambas versiones.
 
 ### Paso 4: definir los tipos en TypeScript
 

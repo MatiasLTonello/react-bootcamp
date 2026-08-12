@@ -2,7 +2,7 @@
 
 ## Slide 01 — Title Slide: useContext aplicado a la TODO List
 **Content:**
-- Módulo 06 — useContext en la Práctica
+- Módulo 06 — Estados Globales
 - Lección 02
 
 **Visual note:** Fondo primario (#4B286D), logo TELUS Digital abajo a la derecha.
@@ -168,11 +168,12 @@
 
 ---
 
-## Slide 15 — What's Next Slide: Próximo módulo
+## Slide 15 — What's Next Slide: Qué sigue
 **Content:**
-- Módulo 07 — Custom Hooks, useRef y useMemo
-- useTareas() de hoy es la base de lo que van a formalizar como custom hook
+- Context resolvió el prop drilling, pero tiene ceremonia y re-renderiza de más
+- Mañana: Zustand, una alternativa más simple (no viene con React)
+- En esa misma clase: elegir si migran su TODO List o se quedan con Context
 
 **Visual note:** Logo/marca de cierre.
-**Talking points:** Anticipar que la TODO List sigue creciendo con estas herramientas nuevas.
-**Timing:** 1 min
+**Talking points:** Aclarar que la versión de Context que armaron hoy sigue siendo válida y va a ser la base de referencia del curso — Zustand es una alternativa, no un reemplazo obligatorio.
+**Timing:** 2 min

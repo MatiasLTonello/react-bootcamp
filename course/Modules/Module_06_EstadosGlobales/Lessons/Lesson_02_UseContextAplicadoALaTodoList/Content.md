@@ -1,6 +1,6 @@
 # useContext aplicado a la TODO List
 
-**Módulo:** Módulo 06 — useContext en la Práctica
+**Módulo:** Módulo 06 — Estados Globales
 **Lección:** 02
 **Objetivo de aprendizaje:** Poder diseñar y aplicar un `TareasContext` propio que centralice el estado de las tareas y sus funciones (agregar, completar, eliminar) en la TODO List del TP final, eliminando el prop drilling entre sus componentes.
 
@@ -261,4 +261,6 @@ Consigna: dentro de `TareasProvider`, agregá un `useEffect` que escuche el even
 
 ## Qué sigue
 
-En el próximo módulo — **Módulo 07: Custom Hooks, useRef y useMemo** — van a formalizar el patrón que ya usaron hoy sin nombrarlo del todo (el hook `useTareas()` que envuelve `useContext`) como un **custom hook**, y van a sumar dos herramientas nuevas para casos puntuales: `useRef` para acceder a elementos del DOM o guardar valores que no disparan un re-render, y `useMemo` para evitar recalcular cosas costosas innecesariamente. La TODO List, ahora organizada con Context, va a ser la base sobre la que sigan sumando estas mejoras.
+Context resolvió el prop drilling, y la arquitectura que armaron hoy (`TareasContext` + `TareasProvider` + `useTareas()`) es totalmente válida y va a seguir siendo la base de referencia del curso, incluido el TP final. Pero tiene su letra pequeña: para llegar hasta acá escribieron bastante código de "ceremonia" (el contexto, el Provider, el hook propio), y cualquier componente que use `useTareas()` se vuelve a renderizar cada vez que cambia *cualquier* parte de ese valor, aunque solo le importe un pedacito. Context es la herramienta que React trae incluida para este problema — pero no es la única.
+
+Mañana vamos a conocer una alternativa más simple y con mejor control de qué se re-renderiza: **Zustand**, una librería (no viene con React) pensada exactamente para esto. En la misma clase van a poder decidir si migran su propia TODO List a esa versión, o si se quedan con la que ya armaron hoy — las dos van a seguir siendo válidas para el resto del curso.

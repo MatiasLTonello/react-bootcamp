@@ -44,3 +44,6 @@ Esta lección abre el módulo de cierre del curso. Los alumnos ya vienen constru
 
 - **"¿Qué pasa si más adelante me doy cuenta de que el árbol que diseñé hoy no funciona bien?"**
   Es normal y esperable — el diseño inicial casi nunca es el definitivo. Parte de trabajar con software es poder ajustar la estructura cuando se descubre algo nuevo, y eso también lo van a practicar en las próximas lecciones.
+
+- **"Yo elegí Zustand en el Módulo 06, no Context. ¿El árbol de componentes y las guías de este módulo me sirven igual?"**
+  Sí. El árbol de componentes es igual salvo por un detalle: en vez de un nodo `TareasProvider` envolviendo la app, tu store (`tareasStore.ts`) vive aparte, sin envolver nada. Todo lo demás — qué componente hace qué, dónde vive cada estado, los tipos de TypeScript — es idéntico. En las guías escritas de este módulo, cada vez que digan `TareasProvider` o `useTareas()`, traducilo mentalmente a tu store y a tu hook de `create()`.

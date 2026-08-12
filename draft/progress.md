@@ -74,13 +74,16 @@ Production (completa — pendiente de revisión)
 - [x] Lesson 03 — Prop drilling: el dolor de pasar props — Slides
 - [x] Lesson 03 — Prop drilling: el dolor de pasar props — Teacher Guide
 
-#### Module 06 — useContext en la Práctica
+#### Module 06 — Estados Globales
 - [x] Lesson 01 — useContext: compartir estado sin prop drilling — Content
 - [x] Lesson 01 — useContext: compartir estado sin prop drilling — Slides
 - [x] Lesson 01 — useContext: compartir estado sin prop drilling — Teacher Guide
 - [x] Lesson 02 — useContext aplicado a la TODO List — Content
 - [x] Lesson 02 — useContext aplicado a la TODO List — Slides
 - [x] Lesson 02 — useContext aplicado a la TODO List — Teacher Guide
+- [x] Lesson 03 — Zustand: una alternativa a Context — Content
+- [x] Lesson 03 — Zustand: una alternativa a Context — Slides
+- [x] Lesson 03 — Zustand: una alternativa a Context — Teacher Guide
 
 #### Module 07 — Custom Hooks, useRef y useMemo
 - [x] Lesson 01 — Custom Hooks: creando tus propios hooks — Content
@@ -142,6 +145,14 @@ Production (completa — pendiente de revisión)
   - **Módulos 03, 05, 06, 08, 09:** `Slides.html` estaba desactualizado y se resincronizó por completo contra el `Content.md`/`Presentation.md` ya corregido (mismos cambios de naming/`prioridad`/`id`/extensiones documentados en la entrada anterior). El caso más grande fue Mód. 06 Lección 02 (persistencia de localStorage faltante, `prioridad` ausente, desafío opcional viejo) y Mód. 09 (los 4 lecciones, con múltiples nombres de componentes desactualizados).
   - Verificación final por grep en todos los `Slides.html` del curso: 0 ocurrencias residuales de nombres viejos (las únicas coincidencias que aparecen son casos legítimos: un ejercicio genérico llamado "Contenedor" en Mód. 02 no relacionado con la TODO List, y un ejemplo ilustrativo de "nombres claros vs. pobres" en Mód. 08 que usa `<Tarea>` a propósito como muestra de naming pobre).
   - Pendiente menor sin resolver: la inconsistencia `<ul>` con numeración manual vs. `<ol>` en las slides de "Demo en vivo" aparece en varias lecciones más allá de Mód. 01 (es un patrón recurrente en el curso) — se dejó sin tocar por ser cosmético y fuera del alcance de esta pasada; si se quiere estandarizar, conviene hacerlo en una pasada dedicada.
+
+- **2026-08-12 — Módulo 06 renombrado a "Estados Globales" y ampliado con una lección de Zustand (decisión del usuario).** El módulo pasó de 2 a 3 lecciones, sin agregar ningún día nuevo al cronograma (Zustand sigue siendo un solo día de clase, igual que en el cronograma original):
+  - Carpeta renombrada de `Module_06_UseContextEnLaPractica` a `Module_06_EstadosGlobales`; título actualizado a "Módulo 06 — Estados Globales" en L01 y L02 (Content/Presentation/Slides).
+  - Lección 02 ("Qué sigue") reescrita para anunciar Zustand como alternativa, en vez de saltar directo al Módulo 07.
+  - Nueva Lección 03 — "Zustand: una alternativa a Context": lección de un solo día de 4hs que combina la parte conceptual (por qué existe, `create()`, `set`, selectors y granularidad de re-renders, con un ejemplo liviano de contador) con la aplicación práctica real: migrar `TareasContext`/`TareasProvider` a un store de Zustand con middleware `persist`. Explícitamente enmarcada como una elección y no un reemplazo obligatorio — Context sigue siendo la referencia principal del curso. (Se armó primero como dos lecciones/días separados — intro y refactor — y se fusionó en una sola a pedido del usuario para no extender el cronograma.)
+  - Decisión explícita del usuario: el TP final puede resolverse con Context o con Zustand, a elección de cada alumno. Como el Módulo 09 depende en profundidad de `TareasProvider`/`useTareas()` (Lecciones 01-03), se agregó una nota de equivalencia/traducción en Módulo 09 Lección 01 (Content.md y TeacherGuide.md) para quienes eligan Zustand, en vez de reescribir el módulo entero para dos arquitecturas en paralelo.
+  - `define-scope.md` actualizado: Zustand se movió de "fuera de alcance" a una excepción explícita y acotada (solo `create`/`set`/selectors a nivel introductorio), dejando Redux/MobX/React Query fuera de alcance como antes.
+  - Pendiente fuera del alcance de este cambio: el cronograma tentativo externo (planilla del usuario) no se tocó — no hace falta, porque el día de Zustand sigue siendo uno solo.
 
 ## Draft Files
 - define-course.md

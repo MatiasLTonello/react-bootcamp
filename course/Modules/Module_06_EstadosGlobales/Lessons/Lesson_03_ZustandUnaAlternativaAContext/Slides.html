@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Zustand: una alternativa a Context — Lección 03</title>
+<style>
+  :root {
+    --primary: #4B286D;
+    --secondary: #66CC00;
+    --bg: #FFFFFF;
+    --text: #1A1A1A;
+    --badge-fijacion: #66CC00;
+    --badge-integracion: #4B286D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Now Text", "Helvetica Neue", Arial, sans-serif;
+    background: #ddd;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 8vw;
+    background: var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.title-slide {
+    background: var(--primary);
+    color: white;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.title-slide h1 { font-size: 3.2rem; margin-bottom: 0.5rem; }
+  .slide.title-slide .subtitle { font-size: 1.3rem; opacity: 0.9; }
+  .slide h2 {
+    font-family: "Helvetica Now Display", "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4rem;
+    color: var(--primary);
+    margin: 0 0 1.2rem 0;
+  }
+  .slide ul { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide ol { font-size: 1.4rem; line-height: 1.6; padding-left: 1.4rem; }
+  .slide p.big { font-size: 2rem; text-align: center; color: var(--primary); font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .badge.fijacion { background: var(--badge-fijacion); }
+  .badge.integracion { background: var(--badge-integracion); }
+  .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
+  .compare {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.4rem;
+  }
+  .compare-col {
+    flex: 1;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .compare-col h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+  .compare-col.check { border-color: var(--secondary); }
+  .check-mark { color: var(--secondary); font-size: 1.6rem; }
+  .diagram {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .diagram-box {
+    padding: 0.8rem 1.2rem;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .diagram-box.affected { border-color: #c0392b; color: #c0392b; }
+  .diagram-caption { margin-top: 1rem; font-size: 1rem; color: #555; }
+  .progress {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    background: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #ccc;
+  }
+  .nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nav button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  code, pre {
+    background: #f3f0f7;
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+  }
+  pre { padding: 1rem; overflow-x: auto; font-size: 1rem; }
+  .logo-mark {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- Slide 01 -->
+  <section class="slide title-slide active">
+    <h1>Zustand: una alternativa a Context</h1>
+    <div class="subtitle">Módulo 06 — Estados Globales · Lección 03</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+  <!-- Slide 02 -->
+  <section class="slide">
+    <h2>Lo que vimos ayer</h2>
+    <ul>
+      <li>TareasContext + TareasProvider + useTareas() eliminaron el prop drilling</li>
+      <li>Es una arquitectura válida, sigue siendo la base de referencia del curso</li>
+      <li>Hoy: dos costos ocultos de Context, una alternativa, y la aplicamos al TP</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide" style="align-items:center; text-align:center;">
+    <p class="big">"Al terminar esta lección vas a poder crear un store de Zustand con selectors y migrar tu TODO List a esa versión."</p>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>Una decisión, no una obligación</h2>
+    <ul>
+      <li>La versión de Context (Lección 02) sigue siendo válida</li>
+      <li>El Módulo 09 (TP final) va a seguir usando Context como referencia escrita</li>
+      <li>Por eso hoy trabajamos sobre una <strong>copia</strong> del proyecto — el original no se toca</li>
+    </ul>
+    <div class="compare">
+      <div class="compare-col check"><span class="check-mark">✓</span><h3>Context</h3><p>Original, intacto</p></div>
+      <div class="compare-col check"><span class="check-mark">✓</span><h3>Zustand</h3><p>Copia, de hoy</p></div>
+    </div>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
+    <h2>El costo oculto de Context</h2>
+    <ul>
+      <li>Ceremonia: contexto + Provider + hook propio, solo para "cablear" el patrón</li>
+      <li>Un <code>TemaContext</code> con <code>{ tema, idioma }</code>: cambiar idioma re-renderiza también a quien solo lee tema</li>
+      <li><code>useContext</code> entrega el valor completo, sin distinguir qué le importa a cada componente</li>
+    </ul>
+    <div class="diagram">
+      <div class="diagram-box">{ tema, idioma }</div>
+      <span>→</span>
+      <div class="diagram-box affected">Solo lee "tema"<span style="display:block;font-size:0.8rem;">se re-renderiza igual</span></div>
+      <div class="diagram-box affected">Solo lee "idioma"<span style="display:block;font-size:0.8rem;">se re-renderiza igual</span></div>
+    </div>
+    <p class="diagram-caption">Cambiar cualquiera de los dos campos re-renderiza a ambos componentes.</p>
+  </section>
+
+  <!-- Slide 06 -->
+  <section class="slide">
+    <h2>Qué es Zustand y create()</h2>
+    <ul>
+      <li>Librería externa (no viene con React): <code>npm install zustand</code></li>
+      <li><code>create()</code> devuelve directamente un hook — sin createContext ni Provider</li>
+      <li><code>set</code> actualiza el estado, parecido al actualizador funcional de useState</li>
+    </ul>
+    <pre><code>type ContadorState = { contador: number; incrementar: () =&gt; void };
+const useContadorStore = create&lt;ContadorState&gt;((set) =&gt; ({
+  contador: 0,
+  incrementar: () =&gt; set((estado) =&gt; ({ contador: estado.contador + 1 })),
+}));</code></pre>
+  </section>
+
+  <!-- Slide 07 -->
+  <section class="slide">
+    <h2>Selectors — la pieza clave</h2>
+    <ul>
+      <li><code>useContadorStore((estado) =&gt; estado.contador)</code>: el selector dice qué parte importa</li>
+      <li>El componente solo se re-renderiza si cambia lo que el selector devuelve</li>
+      <li>Context no tiene esto: siempre entrega el valor completo</li>
+    </ul>
+    <div class="compare">
+      <div class="compare-col">
+        <h3>Context</h3>
+        <code>const { tareas } = useTareas();</code>
+        <p style="font-size:0.95rem;margin-top:0.6rem;">Entrega el valor completo — sin filtro.</p>
+      </div>
+      <div class="compare-col check">
+        <h3>Zustand</h3>
+        <code>useStore((e) =&gt; e.contador)</code>
+        <p style="font-size:0.95rem;margin-top:0.6rem;">Solo re-renderiza si "contador" cambió.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 08 -->
+  <section class="slide">
+    <h2>Demo — Tramo 1: Granularidad con la consola</h2>
+    <ol>
+      <li>Store con dos campos sin relación: contador y nombreUsuario</li>
+      <li>Dos componentes, cada uno con console.log al renderizar</li>
+      <li>Incrementar el contador → solo loguea un componente; cambiar el nombre → solo el otro</li>
+    </ol>
+  </section>
+
+  <!-- Slide 09 -->
+  <section class="slide">
+    <span class="badge fijacion">Fijación</span>
+    <h2>Ejercicio 1 — El contador con Zustand</h2>
+    <ul>
+      <li>Recrear el contador de la Lección 01, pero con Zustand</li>
+      <li>Instalar zustand, crear el store, un componente con selector</li>
+    </ul>
+  </section>
+
+  <!-- Slide 10 -->
+  <section class="slide">
+    <h2>Aplicándolo a la TODO List — Pasos 0, 1 y 2</h2>
+    <ul>
+      <li><strong>Paso 0 (obligatorio):</strong> duplicar la carpeta del proyecto — todo lo que sigue va sobre la copia</li>
+      <li>Paso 1: mover tareas + las 3 funciones a un store con create()</li>
+      <li>Paso 2: persist reemplaza la función inicializadora + useEffect de localStorage</li>
+    </ul>
+    <pre><code>export const useTareasStore = create&lt;TareasState&gt;()(
+  persist(
+    (set) =&gt; ({ tareas: [], agregarTarea: /* ... */, alternarCompletada: /* ... */, eliminarTarea: /* ... */ }),
+    { name: "tareas" }
+  )
+);</code></pre>
+  </section>
+
+  <!-- Slide 11 -->
+  <section class="slide">
+    <h2>Aplicándolo a la TODO List — Pasos 3, 4 y 5</h2>
+    <ul>
+      <li>Paso 3: cada useTareas() se reemplaza por useTareasStore(selector)</li>
+      <li>Paso 4: se borran TareasContext.tsx y TareasProvider.tsx, App ya no envuelve nada</li>
+      <li>Paso 5: verificar que el comportamiento visual quede exactamente igual</li>
+    </ul>
+    <pre><code>function ListaDeTareas() {
+  const tareas = useTareasStore((estado) =&gt; estado.tareas);
+  return tareas.map((t) =&gt; &lt;TarjetaTarea key={t.id} tarea={t} /&gt;);
+}
+function App() {
+  return (
+    &lt;div&gt;&lt;FormularioTarea /&gt;&lt;Contador /&gt;&lt;ListaDeTareas /&gt;&lt;/div&gt;
+  ); // sin TareasProvider
+}</code></pre>
+  </section>
+
+  <!-- Slide 12 -->
+  <section class="slide">
+    <h2>Demo — Tramo 2: Migrando la TODO List</h2>
+    <ol>
+      <li>Partir del código de la Lección 02 (Context) y duplicar la carpeta primero</li>
+      <li>Crear tareasStore.ts con create() + persist</li>
+      <li>Reemplazar useTareas() componente por componente</li>
+      <li>Borrar Context/Provider, correr y confirmar comportamiento idéntico</li>
+    </ol>
+  </section>
+
+  <!-- Slide 13 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 2 — Migrar una copia de tu TODO List</h2>
+    <ul>
+      <li>El ejercicio central del día: nuevo y separado del TP</li>
+      <li>Paso 0 obligatorio: duplicar la carpeta, trabajar solo sobre la copia</li>
+      <li>Al final: dos carpetas en paralelo — Context intacto + Zustand nuevo</li>
+    </ul>
+  </section>
+
+  <!-- Slide 14 -->
+  <section class="slide">
+    <span class="badge integracion">Integración</span>
+    <h2>Ejercicio 3 — Cuantificar el ahorro de código</h2>
+    <ul>
+      <li>Contar líneas de TareasContext.tsx + TareasProvider.tsx (original) vs. tareasStore.ts (copia)</li>
+      <li>Compartir y comparar con un compañero</li>
+    </ul>
+  </section>
+
+  <!-- Slide 15 -->
+  <section class="slide">
+    <span class="badge desafio">Desafío opcional</span>
+    <h2>Medir la diferencia de re-renders</h2>
+    <ul>
+      <li>Mismo ejemplo (tema + idioma) armado con Context y con Zustand</li>
+      <li>console.log en un componente que solo lee tema</li>
+      <li>Confirmar con la consola: Context re-renderiza siempre, Zustand no</li>
+    </ul>
+  </section>
+
+  <!-- Slide 16 -->
+  <section class="slide">
+    <h2>Ideas clave</h2>
+    <ul>
+      <li>✅ Zustand es una librería externa, alternativa a Context, con menos ceremonia</li>
+      <li>✅ create() + selectors: sin Provider, y cada componente re-renderiza solo si le corresponde</li>
+      <li>✅ persist reemplaza el useEffect manual de localStorage</li>
+      <li>✅ Migrar entre Context y Zustand es mecánico: la lógica de negocio no cambia</li>
+      <li>✅ Se hizo sobre una copia: el original con Context quedó intacto</li>
+      <li>✅ Elegí con cuál de las dos carpetas seguís para el TP</li>
+    </ul>
+  </section>
+
+  <!-- Slide 17 -->
+  <section class="slide title-slide">
+    <h1>Qué sigue</h1>
+    <div class="subtitle">Módulo 07 — Custom Hooks, useRef y useMemo</div>
+    <div class="logo-mark">TELUS DIGITAL</div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress">1 / 17</div>
+
+<div class="nav">
+  <button id="prevBtn" aria-label="Anterior">‹</button>
+  <button id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+
+<script>
+
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const progressEl = document.getElementById('progress');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    progressEl.textContent = (current + 1) + ' / ' + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function go(delta) {
+    current = Math.min(total - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  render();
+</script>
+
+</body>
+</html>
