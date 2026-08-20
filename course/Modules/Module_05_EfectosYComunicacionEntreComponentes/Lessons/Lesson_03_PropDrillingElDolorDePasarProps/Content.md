@@ -12,9 +12,9 @@ En las últimas dos lecciones usamos `useEffect` para sincronizar la TODO List c
 
 ## Introducción
 
-A medida que la TODO List crece, es normal que empecemos a dividirla en más y más componentes: `App`, que contiene un `PanelDeTareas`, que contiene una `ListaDeTareas`, que contiene varias `Tarea`. Cada componente tiene una responsabilidad clara y el árbol se ve prolijo. El problema aparece cuando un dato o una función —por ejemplo, `eliminarTarea`— vive en `App` (porque ahí está el estado de las tareas), pero el único componente que realmente la usa es `Tarea`, varios niveles más abajo.
+A medida que la TODO List crece, es normal que empecemos a dividirla en más y más componentes: `App`, que contiene un `PanelDeTareas`, que contiene una `ListaDeTareas`, que contiene varias `TarjetaTarea`. Cada componente tiene una responsabilidad clara y el árbol se ve prolijo. El problema aparece cuando un dato o una función —por ejemplo, `eliminarTarea`— vive en `App` (porque ahí está el estado de las tareas), pero el único componente que realmente la usa es `TarjetaTarea`, varios niveles más abajo.
 
-Para que ese dato llegue, tenemos que pasarlo como prop de `App` a `PanelDeTareas`, de `PanelDeTareas` a `ListaDeTareas`, y de `ListaDeTareas` a `Tarea` — aunque ni `PanelDeTareas` ni `ListaDeTareas` usen ese dato para nada propio, solo lo "reciben" para volver a pasarlo hacia abajo. A este fenómeno se lo llama **prop drilling** ("perforar" con props a través de capas que no lo necesitan), y hoy vamos a sentirlo en carne propia, construyendo un árbol de componentes donde este problema aparece solo, de forma natural. No lo vamos a resolver todavía — eso es exactamente lo que nos va a traer `useContext` en el próximo módulo — pero vas a terminar la lección sabiendo reconocerlo apenas lo veas.
+Para que ese dato llegue, tenemos que pasarlo como prop de `App` a `PanelDeTareas`, de `PanelDeTareas` a `ListaDeTareas`, y de `ListaDeTareas` a `TarjetaTarea` — aunque ni `PanelDeTareas` ni `ListaDeTareas` usen ese dato para nada propio, solo lo "reciben" para volver a pasarlo hacia abajo. A este fenómeno se lo llama **prop drilling** ("perforar" con props a través de capas que no lo necesitan), y hoy vamos a sentirlo en carne propia, construyendo un árbol de componentes donde este problema aparece solo, de forma natural. No lo vamos a resolver todavía — eso es exactamente lo que nos va a traer `useContext` en el próximo módulo — pero vas a terminar la lección sabiendo reconocerlo apenas lo veas.
 
 ## Explicación guiada
 
@@ -43,10 +43,10 @@ Imaginemos esta jerarquía para la TODO List:
 App (tiene el estado: tareas, y la función eliminarTarea)
  └── PanelDeTareas
       └── ListaDeTareas
-           └── Tarea (acá es donde realmente hace falta eliminarTarea)
+           └── TarjetaTarea (acá es donde realmente hace falta eliminarTarea)
 ```
 
-Para que `eliminarTarea` llegue desde `App` hasta `Tarea`, hay que declararla como prop en **cada nivel intermedio**, aunque `PanelDeTareas` y `ListaDeTareas` no la usen para nada propio:
+Para que `eliminarTarea` llegue desde `App` hasta `TarjetaTarea`, hay que declararla como prop en **cada nivel intermedio**, aunque `PanelDeTareas` y `ListaDeTareas` no la usen para nada propio:
 
 ```tsx
 function App() {
@@ -70,13 +70,13 @@ function ListaDeTareas({ tareas, eliminarTarea }: ListaDeTareasProps) {
   return (
     <ul>
       {tareas.map((t) => (
-        <Tarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} />
+        <TarjetaTarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} />
       ))}
     </ul>
   );
 }
 
-function Tarea({ tarea, eliminarTarea }: TareaProps) {
+function TarjetaTarea({ tarea, eliminarTarea }: TarjetaTareaProps) {
   // Acá SÍ se usa de verdad
   return (
     <li>
@@ -107,9 +107,9 @@ Es importante no sacar la conclusión equivocada: las props siguen siendo la her
 
 El docente va a construir, en un proyecto de práctica, una jerarquía de 4 niveles para visualizar el problema:
 
-1. Armar los componentes `App → PanelDeTareas → ListaDeTareas → Tarea`, cada uno en su propio archivo, con la función `eliminarTarea` viviendo en `App` (junto al estado de `tareas`).
+1. Armar los componentes `App → PanelDeTareas → ListaDeTareas → TarjetaTarea`, cada uno en su propio archivo, con la función `eliminarTarea` viviendo en `App` (junto al estado de `tareas`).
 2. Pasar `eliminarTarea` como prop nivel por nivel, mostrando en cada archivo el tipo de las props y remarcando en voz alta: "`PanelDeTareas` no usa esto para nada propio, solo lo recibe y lo vuelve a pasar".
-3. Una vez funcionando, agregar en vivo una prop nueva: `marcarComoFavorita`, y mostrar cuántos archivos hay que tocar (los 4) para que llegue de `App` a `Tarea`.
+3. Una vez funcionando, agregar en vivo una prop nueva: `marcarComoFavorita`, y mostrar cuántos archivos hay que tocar (los 4) para que llegue de `App` a `TarjetaTarea`.
 4. Preguntar al grupo: "¿qué pasaría si en vez de una función más agregamos tres funciones más, cada una con esta misma cadena?". Dejar que el grupo intuya que el problema crece rápido.
 5. Cerrar sin resolver el problema, aclarando explícitamente: "esto que acabamos de sentir tiene nombre — se llama *prop drilling* — y en el próximo módulo vamos a conocer una herramienta, `useContext`, diseñada específicamente para evitarlo".
 
@@ -133,7 +133,7 @@ type ListaDeTareasProps = {
   eliminarTarea: (id: number) => void;
 };
 
-type TareaProps = {
+type TarjetaTareaProps = {
   tarea: Tarea;
   eliminarTarea: (id: number) => void;
 };
@@ -163,13 +163,13 @@ function ListaDeTareas({ tareas, eliminarTarea }: ListaDeTareasProps) {
   return (
     <ul>
       {tareas.map((t) => (
-        <Tarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} />
+        <TarjetaTarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} />
       ))}
     </ul>
   );
 }
 
-function Tarea({ tarea, eliminarTarea }: TareaProps) {
+function TarjetaTarea({ tarea, eliminarTarea }: TarjetaTareaProps) {
   return (
     <li>
       {tarea.texto}

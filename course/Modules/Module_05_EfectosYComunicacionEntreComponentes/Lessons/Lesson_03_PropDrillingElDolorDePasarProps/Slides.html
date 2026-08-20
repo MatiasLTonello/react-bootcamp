@@ -63,56 +63,32 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+    flex-wrap: wrap;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
+  .flow-step {
+    background: #f3f0f7;
     border: 2px solid var(--primary);
     border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    padding: 0.6rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--primary);
+    font-weight: 600;
   }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
+  .flow-step.dim { opacity: 0.55; border-style: dashed; }
+  .flow-step .flow-tag {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-top: 0.3rem;
   }
+  .flow-arrow { font-size: 1.6rem; color: var(--secondary); font-weight: 700; }
   .progress {
     position: fixed;
     top: 1rem;
@@ -198,12 +174,11 @@
   <section class="slide">
     <h2>Una jerarquía que crece</h2>
     <ul>
-      <li>App → PanelDeTareas → ListaDeTareas → Tarea</li>
-      <li><code>eliminarTarea</code> vive en App, pero solo Tarea la usa de verdad</li>
+      <li>App → PanelDeTareas → ListaDeTareas → TarjetaTarea</li>
+      <li><code>eliminarTarea</code> vive en App, pero solo TarjetaTarea la usa de verdad</li>
       <li>Tiene que "bajar" tres niveles para llegar a destino</li>
     </ul>
-    <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Tarea (la usa de verdad) ✅</div>
-    <div class="visual-note">Señalar que cada nivel intermedio es un "cartero" que entrega un sobre sin abrirlo.</div>
+    <div class="tree">App (tiene eliminarTarea)<br>&nbsp;&nbsp;└─ PanelDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;└─ ListaDeTareas (solo reenvía) ⟶<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ TarjetaTarea (la usa de verdad) ✅</div>
   </section>
 
   <!-- Slide 05 -->
@@ -219,13 +194,21 @@
 }
 
 function ListaDeTareas({ tareas, eliminarTarea }) {
-  return tareas.map(t => &lt;Tarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} /&gt;);
+  return tareas.map(t => &lt;TarjetaTarea key={t.id} tarea={t} eliminarTarea={eliminarTarea} /&gt;);
 }
 
-function Tarea({ tarea, eliminarTarea }) {
+function TarjetaTarea({ tarea, eliminarTarea }) {
   return &lt;button onClick={() => eliminarTarea(tarea.id)}&gt;Eliminar&lt;/button&gt;; // acá sí se usa
 }</code></pre>
-    <div class="visual-note">Preguntar: "¿alguien nota algo raro en que PanelDeTareas reciba esta prop?"</div>
+    <div class="flow">
+      <div class="flow-step">App<span class="flow-tag">crea eliminarTarea</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dim">PanelDeTareas<span class="flow-tag">solo reenvía</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step dim">ListaDeTareas<span class="flow-tag">solo reenvía</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">TarjetaTarea<span class="flow-tag">usa eliminarTarea ✅</span></div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -236,7 +219,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Agregar una prop nueva = tocar todos los niveles de la cadena</li>
       <li>Reordenar la jerarquía puede romper el reenvío</li>
     </ul>
-    <div class="visual-note">Conectar con la Lección 01 del Módulo 01: "mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM".</div>
   </section>
 
   <!-- Slide 07 -->
@@ -247,19 +229,17 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>El problema es la cadena larga de reenvío sin uso real en el medio</li>
       <li>Cuantos más niveles y más datos compartidos, peor el dolor</li>
     </ul>
-    <div class="visual-note">Aclarar esto explícitamente para que no saquen la conclusión de "las props están mal".</div>
   </section>
 
   <!-- Slide 08 -->
   <section class="slide">
     <h2>Demo en vivo: Construyendo (y sintiendo) el prop drilling</h2>
     <ul>
-      <li>1. Armar App → PanelDeTareas → ListaDeTareas → Tarea con <code>eliminarTarea</code></li>
+      <li>1. Armar App → PanelDeTareas → ListaDeTareas → TarjetaTarea con <code>eliminarTarea</code></li>
       <li>2. Marcar en voz alta dónde se usa de verdad y dónde solo "pasa"</li>
       <li>3. Agregar una prop nueva (<code>marcarComoFavorita</code>) y contar cuántos archivos hay que tocar</li>
       <li>4. Cerrar sin resolver: "esto se llama prop drilling, y useContext lo resuelve"</li>
     </ul>
-    <div class="visual-note">Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -270,7 +250,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Código dado: App → Encabezado → MenuUsuario → BotonCerrarSesion</li>
       <li>Marcá dónde <code>cerrarSesion</code> se usa de verdad y dónde solo pasa de largo</li>
     </ul>
-    <div class="visual-note">Ejercicio de lectura, no de escritura — sirve para entrenar el "ojo" antes de programarlo.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -281,7 +260,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Starter: App con estado <code>usuario</code>, y <code>TarjetaUsuario</code> vacío</li>
       <li>Creá <code>Layout</code> y <code>Sidebar</code> intermedios y pasá <code>usuario</code> por los 3 niveles</li>
     </ul>
-    <div class="visual-note">Recordar que hay que tipar las props en cada componente intermedio.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -292,7 +270,6 @@ function Tarea({ tarea, eliminarTarea }) {
       <li>Agregá <code>cambiarTema</code> a la cadena del Ejercicio 2</li>
       <li>Contá cuántos archivos tuviste que tocar para que llegue a destino</li>
     </ul>
-    <div class="visual-note">Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -302,8 +279,8 @@ function Tarea({ tarea, eliminarTarea }) {
     <ul>
       <li>Diseñá en papel la jerarquía de una red social (Feed → Post → Comentarios → Comentario → BotonLike)</li>
       <li>Marcá qué props atravesarían toda la cadena</li>
+      <li>No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código</li>
     </ul>
-    <div class="visual-note">No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -328,50 +305,26 @@ function Tarea({ tarea, eliminarTarea }) {
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","4 min","4 min","3 min","10 min","8 min","10 min","10 min","10 min (solo para quienes lleguen)","3 min","2 min"];
-  const talkingPoints = [
-    "Aclarar que hoy no se resuelve el problema todavía — es una lección para \"sentirlo\" antes de resolverlo la próxima semana.",
-    "Hoy combinamos props y jerarquías de componentes para encontrar un problema nuevo.",
-    "Ninguno adicional.",
-    "Señalar que cada nivel intermedio es un \"cartero\" que entrega un sobre sin abrirlo.",
-    "Preguntar: ¿alguien nota algo raro en que PanelDeTareas reciba esta prop?",
-    "Conectar con la Lección 01 del Módulo 01: mismo patrón de muchos puntos donde algo se puede romper, ahora entre componentes en vez de en el DOM.",
-    "Aclarar esto explícitamente para que no saquen la conclusión de \"las props están mal\".",
-    "Dejar que el grupo cuente en voz alta cuántos archivos tocaron para la prop nueva — el número (4) genera el impacto.",
-    "Ejercicio de lectura, no de escritura — sirve para entrenar el \"ojo\" antes de programarlo.",
-    "Recordar que hay que tipar las props en cada componente intermedio.",
-    "Pedir que anoten el número en voz alta al grupo — genera una comparación útil entre pares.",
-    "No hay una única respuesta correcta — el objetivo es entrenar la mirada, no escribir código.",
-    "Ninguno adicional.",
-    "Cerrar con expectativa: \"la próxima semana van a poder borrar buena parte del reenvío de props que hicieron hoy\"."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -386,9 +339,6 @@ function Tarea({ tarea, eliminarTarea }) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

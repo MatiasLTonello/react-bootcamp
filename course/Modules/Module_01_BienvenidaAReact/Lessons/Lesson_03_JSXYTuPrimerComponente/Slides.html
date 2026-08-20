@@ -63,55 +63,30 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
     margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
+  .rule-card {
+    background: #f3f0f7;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--secondary);
   }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
+  .rule-card .rule-title {
+    display: block;
     font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+  .rule-card pre {
+    margin: 0;
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
   }
   .progress {
     position: fixed;
@@ -206,7 +181,6 @@
       <li>No es HTML real — se transforma por detrás en código JS</li>
       <li>Nos deja describir la estructura visual dentro del componente</li>
     </ul>
-    <div class="visual-note">Aclarar que no hace falta entender la transformación interna, solo saber usarlo.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -218,7 +192,38 @@
       <li>Atributos en camelCase (<code>onClick</code>, <code>tabIndex</code>)</li>
       <li>JavaScript adentro del JSX con <code>{ }</code></li>
     </ul>
-    <div class="visual-note">4 snippets cortos, uno por regla, en formato de tarjetas.</div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <span class="rule-title">Un único elemento padre</span>
+        <pre><code>return (
+  &lt;div&gt;
+    &lt;h2&gt;...&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/div&gt;
+);</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">HTML: class → JSX: className</span>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;div class="tarjeta"&gt;
+
+// JSX
+&lt;div className="tarjeta"&gt;</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">Atributos en camelCase</span>
+        <pre><code>&lt;!-- HTML --&gt;
+&lt;button onclick="..."&gt;
+
+// JSX
+&lt;button onClick={...}&gt;</code></pre>
+      </div>
+      <div class="rule-card">
+        <span class="rule-title">JS dentro del JSX con { }</span>
+        <pre><code>const nombre = "Valentina";
+return &lt;h1&gt;Hola, {nombre}!&lt;/h1&gt;;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -241,7 +246,6 @@
       <li>4. Meter una variable de JS dentro del JSX con <code>{ }</code></li>
       <li>5. Provocar el error de "elementos sin padre" y solucionarlo</li>
     </ul>
-    <div class="visual-note">El error de JSX sin padre es un clásico — vale la pena mostrarlo a propósito para que lo reconozcan después.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -309,50 +313,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","3 min","6 min","2 min","10 min","8 min","8 min","12 min","10 min","2 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy escriben su primer componente propio desde cero.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Aclarar que no hace falta entender la transformación interna, solo saber usarlo.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "El error de JSX sin padre es un clásico — vale la pena mostrarlo a propósito para que lo reconozcan después.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional — desafío opcional solo para quienes lleguen.",
-    "Ninguno adicional.",
-    "Conectar con TarjetaPerfil: hoy tiene los datos \"fijos\" adentro, en el próximo módulo va a recibirlos desde afuera."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -367,9 +347,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

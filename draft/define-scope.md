@@ -15,7 +15,7 @@
 - TypeScript avanzado: generics avanzados, utility types, inferencia compleja, configuración avanzada, patrones de tipado sofisticados o diseño de tipos reutilizables.
 - Testing automatizado: unit tests, integration tests, testing de componentes, React Testing Library, Jest, Vitest o estrategias de testing.
 - Routing avanzado o aplicaciones multipágina complejas: React Router puede mencionarse solo como referencia, no será eje del curso.
-- Manejo de estado global avanzado: Redux, Zustand, MobX, React Query u otras librerías de estado o data fetching.
+- Manejo de estado global avanzado: Redux, MobX, React Query u otras librerías de estado o data fetching. **Excepción (2026-08-12, decisión del usuario):** Zustand se incorporó al Módulo 06 como alternativa liviana a `useContext` — se enseña `create()`, `set` y selectors a nivel introductorio, no el resto del ecosistema de Zustand (middlewares avanzados, slices complejos, etc.).
 - Backend y bases de datos: creación de APIs, autenticación real, persistencia en base de datos, servidores, despliegue backend.
 - Styling avanzado: frameworks como Tailwind, CSS-in-JS, design systems, animaciones complejas o librerías visuales avanzadas.
 - Performance avanzada: memoización profunda, profiling, lazy loading, code splitting, optimización de renders o métricas de rendimiento.

@@ -63,55 +63,34 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  .compare {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.3rem;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
+  .compare .col {
+    flex: 1;
+    min-width: 0;
+    background: #f6f4f9;
+    border: 1px solid #e2ddea;
     border-radius: 8px;
     padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
   }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
+  .compare .col h4 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+  .compare .col p {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .compare .col pre {
+    margin: 0;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: visible;
   }
   .progress {
     position: fixed;
@@ -178,7 +157,6 @@
       <li>Vista previa en tiempo real de lo que escribe el usuario</li>
       <li>Un input <code>nuevaTarea</code> ya conectado en <code>App.tsx</code>, todavía sin usarse</li>
     </ul>
-    <div class="visual-note">Repasar el "círculo" del input controlado antes de sumar el formulario completo.</div>
   </section>
 
   <!-- Slide 03 -->
@@ -194,7 +172,30 @@
       <li>Se dispara al tocar "submit" o al apretar Enter en cualquier campo</li>
       <li>Cubre los dos casos con una sola función</li>
     </ul>
-    <div class="visual-note">Snippet del formulario simple con onSubmit.</div>
+    <div class="compare">
+      <div class="col">
+        <h4>JS puro</h4>
+        <pre><code>const form = document.querySelector('#miForm');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const texto = document.querySelector('#texto').value;
+  console.log(texto); // hay que ir a buscarlo
+});</code></pre>
+      </div>
+      <div class="col">
+        <h4>React</h4>
+        <pre><code>function manejarEnvio(e: React.FormEvent) {
+  e.preventDefault();
+  console.log(texto); // ya está en el estado
+}
+
+&lt;form onSubmit={manejarEnvio}&gt;
+  &lt;input value={texto} onChange={e => setTexto(e.target.value)} /&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 05 -->
@@ -205,7 +206,16 @@
       <li><code>e.preventDefault()</code> evita ese comportamiento heredado de la web "de servidor"</li>
       <li>Casi siempre es la primera línea del manejador de <code>onSubmit</code></li>
     </ul>
-    <div class="visual-note">Antes/después: página recargándose vs. quedándose quieta.</div>
+    <div class="compare">
+      <div class="col">
+        <h4>Sin preventDefault</h4>
+        <p>🔄 la página se recarga entera y se pierde todo el estado</p>
+      </div>
+      <div class="col">
+        <h4>Con e.preventDefault()</h4>
+        <p>✅ la página se queda quieta, el estado se conserva</p>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -216,7 +226,19 @@
       <li>Un <code>&lt;select&gt;</code> también es controlado, igual que un <code>&lt;input&gt;</code></li>
       <li>Un checkbox usa <code>checked</code>/<code>onChange</code> en vez de <code>value</code>/<code>onChange</code></li>
     </ul>
-    <div class="visual-note">Snippet del formulario con input de texto + select de prioridad.</div>
+    <pre><code>&lt;input
+  value={texto}
+  onChange={e => setTexto(e.target.value)}
+/&gt;
+
+&lt;select
+  value={prioridad}
+  onChange={e => setPrioridad(e.target.value as "alta" | "media" | "baja")}
+&gt;
+  &lt;option value="alta"&gt;Alta&lt;/option&gt;
+  &lt;option value="media"&gt;Media&lt;/option&gt;
+  &lt;option value="baja"&gt;Baja&lt;/option&gt;
+&lt;/select&gt;</code></pre>
   </section>
 
   <!-- Slide 07 -->
@@ -227,7 +249,7 @@
       <li>Validación simple con <code>.trim()</code> para evitar tareas vacías</li>
       <li>No hace falta tocar el DOM — son campos controlados</li>
     </ul>
-    <div class="visual-note"><pre><code>if (texto.trim() === "") return;</code></pre></div>
+    <pre><code>if (texto.trim() === "") return;</code></pre>
   </section>
 
   <!-- Slide 08 -->
@@ -238,7 +260,6 @@
       <li><code>setTareas([...tareas, tarea])</code> — nunca modificar el array original</li>
       <li><code>ListaDeTareas</code> recibe el array actualizado por props y <code>.map()</code> dibuja sola</li>
     </ul>
-    <div class="visual-note">Usar la frase ancla: "la lista crece sola, nosotros solo describimos cómo se arma una tarea nueva."</div>
   </section>
 
   <!-- Slide 09 -->
@@ -251,7 +272,6 @@
       <li>4. Se escribe <code>manejarEnvio</code>: validación, creación de la tarea, spread, reseteo de campos</li>
       <li>5. Se agregan varias tareas en vivo con distintas prioridades</li>
     </ul>
-    <div class="visual-note">Editor de código en vivo, proyecto de la TODO List.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -282,7 +302,6 @@
       <li>Envolver el input de <code>nuevaTarea</code> en un <code>&lt;form&gt;</code>, agregar <code>&lt;select&gt;</code> de prioridad</li>
       <li>Escribir <code>manejarEnvio</code> completo: validar, crear tarea, agregar al array, limpiar campos</li>
     </ul>
-    <div class="visual-note">Este es el ejercicio central del módulo — dar tiempo extra si hace falta.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -293,7 +312,6 @@
       <li>Chequear con <code>.some()</code> si ya existe una tarea con el mismo texto</li>
       <li>Mostrar un mensaje de aviso en vez de agregarla</li>
     </ul>
-    <div class="visual-note">Aclarar que combina formularios, arrays y renderizado condicional juntos.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -318,51 +336,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","3 min","4 min","3 min","4 min","12 min","8 min","8 min","15 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy la TODO List deja de tener datos fijos: va a crecer con lo que el usuario escribe.",
-    "Repasar el \"círculo\" del input controlado antes de sumar el formulario completo.",
-    "Ninguno adicional.",
-    "Preguntar: ¿alguien probó qué pasa si aprietan Enter en vez de tocar el botón?.",
-    "Mostrar en vivo (o recordar la demo) el efecto de la recarga sin preventDefault.",
-    "Señalar el uso de as para convertir el string del select al tipo \"alta\" | \"media\" | \"baja\".",
-    "Aclarar que esto no es \"validación avanzada\" — es un if común, aplicado a formularios.",
-    "Usar la frase ancla: \"la lista crece sola, nosotros solo describimos cómo se arma una tarea nueva.\"",
-    "Cerrar con: \"hoy la TODO List dejó de tener datos fijos en el código.\"",
-    "Recordar que pueden usar renderizado condicional para alternar formulario/mensaje.",
-    "Señalar la diferencia entre checked y value para el checkbox.",
-    "Este es el ejercicio central del módulo — dar tiempo extra si hace falta.",
-    "Aclarar que combina formularios, arrays y renderizado condicional juntos.",
-    "Ninguno adicional.",
-    "La TODO List ya tiene su ciclo completo — ahora falta que persista los datos y que el estado se comparta mejor entre componentes."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -377,9 +370,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

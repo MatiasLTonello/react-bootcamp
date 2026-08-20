@@ -24,11 +24,11 @@ Un proyecto de Vite con React arranca simple: todo el código vive en `src/`. Pe
 
 ```
 src/
-  components/       → componentes reutilizables (Tarea.jsx, BotonAgregar.jsx)
-  hooks/            → custom hooks (useTareas.js, useLocalStorage.js)
-  context/          → contextos (TareasContext.jsx)
-  App.jsx           → componente raíz que arma la pantalla
-  main.jsx          → punto de entrada de la app
+  components/       → componentes reutilizables (Tarea.tsx, BotonAgregar.tsx)
+  hooks/            → custom hooks (useTareas.ts, useLocalStorage.ts)
+  context/          → contextos (TareasContext.tsx)
+  App.tsx           → componente raíz que arma la pantalla
+  main.tsx          → punto de entrada de la app
 ```
 
 No hace falta nada más sofisticado que esto: una carpeta para componentes, una para hooks, una para contexto (si la usan), y los archivos raíz sueltos. La regla de oro es: **si dos personas del equipo no se ponen de acuerdo en dónde va un archivo nuevo, la estructura es demasiado compleja para el tamaño del proyecto**. Para proyectos chicos como la TODO List, "por tipo de archivo" alcanza y sobra; organizar "por funcionalidad" (una carpeta por feature, con sus propios componentes y hooks adentro) es una alternativa válida en proyectos más grandes, pero está fuera del alcance de este curso — alcanza con que sepan que existe.
@@ -37,7 +37,7 @@ No hace falta nada más sofisticado que esto: una carpeta para componentes, una 
 
 Un buen nombre ahorra minutos de relectura cada vez que alguien (incluido uno mismo, una semana después) abre ese archivo. Algunas convenciones simples que vamos a seguir:
 
-- **Componentes en PascalCase**: `Tarea`, `ListaDeTareas`, `FormularioNuevaTarea` — igual que el nombre del archivo (`Tarea.jsx`).
+- **Componentes en PascalCase**: `Tarea`, `ListaDeTareas`, `FormularioNuevaTarea` — igual que el nombre del archivo (`Tarea.tsx`).
 - **Funciones y variables en camelCase**, con nombres que digan qué hacen o qué contienen: `agregarTarea`, `tareasCompletadas`, `manejarSubmit`. Evitar nombres como `data`, `info`, `cosa`, `handleClick2` que no dicen nada sobre el contenido real.
 - **Props con nombres descriptivos**, no genéricos: mejor `<Tarea texto={t.texto} completada={t.completada} />` que `<Tarea a={t.texto} b={t.completada} />`.
 - **Custom hooks siempre empiezan con `use`** (ya lo vieron en la Lección 07): `useTareas`, `useLocalStorage`.
@@ -67,8 +67,8 @@ La habilidad más importante no es memorizar estos mensajes, sino desarrollar el
 
 El docente trabaja sobre una versión de la TODO List de ejemplo (similar a la del proyecto final) y hace lo siguiente:
 
-1. Muestra la carpeta del proyecto desorganizada (todos los componentes sueltos en `src/`, nombres como `Componente1.jsx`, `funcion.js`, una variable llamada `data`) y la reorganiza en vivo siguiendo la estructura de `components/`, `hooks/`, `context/`.
-2. Renombra en vivo un componente mal nombrado (`Cosa.jsx` → `Tarea.jsx`) y una función (`hacer()` → `alternarCompletada()`), mostrando cómo el código se entiende mejor de inmediato.
+1. Muestra la carpeta del proyecto desorganizada (todos los componentes sueltos en `src/`, nombres como `Componente1.tsx`, `funcion.ts`, una variable llamada `data`) y la reorganiza en vivo siguiendo la estructura de `components/`, `hooks/`, `context/`.
+2. Renombra en vivo un componente mal nombrado (`Cosa.tsx` → `Tarea.tsx`) y una función (`hacer()` → `alternarCompletada()`), mostrando cómo el código se entiende mejor de inmediato.
 3. Provoca a propósito, uno por uno, tres errores comunes en la consola:
    - Saca la prop `key` del `.map()` que renderiza las tareas y muestra el warning correspondiente.
    - Escribe `tarea.texto` en un punto donde `tarea` puede ser `undefined` y muestra el `Cannot read properties of undefined`.
@@ -78,10 +78,10 @@ El docente trabaja sobre una versión de la TODO List de ejemplo (similar a la d
 ## Práctica guiada y ejercicios
 
 **Ejercicio 1 — Renombrar para que se entienda (fijación)**
-Se entrega un archivo `Componente1.jsx` con nombres pobres: el componente se llama `Componente1`, tiene una función `f()`, una variable `x` que guarda el texto de la tarea, y una prop llamada `a` que indica si está completada. Los alumnos tienen que renombrar todo siguiendo las convenciones vistas (PascalCase para el componente, camelCase descriptivo para función y variable, prop con nombre claro) sin cambiar el comportamiento del componente.
+Se entrega un archivo `Componente1.tsx` con nombres pobres: el componente se llama `Componente1`, tiene una función `f()`, una variable `x` que guarda el texto de la tarea, y una prop llamada `a` que indica si está completada. Los alumnos tienen que renombrar todo siguiendo las convenciones vistas (PascalCase para el componente, camelCase descriptivo para función y variable, prop con nombre claro) sin cambiar el comportamiento del componente.
 
 **Ejercicio 2 — Ordenar una carpeta desordenada (fijación)**
-Se entrega un mini proyecto con 6 archivos sueltos en `src/` (dos componentes, dos custom hooks, un contexto y `App.jsx`). Los alumnos tienen que crear las carpetas `components/`, `hooks/` y `context/`, mover cada archivo a donde corresponde, y actualizar los imports en `App.jsx` para que el proyecto siga funcionando.
+Se entrega un mini proyecto con 6 archivos sueltos en `src/` (dos componentes, dos custom hooks, un contexto y `App.tsx`). Los alumnos tienen que crear las carpetas `components/`, `hooks/` y `context/`, mover cada archivo a donde corresponde, y actualizar los imports en `App.tsx` para que el proyecto siga funcionando.
 
 **Ejercicio 3 — Cazar y arreglar errores (integración)**
 Se entrega una mini TODO List funcional con **tres bugs intencionales**, cada uno disparando uno de los errores vistos en la explicación guiada (falta de `key`, acceso a propiedad de `undefined`, "too many re-renders"). Los alumnos tienen que:

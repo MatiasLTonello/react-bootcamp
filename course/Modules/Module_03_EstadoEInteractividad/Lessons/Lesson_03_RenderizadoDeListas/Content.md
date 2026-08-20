@@ -8,7 +8,7 @@
 
 ## Repaso
 
-Ya sabemos guardar datos que cambian (`useState`), reaccionar a eventos, y mostrar u ocultar partes de la interfaz según el estado (renderizado condicional). Pero seguimos con una limitación que arrastramos desde el Módulo 02: cada `Tarea` de la TODO List está escrita a mano en `App.tsx`, una por una. Si quisiéramos agregar una tarea nueva, tendríamos que escribir código de nuevo. Hoy eso se termina.
+Ya sabemos guardar datos que cambian (`useState`), reaccionar a eventos, y mostrar u ocultar partes de la interfaz según el estado (renderizado condicional). Pero seguimos con una limitación que arrastramos desde el Módulo 02: cada `TarjetaTarea` de la TODO List está escrita a mano en `App.tsx`, una por una. Si quisiéramos agregar una tarea nueva, tendríamos que escribir código de nuevo. Hoy eso se termina.
 
 ## Introducción
 
@@ -26,9 +26,9 @@ Hasta ahora teníamos algo así, con tareas escritas una por una:
 function App() {
   return (
     <ListaDeTareas titulo="Mis tareas" cantidadTareas={3}>
-      <Tarea texto="Estudiar React" prioridad="alta" />
-      <Tarea texto="Pasear al perro" prioridad="media" />
-      <Tarea texto="Leer un libro" prioridad="baja" />
+      <TarjetaTarea texto="Estudiar React" prioridad="alta" />
+      <TarjetaTarea texto="Pasear al perro" prioridad="media" />
+      <TarjetaTarea texto="Leer un libro" prioridad="baja" />
     </ListaDeTareas>
   );
 }
@@ -64,7 +64,7 @@ Para transformar el array de tareas en un array de elementos JSX, usamos `.map()
 ```tsx
 <ListaDeTareas titulo="Mis tareas" cantidadTareas={tareas.length}>
   {tareas.map((tarea) => (
-    <Tarea
+    <TarjetaTarea
       key={tarea.id}
       texto={tarea.texto}
       prioridad={tarea.prioridad}
@@ -73,7 +73,7 @@ Para transformar el array de tareas en un array de elementos JSX, usamos `.map()
 </ListaDeTareas>
 ```
 
-Por cada objeto `tarea` del array, generamos un `<Tarea />` con sus props correspondientes. El resultado de `.map()` es un array de elementos JSX, y React sabe dibujar un array de elementos igual que dibujaría uno solo.
+Por cada objeto `tarea` del array, generamos un `<TarjetaTarea />` con sus props correspondientes. El resultado de `.map()` es un array de elementos JSX, y React sabe dibujar un array de elementos igual que dibujaría uno solo.
 
 ### La prop `key`: por qué React la necesita
 
@@ -139,11 +139,11 @@ Acá combinamos varias herramientas que ya conocen: `.map()` recorre todo el arr
 
 El docente va a:
 
-1. En el proyecto de la TODO List, reemplazar las tres `Tarea` escritas a mano por un array `tareas` en estado (`useState<Tarea[]>`), con un `interface Tarea` que incluya `id`.
+1. En el proyecto de la TODO List, reemplazar las tres `TarjetaTarea` escritas a mano por un array `tareas` en estado (`useState<Tarea[]>`), con un `interface Tarea` que incluya `id`.
 2. Usar `.map()` dentro de `ListaDeTareas` para generar las tarjetas dinámicamente, agregando `key={tarea.id}`.
 3. Sacar el `key` a propósito y mostrar el warning en la consola del navegador ("Each child in a list should have a unique key prop"), para que aprendan a reconocerlo.
 4. Agregar un botón "Agregar tarea" en `App.tsx` que llame a `agregarTarea` usando spread, mostrando cómo aparece una tarjeta nueva en pantalla sin recargar nada.
-5. Agregar un botón "Eliminar" dentro de cada `Tarea` que reciba `onEliminar` como prop (una función) y la llame con su propio `id`, mostrando cómo `.filter()` saca la tarea de la lista.
+5. Agregar un botón "Eliminar" dentro de cada `TarjetaTarea` que reciba `onEliminar` como prop (una función) y la llame con su propio `id`, mostrando cómo `.filter()` saca la tarea de la lista.
 6. Cerrar mostrando el mensaje de "¡No tenés tareas!" de la lección anterior apareciendo solo cuando se eliminan todas las tareas — conectando las tres lecciones del módulo en un solo resultado funcionando.
 
 ## Práctica guiada y ejercicios
@@ -158,7 +158,7 @@ Sobre el componente anterior, agregá un botón "Agregar nombre" que sume un nom
 **Ejercicio 3 — TODO List dinámica completa (integración)**
 En tu proyecto de la TODO List, migrá las tareas a un array en estado (`useState<Tarea[]>`) con un `interface Tarea` que incluya `id`, `texto`, `prioridad` y `completada`. Generá las tarjetas con `.map()` y `key={tarea.id}`. Agregá:
 - Un botón "Agregar tarea" en `App.tsx` que sume una tarea nueva con texto autogenerado.
-- Un botón "Eliminar" dentro de cada `Tarea` (recibido como prop `onEliminar: (id: number) => void`) que elimine esa tarea puntual.
+- Un botón "Eliminar" dentro de cada `TarjetaTarea` (recibido como prop `onEliminar: (id: number) => void`) que elimine esa tarea puntual.
 - El botón de completar de la Lección 01, ahora actualizando el array con `.map()` en vez de un estado local aislado en cada tarjeta.
 - El mensaje de "¡No tenés tareas!" de la Lección 02, mostrado cuando `tareas.length === 0`.
 

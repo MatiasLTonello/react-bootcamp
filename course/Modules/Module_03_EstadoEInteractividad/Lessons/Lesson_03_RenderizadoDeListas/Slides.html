@@ -64,14 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .code-row {
     display: flex;
     gap: 1rem;
@@ -82,47 +74,24 @@
     font-size: 0.9rem;
     margin-bottom: 0.3rem;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
+  .console-box {
+    margin-top: 1.2rem;
+    background: #1e1e1e;
     border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    overflow: hidden;
+    font-family: "SFMono-Regular", Consolas, monospace;
   }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
+  .console-box .console-bar {
+    background: #333;
+    color: #ccc;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+    border-bottom: 2px solid var(--secondary);
+  }
+  .console-box .console-line {
+    padding: 0.9rem 1.1rem;
+    color: #f0c674;
+    font-size: 1rem;
   }
   .progress {
     position: fixed;
@@ -221,7 +190,7 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
   <section class="slide">
     <h2>Generando componentes con <code>.map()</code></h2>
     <ul>
-      <li><code>tareas.map((tarea) =&gt; &lt;Tarea key={tarea.id} ... /&gt;)</code></li>
+      <li><code>tareas.map((tarea) =&gt; &lt;TarjetaTarea key={tarea.id} ... /&gt;)</code></li>
       <li>El resultado de <code>.map()</code> es un array de JSX — React lo dibuja igual que uno solo</li>
     </ul>
     <pre><code>function ListaDeTareas({ tareas }: { tareas: Tarea[] }) {
@@ -233,6 +202,25 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
     &lt;/ul&gt;
   );
 }</code></pre>
+    <div class="code-row">
+      <div>
+        <div class="label">JS puro (imperativo)</div>
+        <pre><code>const ul = document.querySelector("ul");
+for (const tarea of tareas) {
+  const li = document.createElement("li");
+  li.textContent = tarea.texto;
+  ul.appendChild(li);
+}</code></pre>
+      </div>
+      <div>
+        <div class="label">React (declarativo)</div>
+        <pre><code>&lt;ul&gt;
+  {tareas.map((tarea) => (
+    &lt;li key={tarea.id}&gt;{tarea.texto}&lt;/li&gt;
+  ))}
+&lt;/ul&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -243,7 +231,10 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
       <li>Usar el <code>id</code> de los datos, no el índice de posición</li>
       <li>Sin <code>key</code>, o con índice, pueden aparecer bugs sutiles al eliminar/reordenar</li>
     </ul>
-    <div class="visual-note">Consola de navegador mostrando el warning de "unique key prop".</div>
+    <div class="console-box">
+      <div class="console-bar">Consola del navegador</div>
+      <div class="console-line">⚠ Warning: Each child in a list should have a unique "key" prop.</div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -304,7 +295,6 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
       <li>Botón "Eliminar" con <code>.filter()</code></li>
       <li>Ver el mensaje de "lista vacía" aparecer al eliminar todo</li>
     </ol>
-    <div class="visual-note">Editor + navegador visibles a la vez. Este es el cierre del módulo — remarcar que las tres lecciones se juntan en un solo resultado funcionando.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -347,7 +337,6 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
       <li>Botones "Todas" / "Pendientes" / "Completadas"</li>
       <li>Estado <code>filtro</code> + <code>.filter()</code> adicional antes del <code>.map()</code></li>
     </ul>
-    <div class="visual-note">Solo para quienes lleguen.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -372,51 +361,26 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","4 min","4 min","5 min","5 min","6 min","15 min","8 min","10 min","18 min","12 min","2 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy la TODO List deja de tener tareas \"escritas a mano\" y empieza a comportarse como una app real.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Este es el cierre del módulo — remarcar que las tres lecciones se juntan en un solo resultado funcionando.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Recordar que es solo para quienes lleguen.",
-    "Ninguno adicional.",
-    "Conectar con el texto autogenerado de hoy — el próximo módulo resuelve exactamente esa limitación."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -431,9 +395,6 @@ const [tareas, setTareas] = useState&lt;Tarea[]&gt;([
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

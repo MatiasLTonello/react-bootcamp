@@ -5,7 +5,7 @@ Esta lección suma tres capas de funcionalidad sobre el núcleo que ya funciona:
 
 ## Common Mistakes
 
-- **Guardar en localStorage solo el texto de las tareas, sin el resto de las propiedades** (id, completada), lo que hace que al recargar la página se pierda si una tarea estaba completada o no. Recordar que hay que guardar el array completo con `JSON.stringify(tareas)`.
+- **Guardar en localStorage solo el texto de las tareas, sin el resto de las propiedades** (id, completada, prioridad), lo que hace que al recargar la página se pierda si una tarea estaba completada, o cuál era su prioridad. Recordar que hay que guardar el array completo con `JSON.stringify(tareas)`.
 - **Leer `localStorage.getItem` directamente como valor inicial de `useState`**, en vez de pasar una función (`useState(() => ...)`). Esto genera una lectura innecesaria de `localStorage` en cada render, aunque el efecto visual no siempre sea evidente para los alumnos — vale la pena mostrarlo con un `console.log` dentro de la función de inicialización para que vean cuántas veces se ejecutaría cada forma.
 - **Olvidar el array de dependencias en el useEffect de guardado**, o poner un array vacío `[]`, lo que hace que las tareas se guarden solo una vez (al montar) y nunca más se actualicen en localStorage.
 - **Usar `useRef` para guardar el texto del input en vez de `useState`.** Es un error conceptual común: si el valor de `useRef` afecta lo que se renderiza (como el texto que se ve en el input), tiene que ser estado, no una ref. La ref acá solo sirve para llamar a `.focus()`, no para guardar el texto.
@@ -27,13 +27,13 @@ Esta lección suma tres capas de funcionalidad sobre el núcleo que ya funciona:
 **Alumnos que se traban:**
 - Si el `useEffect` de persistencia no cierra, aislarlo en un ejercicio mínimo aparte: un componente de prueba con un solo botón que guarda un número en localStorage y lo muestra, antes de aplicarlo al proyecto completo.
 - Para `useRef`, si la sintaxis de `inputRef.current?.focus()` genera dudas por el operador `?.`, recordar que es el mismo optional chaining que ya vieron en JavaScript — `current` puede ser `null` antes de que el input se monte.
-- Si el filtro en el contexto se siente complejo, permitir que primero lo implementen como estado local en `Filtros` y que `ListaTareas` filtre por su cuenta recibiendo el filtro por props, como paso intermedio antes de subirlo al contexto.
+- Si el filtro en el contexto se siente complejo, permitir que primero lo implementen como estado local en `FiltrosTareas` y que `ListaDeTareas` filtre por su cuenta recibiendo el filtro por props, como paso intermedio antes de subirlo al contexto.
 
 ## Materials Needed
 
 - [ ] Proyecto de la Lección 02 (núcleo funcional completo) como punto de partida.
 - [ ] Starter code de los Ejercicios 1 y 2 con las piezas incompletas.
-- [ ] Solución de referencia completa de `TareasProvider` con filtro y persistencia, `Filtros`, y `FormularioNuevaTarea` con `useRef`.
+- [ ] Solución de referencia completa de `TareasProvider` con filtro y persistencia, `FiltrosTareas`, y `FormularioTarea` con el `<select>` de prioridad y `useRef`.
 - [ ] Slides de la lección (`Presentation.md`).
 - [ ] Navegador con DevTools accesibles para mostrar la pestaña de Application/Storage en vivo.
 

@@ -6,7 +6,7 @@ Esta lección no suma sintaxis nueva de React: técnicamente, desde la Lección 
 ## Common Mistakes
 
 - **Tratar la estructura de carpetas como un tema meramente estético.** Algunos alumnos van a ver esto como "prolijidad porque sí" y no como algo que les ahorra tiempo real. Conectar explícitamente con situaciones que ya vivieron: "¿alguna vez no encontraste un archivo en un proyecto de JS porque no sabías cómo lo habías llamado?".
-- **Sobre-organizar para un proyecto chico.** Es común que, entusiasmados, algunos quieran crear subcarpetas dentro de subcarpetas (`components/tareas/items/TareaItem/index.jsx`) para un proyecto que tiene 6 archivos. Recordar la regla de oro: la estructura debe ser proporcional al tamaño del proyecto.
+- **Sobre-organizar para un proyecto chico.** Es común que, entusiasmados, algunos quieran crear subcarpetas dentro de subcarpetas (`components/tareas/items/TareaItem/index.tsx`) para un proyecto que tiene 6 archivos. Recordar la regla de oro: la estructura debe ser proporcional al tamaño del proyecto.
 - **Entrar en pánico ante el primer error largo y cerrar la consola sin leerlo.** Es el hábito más importante a instalar hoy: parar, respirar, y leer el mensaje completo antes de tocar nada. Si un alumno cierra la consola reflexivamente, pedirle que la vuelva a abrir y lea en voz alta la primera línea.
 - **Confundir un `Warning` con un `Error` que rompe todo.** Algunos van a asumir que cualquier texto en la consola significa que "está todo mal", cuando muchos warnings (como el de dependencias de `useEffect`) no impiden que la app funcione. Aclarar la diferencia explícitamente con ejemplos de la demo.
 - **En el Ejercicio 3, corregir el síntoma sin entender la causa** (por ejemplo, agregar un `key={Math.random()}` para que el warning desaparezca, en vez de usar un identificador estable). Preguntar siempre "¿por qué este error apareció?" antes de aceptar una corrección.
@@ -32,7 +32,7 @@ Esta lección no suma sintaxis nueva de React: técnicamente, desde la Lección 
 
 ## Materials Needed
 
-- [ ] Archivo `Componente1.jsx` con nombres pobres, para el Ejercicio 1.
+- [ ] Archivo `Componente1.tsx` con nombres pobres, para el Ejercicio 1.
 - [ ] Mini proyecto con 6 archivos sueltos en `src/`, para el Ejercicio 2 (estructura de carpetas antes/después preparada como referencia).
 - [ ] Mini TODO List funcional con los tres bugs intencionales ya insertados, para el Ejercicio 3.
 - [ ] Proyecto de ejemplo desorganizado (para la demo), con nombres genéricos y sin carpetas, más su versión ya reorganizada como referencia.

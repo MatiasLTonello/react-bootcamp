@@ -1,7 +1,7 @@
 # Prop drilling: el dolor de pasar props — Teacher Guide
 
 ## Lesson Summary
-Última lección del Módulo 05 y, junto con la Lección 01 del Módulo 01, una de las lecciones más "conceptuales" del curso: no se escribe una solución nueva, se construye deliberadamente un problema para que los alumnos lo sientan antes de resolverlo. La jerarquía `App → PanelDeTareas → ListaDeTareas → Tarea` (o variantes equivalentes) se usa para mostrar cómo una prop que solo importa en el nivel más profundo termina obligando a todos los niveles intermedios a conocerla. El cierre es deliberadamente abierto: se nombra el problema (prop drilling) y se anticipa la solución (`useContext`) sin resolverla, para generar expectativa hacia el Módulo 06. El éxito de esta lección se mide en si los alumnos, al ver una jerarquía de componentes nueva, pueden señalar por dónde va a "doler" antes de programarla.
+Última lección del Módulo 05 y, junto con la Lección 01 del Módulo 01, una de las lecciones más "conceptuales" del curso: no se escribe una solución nueva, se construye deliberadamente un problema para que los alumnos lo sientan antes de resolverlo. La jerarquía `App → PanelDeTareas → ListaDeTareas → TarjetaTarea` (o variantes equivalentes) se usa para mostrar cómo una prop que solo importa en el nivel más profundo termina obligando a todos los niveles intermedios a conocerla. El cierre es deliberadamente abierto: se nombra el problema (prop drilling) y se anticipa la solución (`useContext`) sin resolverla, para generar expectativa hacia el Módulo 06. El éxito de esta lección se mide en si los alumnos, al ver una jerarquía de componentes nueva, pueden señalar por dónde va a "doler" antes de programarla.
 
 ## Common Mistakes
 
@@ -30,7 +30,7 @@
 
 ## Materials Needed
 
-- [ ] Proyecto de práctica con la jerarquía `App → PanelDeTareas → ListaDeTareas → Tarea` ya armada (o para armar en vivo) para la demo.
+- [ ] Proyecto de práctica con la jerarquía `App → PanelDeTareas → ListaDeTareas → TarjetaTarea` ya armada (o para armar en vivo) para la demo.
 - [ ] Código dado del Ejercicio 1 (`App → Encabezado → MenuUsuario → BotonCerrarSesion`) impreso o en archivo para cada alumno.
 - [ ] Starter code del Ejercicio 2 (`App` con estado `usuario`, y `TarjetaUsuario` vacío).
 - [ ] Mockup o descripción de la app de red social para el desafío opcional.

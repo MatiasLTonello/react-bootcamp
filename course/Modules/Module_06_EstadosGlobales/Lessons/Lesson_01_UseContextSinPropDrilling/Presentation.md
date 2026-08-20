@@ -2,7 +2,7 @@
 
 ## Slide 01 — Title Slide: useContext: compartir estado sin prop drilling
 **Content:**
-- Módulo 06 — useContext en la Práctica
+- Módulo 06 — Estados Globales
 - Lección 01
 
 **Visual note:** Fondo primario (#4B286D), logo TELUS Digital abajo a la derecha.

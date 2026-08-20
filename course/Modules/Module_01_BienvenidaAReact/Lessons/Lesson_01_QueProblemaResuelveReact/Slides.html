@@ -63,56 +63,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -172,42 +122,52 @@
 
   <!-- Slide 02 -->
   <section class="slide">
+    <h2>¿Qué es React?</h2>
+    <ul>
+      <li>Librería de JavaScript para construir interfaces de usuario</li>
+      <li>No es un lenguaje nuevo — se escribe con JavaScript</li>
+      <li>Usada en producción en Instagram, Netflix y miles de productos más</li>
+      <li>Hoy vamos a ver qué problema resuelve exactamente, quién la creó y por qué</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide">
+    <h2>¿Quién creó React y por qué?</h2>
+    <ul>
+      <li><strong>2011:</strong> Jordan Walke, ingeniero de Facebook, crea un primer prototipo interno (<code>FaxJS</code>), usado en el News Feed</li>
+      <li><strong>2012:</strong> se empieza a usar también en Instagram.com</li>
+      <li><strong>Mayo 2013:</strong> Facebook libera React como código abierto en JSConf US</li>
+      <li><strong>Hoy:</strong> lo mantiene Meta (el nuevo nombre de Facebook) junto a toda la comunidad open source</li>
+    </ul>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema real, en Facebook</h2>
+    <ul>
+      <li>Facebook (la empresa fundada por Mark Zuckerberg) tenía una interfaz gigante y en constante movimiento: News Feed, chat, notificaciones</li>
+      <li>Bug real y famoso: el contador de mensajes sin leer del chat a veces no coincidía con la cantidad real</li>
+      <li>La pantalla mostraba una cosa, pero los datos reales decían otra — exactamente el problema que Jordan Walke se propuso resolver</li>
+    </ul>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
     <h2>Lo que ya sabés hacer</h2>
     <ul>
       <li>Manipular el DOM: <code>querySelector</code>, <code>createElement</code>, <code>addEventListener</code></li>
       <li>Actualizar la pantalla "a mano" cuando pasa algo (click, submit, etc.)</li>
       <li>Trabajar con datos: arrays, objetos, fetch, async/await</li>
     </ul>
-    <div class="visual-note">Talking point: todo lo de hoy se apoya en JS puro que ya manejan — no es magia nueva, es una forma distinta de organizar lo que ya saben hacer.</div>
-  </section>
+   </section>
 
-  <!-- Slide 03 -->
+  <!-- Slide 06 -->
   <section class="slide" style="align-items:center; text-align:center;">
     <p class="big">"Al terminar esta lección vas a poder explicar qué problema resuelve React y reconocer componentes en cualquier interfaz."</p>
   </section>
 
-  <!-- Slide 04 -->
-  <section class="slide">
-    <h2>El escenario — una TODO List que crece</h2>
-    <ul>
-      <li>Empezamos simple: agregar tarea → aparece en la lista</li>
-      <li>Le sumamos: contador de pendientes, mensaje de "lista vacía", tachado al completar</li>
-      <li>Cada funcionalidad nueva = un lugar más para acordarse de actualizar</li>
-    </ul>
-  </section>
-
-  <!-- Slide 05 -->
-  <section class="slide">
-    <h2>El problema real</h2>
-    <ul>
-      <li>Si te olvidás de actualizar el contador en un solo lugar → la UI queda desincronizada</li>
-      <li>Muestra una cosa en pantalla, pero los datos reales dicen otra</li>
-      <li>Cuantos más lugares hay que tocar a mano, más fácil es que algo se rompa</li>
-    </ul>
-    <div class="visual-note">Preguntar: "¿les pasó alguna vez que la pantalla no reflejaba lo que pensaban que tenían guardado?"</div>
-  </section>
-
-  <!-- Slide 06 -->
+  <!-- Slide 07 -->
   <section class="slide">
     <h2>Imperativo vs. Declarativo</h2>
     <ul>
@@ -215,75 +175,74 @@
       <li><strong>Declarativo:</strong> describimos <em>cómo se ve</em> la interfaz para cada estado de los datos</li>
       <li>React se encarga de comparar y actualizar solo lo necesario</li>
     </ul>
-    <div class="visual-note">Frase ancla: "los datos mandan, la interfaz se dibuja sola en base a ellos."</div>
-  </section>
+   </section>
 
-  <!-- Slide 07 -->
+  <!-- Slide 08 -->
   <section class="slide">
     <h2>La idea de componentes</h2>
     <ul>
       <li>Un componente = un pedazo de interfaz reutilizable, con su propia lógica</li>
-      <li>Se repiten con la misma forma, cambian solo los datos (ej: cada tarea de la lista)</li>
+      <li>Se repiten con la misma forma, cambian solo los datos</li>
       <li>Beneficios: escribís la lógica una vez, la cambiás en un solo lugar, dividís lo complejo en piezas manejables</li>
     </ul>
   </section>
 
-  <!-- Slide 08 -->
-  <section class="slide">
-    <h2>Demo en vivo: viendo el problema</h2>
-    <ul>
-      <li>1. Agregar tareas en la TODO List de JS puro — todo funciona bien</li>
-      <li>2. El docente rompe el código a propósito (olvida actualizar el contador)</li>
-      <li>3. Preguntá: "¿en cuántos lugares tuvimos que tocar código para que esto funcione?"</li>
-    </ul>
-    <div class="visual-note">Cerrar con: "React existe para que este tipo de error no pase."</div>
-  </section>
-
   <!-- Slide 09 -->
   <section class="slide">
-    <span class="badge fijacion">Fijación</span>
-    <h2>Ejercicio 1 — Identificar componentes</h2>
+    <h2>Demo en vivo — el mismo botón, en JS puro</h2>
+    <pre style="font-size:0.8rem; padding:0.7rem 1rem;"><code>// Tenés que buscar el elemento manualmente
+const button = document.getElementById('my-btn');
+
+button.addEventListener('click', () =&gt; {
+  // Tenés que verificar el estado actual y manipular el DOM directamente
+  if (button.textContent === 'Iniciar sesión') {
+    button.textContent = 'Cerrar sesión';
+    button.classList.add('active');
+  } else {
+    button.textContent = 'Iniciar sesión';
+    button.classList.remove('active');
+  }
+});</code></pre>
     <ul>
-      <li>En parejas: miren la TODO List, la card de producto y la card de perfil</li>
-      <li>Señalen qué partes se repiten con la misma forma</li>
-      <li>Pónganle nombre a ese componente (ej: <code>Tarea</code>, <code>TarjetaProducto</code>)</li>
+      <li>Buscamos el botón a mano, leemos su estado actual desde el texto, y tocamos dos cosas por separado en cada rama del <code>if</code></li>
     </ul>
   </section>
 
   <!-- Slide 10 -->
   <section class="slide">
-    <span class="badge integracion">Integración</span>
-    <h2>Ejercicio 2 — Puntos de sincronización</h2>
+    <h2>Demo en vivo — el mismo botón, en React</h2>
+    <pre style="font-size:0.8rem; padding:0.7rem 1rem;"><code>function AuthButton() {
+  // 1. Un único origen de la verdad (estado)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // 2. Solo describís QUÉ querés ver según el estado
+  return (
+    &lt;button
+      className={isLoggedIn ? 'active' : ''}
+      onClick={() =&gt; setIsLoggedIn(!isLoggedIn)}
+    &gt;
+      {isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión'}
+    &lt;/button&gt;
+  );
+}</code></pre>
     <ul>
-      <li>Usando el código de la demo, listen todos los lugares donde hay que actualizar algo a mano</li>
-      <li>Contador, mensaje de lista vacía, estilo de completada, etc.</li>
+      <li>Un estado, una descripción, cero pasos manuales — texto y clase salen de la misma variable</li>
     </ul>
   </section>
 
   <!-- Slide 11 -->
   <section class="slide">
-    <span class="badge desafio">Desafío opcional</span>
-    <h2>Diseñando componentes</h2>
-    <ul>
-      <li>Mockup de una app de red social simple (posts, comentarios, likes)</li>
-      <li>Propongan qué componentes usarían y cómo se relacionan entre sí</li>
-    </ul>
-    <div class="visual-note">No hay una única respuesta correcta — es para quienes terminaron antes.</div>
-  </section>
-
-  <!-- Slide 12 -->
-  <section class="slide">
     <h2>Ideas clave</h2>
     <ul>
       <li>✅ JS puro = imperativo → muchos puntos donde algo se puede romper</li>
       <li>✅ React = declarativo → describimos el resultado, React actualiza solo</li>
+      <li>✅ React nació en Facebook en 2011 (Jordan Walke), es open source desde 2013, hoy lo mantiene Meta</li>
+      <li>✅ El botón de login lo mostró: un estado + una descripción reemplaza a un <code>if</code> con cuatro puntos manuales</li>
       <li>✅ Un componente = pieza de interfaz reutilizable</li>
-      <li>✅ Pensar en componentes reduce duplicación y bugs de sincronización</li>
-      <li>✅ Ya podés "ver" componentes en cualquier interfaz que usás todos los días</li>
     </ul>
   </section>
 
-  <!-- Slide 13 -->
+  <!-- Slide 12 -->
   <section class="slide title-slide">
     <h1>Qué sigue</h1>
     <div class="subtitle">Lección 02 — Creando tu primer proyecto con Vite</div>
@@ -293,49 +252,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 13</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","2 min","4 min","3 min","8 min","8 min","10 min","10 min","3 min","1 min"];
-  const talkingPoints = [
-    "Dar la bienvenida al primer día de React. Aclarar que hoy no se escribe código de React todavía — es la lección de \"por qué existe\".",
-    "Recordarles que todo lo de hoy se apoya en JS puro que ya manejan.",
-    "Ninguno adicional.",
-    "Conectar con la demo que viene — esto es literalmente lo que van a ver en pantalla.",
-    "Preguntar: ¿les pasó alguna vez que la pantalla no reflejaba lo que pensaban que tenían guardado?",
-    "Usar la frase ancla: los datos mandan, la interfaz se dibuja sola en base a ellos.",
-    "Anticipar que en la Lección 03 van a escribir su primer componente.",
-    "Cerrar la demo con la frase: React existe para que este tipo de error no pase.",
-    "Circular entre las parejas para guiar si se traban.",
-    "El objetivo es que \"vean con sus propios ojos\" cuántos puntos de fallo hay — no que memoricen nada.",
-    "Aclarar que no hay una única respuesta correcta — es para quienes terminaron antes.",
-    "Ninguno adicional.",
-    "La mentalidad de componentes de hoy explica por qué el proyecto se organiza como se organiza."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -350,9 +286,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

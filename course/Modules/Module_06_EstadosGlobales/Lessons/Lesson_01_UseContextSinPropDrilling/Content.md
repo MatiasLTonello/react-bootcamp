@@ -1,6 +1,6 @@
 # useContext: compartir estado sin prop drilling
 
-**Módulo:** Módulo 06 — useContext en la Práctica
+**Módulo:** Módulo 06 — Estados Globales
 **Lección:** 01
 **Objetivo de aprendizaje:** Poder crear un contexto con `createContext`, envolver componentes con su `Provider` y leer sus valores con `useContext`, para compartir datos entre componentes sin pasarlos prop por prop.
 

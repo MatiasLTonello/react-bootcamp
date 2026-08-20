@@ -63,56 +63,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -202,7 +152,6 @@
 # Elegir: React + TypeScript
 cd mi-primer-proyecto && npm install
 npm run dev</code></pre>
-    <div class="visual-note">Snippet de terminal con los 4 comandos en orden.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -214,7 +163,11 @@ npm run dev</code></pre>
       <li><code>src/App.tsx</code> → nuestro primer componente</li>
       <li><code>src/</code> → donde va a vivir casi todo nuestro código</li>
     </ul>
-    <div class="visual-note">Árbol de carpetas simplificado, resaltando index.html, main.tsx y App.tsx.</div>
+    <pre><code>mi-primer-proyecto/
+├── index.html        → &lt;div id="root"&gt;
+└── src/
+    ├── main.tsx       → conecta App con index.html
+    └── App.tsx        → nuestro primer componente</code></pre>
   </section>
 
   <!-- Slide 07 -->
@@ -226,7 +179,6 @@ npm run dev</code></pre>
       <li>3. Modificar el texto de bienvenida en <code>App.tsx</code> y ver el cambio en vivo</li>
       <li>4. Mostrar la conexión <code>index.html</code> → <code>main.tsx</code> → <code>App.tsx</code></li>
     </ul>
-    <div class="visual-note">Pantalla compartida con terminal + editor + navegador visibles a la vez.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -293,49 +245,26 @@ npm run dev</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 13</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","4 min","5 min","10 min","10 min","8 min","8 min","10 min","2 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy dejamos la teoría y arrancamos a escribir/correr código de verdad.",
-    "Conectar rápido con la lección anterior sin extenderse — hoy es un día muy práctico.",
-    "Ninguno adicional.",
-    "No hace falta explicar el funcionamiento interno — alcanza con la idea de \"nos deja escribir React y verlo rápido, sin configurar nada a mano\".",
-    "Aclarar que TypeScript por ahora casi no se va a notar — solo cambia la extensión de archivo (.tsx).",
-    "Frase ancla: \"main.tsx conecta React con el HTML, App.tsx es donde empieza nuestra app real.\"",
-    "Remarcar el Hot Module Reload cuando el navegador se actualiza solo al guardar.",
-    "Circular ayudando con errores comunes de instalación (versión de Node, permisos, etc.).",
-    "Ninguno adicional.",
-    "Aclarar que no hace falta entender la sintaxis exacta todavía — eso es la próxima lección.",
-    "Ninguno adicional — desafío opcional solo para quienes lleguen.",
-    "Ninguno adicional.",
-    "Conectar con el Ejercicio 3 de hoy — hoy solo miraron App.tsx, mañana lo escriben desde cero."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -350,9 +279,6 @@ npm run dev</code></pre>
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

@@ -44,7 +44,7 @@
 
 ## Slide 05 — Content Slide: Generando componentes con `.map()`
 **Content:**
-- `tareas.map((tarea) => <Tarea key={tarea.id} ... />)`
+- `tareas.map((tarea) => <TarjetaTarea key={tarea.id} ... />)`
 - El resultado de `.map()` es un array de JSX — React lo dibuja igual que uno solo
 
 **Visual note:** Snippet completo del `.map()` dentro de `ListaDeTareas`.

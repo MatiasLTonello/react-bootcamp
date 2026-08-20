@@ -1,7 +1,7 @@
 # Pulido y entrega del proyecto — Teacher Guide
 
 ## Lesson Summary
-Esta es la última lección de todo el bootcamp, y a propósito no suma funcionalidad nueva: el objetivo es que los alumnos aprendan a revisar su propio trabajo con criterio de buenas prácticas (nombres, código repetido, casos límite, historial de commits) y completen una entrega real a través de GitHub, incluyendo un `README.md`. Es una lección tanto técnica como emocional — cierra el curso completo, no solo el módulo, así que además de la revisión práctica hay que dejar espacio para el cierre motivador del grupo. La sección "Qué sigue" del contenido no apunta a otra lección: es el cierre de todo el recorrido, y conviene sostener ese tono en la clase en vivo.
+Esta es la última lección de todo el bootcamp, y a propósito no suma funcionalidad nueva: el objetivo es que los alumnos aprendan a revisar su propio trabajo con criterio de buenas prácticas (nombres, código repetido, casos límite, historial de commits) y completen una entrega real del proyecto, incluyendo un `README.md`. Es una lección tanto técnica como emocional — cierra el curso completo, no solo el módulo, así que además de la revisión práctica hay que dejar espacio para el cierre motivador del grupo. La sección "Qué sigue" del contenido no apunta a otra lección: es el cierre de todo el recorrido, y conviene sostener ese tono en la clase en vivo.
 
 ## Common Mistakes
 

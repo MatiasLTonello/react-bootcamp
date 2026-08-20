@@ -64,14 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .code-row {
     display: flex;
     gap: 1rem;
@@ -82,46 +74,25 @@
     font-size: 0.9rem;
     margin-bottom: 0.3rem;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
   }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
+  .flow-step {
+    background: #f3f0f7;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
     border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
   }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
+  .flow-arrow {
+    color: var(--secondary);
+    font-size: 1.6rem;
     font-weight: 700;
   }
   .progress {
@@ -223,7 +194,6 @@
     &lt;/button&gt;
   );
 }</code></pre>
-    <div class="visual-note">Remarcar la convención de nombres [valor, setValor].</div>
   </section>
 
   <!-- Slide 06 -->
@@ -234,7 +204,30 @@
       <li>El JSX se recalcula solo — nadie escribe "actualizá este texto"</li>
       <li>Nunca mutar el estado directamente (<code>cantidad = cantidad + 1</code> ❌)</li>
     </ul>
-    <div class="visual-note">Diagrama: estado cambia → componente se re-ejecuta → JSX nuevo → React actualiza el DOM. Conectar con la idea de "declarativo" de la Lección 01 del curso.</div>
+    <div class="flow">
+      <span class="flow-step">Estado cambia</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Componente se re-ejecuta</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">JSX nuevo</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">React actualiza el DOM</span>
+    </div>
+    <div class="code-row">
+      <div>
+        <div class="label">JS puro (imperativo)</div>
+        <pre><code>boton.addEventListener("click", () => {
+  cantidad++;
+  parrafo.textContent = cantidad;
+});</code></pre>
+      </div>
+      <div>
+        <div class="label">React (declarativo)</div>
+        <pre><code>&lt;button onClick={() => setCantidad(cantidad + 1)}&gt;
+  Cantidad: {cantidad}
+&lt;/button&gt;</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 07 -->
@@ -291,7 +284,6 @@
       <li>Agregar <code>useState(false)</code> a <code>TarjetaTarea</code> para completar tareas</li>
       <li>Mostrar varias tarjetas, cada una independiente</li>
     </ol>
-    <div class="visual-note">Editor + navegador visibles a la vez. Cerrar preguntando por qué el Footer no se actualiza solo todavía (gancho para próximas lecciones).</div>
   </section>
 
   <!-- Slide 10 -->
@@ -333,7 +325,6 @@
       <li>Agregar estado <code>paso</code> (entre 1 y 5)</li>
       <li>El botón "Sumar" ahora suma <code>paso</code>, no siempre 1</li>
     </ul>
-    <div class="visual-note">Solo para quienes lleguen.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -358,51 +349,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","2 min","5 min","5 min","5 min","5 min","12 min","8 min","10 min","12 min","10 min","2 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy los componentes \"cobran vida\" — es el primer día de interactividad real del curso.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Remarcar la convención de nombres [valor, setValor].",
-    "Conectar con la idea de \"declarativo\" de la Lección 01 del curso.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Cerrar preguntando por qué el Footer no se actualiza solo todavía (gancho para próximas lecciones).",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Recordar que es solo para quienes lleguen.",
-    "Ninguno adicional.",
-    "Conectar con la pregunta abierta sobre el Footer."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -417,9 +383,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

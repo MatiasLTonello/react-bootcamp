@@ -63,56 +63,20 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
+  .code-compare {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
   }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
+  .code-compare > div { flex: 1; min-width: 0; }
+  .code-compare .compare-label {
+    display: block;
     font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
   }
+  .code-compare pre { margin: 0; font-size: 0.85rem; }
   .progress {
     position: fixed;
     top: 1rem;
@@ -201,7 +165,6 @@
 
   return &lt;ul&gt;...&lt;/ul&gt;;
 }</code></pre>
-    <div class="visual-note">Preguntar: "¿alguna vez modificaron algo del navegador directamente en medio de su código y les trajo bugs raros?"</div>
   </section>
 
   <!-- Slide 05 -->
@@ -215,7 +178,25 @@
     <pre><code>useEffect(() => {
   document.title = `Tenés ${tareas.length} tareas`;
 }, [tareas]);</code></pre>
-    <div class="visual-note">Frase ancla: "el cuerpo del componente calcula el JSX; el efecto sincroniza con el mundo de afuera."</div>
+    <div class="code-compare">
+      <div>
+        <span class="compare-label">Sin useEffect — repetido en cada handler</span>
+        <pre><code>function sumarClick() {
+  clicks++;
+  document.title = `Clickeaste ${clicks} veces`;
+}
+function restarClick() {
+  clicks--;
+  document.title = `Clickeaste ${clicks} veces`; // de nuevo</code></pre>
+      </div>
+      <div>
+        <span class="compare-label">Con useEffect — un solo lugar</span>
+        <pre><code>useEffect(() => {
+  document.title = `Clickeaste ${clicks} veces`;
+}, [clicks]); // se sincroniza solo,
+              // sin importar quién cambió clicks</code></pre>
+      </div>
+    </div>
   </section>
 
   <!-- Slide 06 -->
@@ -232,7 +213,6 @@
       <tr><td><code>[]</code></td><td>una sola vez, al montar</td></tr>
       <tr><td><code>[valor]</code></td><td>al montar + cuando cambia <code>valor</code></td></tr>
     </table>
-    <div class="visual-note">Remarcar que la variante más común en este curso va a ser <code>[]</code> y <code>[valor]</code> — "sin array" casi no se usa.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -247,7 +227,6 @@
   const id = setInterval(() => setHora(new Date()), 1000);
   return () => clearInterval(id); // cleanup
 }, []);</code></pre>
-    <div class="visual-note">Anticipar la demo del reloj, donde van a ver el "fantasma" del intervalo sin cleanup.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -259,7 +238,6 @@
       <li>3. Agregar <code>clearInterval</code> en el cleanup y confirmar que se frena</li>
       <li>4. Segundo <code>useEffect</code> que sincroniza <code>document.title</code> con la hora</li>
     </ul>
-    <div class="visual-note">Dejar que el grupo note el <code>console.log</code> "fantasma" antes de señalarlo el docente.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -270,7 +248,6 @@
       <li>Starter: <code>ContadorClicks.tsx</code> con un botón que suma clicks</li>
       <li>Agregá un useEffect que actualice <code>document.title</code> con la cantidad de clicks</li>
     </ul>
-    <div class="visual-note">Recordar que el array de dependencias tiene que incluir <code>clicks</code>.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -281,7 +258,6 @@
       <li>Starter: <code>Bienvenida.tsx</code></li>
       <li>useEffect con array vacío que loguea "Componente montado" una sola vez</li>
     </ul>
-    <div class="visual-note">Sugerir forzar un re-render con un botón extra para comprobar que el efecto no se repite.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -291,8 +267,8 @@
     <ul>
       <li>Starter: <code>CuentaRegresiva.tsx</code> con prop <code>segundosIniciales</code></li>
       <li>setInterval que decrementa cada segundo + cleanup con clearInterval</li>
+      <li>Extra: que el propio intervalo se detenga solo al llegar a 0</li>
     </ul>
-    <div class="visual-note">Extra: que el propio intervalo se detenga al llegar a 0.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -304,7 +280,6 @@
       <li>useEffect que calcula el área cuando cambia cualquiera de los dos</li>
       <li>Probar qué pasa si falta una dependencia en el array</li>
     </ul>
-    <div class="visual-note">El objetivo es que experimenten el bug de dependencias faltantes con sus propias manos.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -329,50 +304,26 @@
 </div>
 
 <div class="progress" id="progress">1 / 14</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","4 min","4 min","4 min","10 min","8 min","7 min","12 min","10 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anticipar que hoy aparece un hook nuevo, useEffect, y que lo vamos a necesitar para que la TODO List \"recuerde\" las tareas al recargar la página.",
-    "Marcar que hoy vamos a ver qué hacer cuando algo no encaja en \"calcular el JSX\" — como guardar datos o actualizar el título de la pestaña.",
-    "Ninguno adicional.",
-    "Preguntar: ¿alguna vez modificaron algo del navegador directamente en medio de su código y les trajo bugs raros?",
-    "Frase ancla: el cuerpo del componente calcula el JSX; el efecto sincroniza con el mundo de afuera.",
-    "Remarcar que la variante más común en este curso va a ser [] y [valor] — \"sin array\" casi no se usa.",
-    "Anticipar la demo del reloj, donde van a ver el \"fantasma\" del intervalo sin cleanup.",
-    "Dejar que el grupo note el console.log \"fantasma\" antes de señalarlo el docente.",
-    "Recordar que el array de dependencias tiene que incluir clicks.",
-    "Sugerir forzar un re-render con un botón extra para comprobar que el efecto no se repite.",
-    "Extra: que el propio intervalo se detenga al llegar a 0.",
-    "El objetivo es que experimenten el bug de dependencias faltantes con sus propias manos.",
-    "Ninguno adicional.",
-    "Lo de hoy (montar, dependencias, cleanup) es exactamente lo que van a necesitar para que la TODO List no pierda las tareas al recargar la página."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -387,9 +338,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

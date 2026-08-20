@@ -64,56 +64,34 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
+  .tree { margin-top: 1.4rem; font-size: 1.05rem; }
+  .tree-node {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #ccc;
     border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    background: var(--bg);
+    margin: 0.2rem 0;
   }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
+  .tree-node.tree-passthrough {
+    border-style: dashed;
+    color: #888;
   }
+  .tree-props {
+    display: block;
+    font-size: 0.75rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--primary);
+    margin-top: 0.2rem;
+  }
+  .tree-node.tree-passthrough .tree-props { color: #888; }
+  .tree-children {
+    margin-left: 2.2rem;
+    padding-left: 1.2rem;
+    border-left: 2px dashed #ccc;
+    margin-top: 0.4rem;
+  }
+  .tree-caption { margin-top: 1rem; font-size: 1rem; color: #555; }
   .progress {
     position: fixed;
     top: 1rem;
@@ -167,7 +145,7 @@
   <!-- Slide 01 -->
   <section class="slide title-slide active">
     <h1>useContext aplicado a la TODO List</h1>
-    <div class="subtitle">Módulo 06 — useContext en la Práctica · Lección 02</div>
+    <div class="subtitle">Módulo 06 — Estados Globales · Lección 02</div>
     <div class="logo-mark">TELUS DIGITAL</div>
   </section>
 
@@ -179,7 +157,6 @@
       <li>Practicado con contador, tema y carrito</li>
       <li>Hoy: aplicarlo al código real de la TODO List</li>
     </ul>
-    <div class="visual-note">Ícono de flecha conectando "ejemplos de práctica" con "TP final".</div>
   </section>
 
   <!-- Slide 03 -->
@@ -192,10 +169,28 @@
     <h2>El problema en nuestra propia app</h2>
     <ul>
       <li><code>App</code> tiene <code>tareas</code> y las funciones de agregar/completar/eliminar</li>
-      <li><code>FormularioTarea</code>, <code>ListaDeTareas</code>, <code>Tarea</code>, <code>Contador</code> las necesitan</li>
+      <li><code>FormularioTarea</code>, <code>ListaDeTareas</code>, <code>TarjetaTarea</code>, <code>Contador</code> las necesitan</li>
       <li>Algunas viajan por componentes intermedios que no las usan</li>
     </ul>
-    <div class="visual-note">Diagrama del árbol real de la TODO List, resaltando en rojo las props "de paso".</div>
+    <div class="tree">
+      <div class="tree-node">App<span class="tree-props">tareas, agregarTarea, alternarCompletada, eliminarTarea</span></div>
+      <div class="tree-children">
+        <div class="tree-node">FormularioTarea<span class="tree-props">agregarTarea</span></div>
+        <div class="tree-node tree-passthrough">
+          PanelDeTareas<span class="tree-props">tareas, alternarCompletada, eliminarTarea (no las usa)</span>
+          <div class="tree-children">
+            <div class="tree-node">
+              ListaDeTareas<span class="tree-props">tareas, alternarCompletada, eliminarTarea</span>
+              <div class="tree-children">
+                <div class="tree-node">TarjetaTarea<span class="tree-props">tarea (prop directa)</span></div>
+              </div>
+            </div>
+            <div class="tree-node">Contador<span class="tree-props">tareas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tree-caption"><code>PanelDeTareas</code> recibe props que no usa, solo para que lleguen a sus hijos.</p>
   </section>
 
   <!-- Slide 05 -->
@@ -203,10 +198,9 @@
     <h2>Paso 1 — Qué viaja por el contexto</h2>
     <ul>
       <li><code>tareas</code>: array de tareas</li>
-      <li><code>agregarTarea</code>, <code>completarTarea</code>, <code>eliminarTarea</code></li>
+      <li><code>agregarTarea</code>, <code>alternarCompletada</code>, <code>eliminarTarea</code></li>
       <li>Todo agrupado en un mismo contexto, no uno por dato</li>
     </ul>
-    <div class="visual-note">Remarcar por qué van agrupados: pertenecen conceptualmente juntos.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -217,15 +211,14 @@
       <li>Tipo <code>Tarea</code> y tipo <code>TareasContextType</code></li>
       <li>Hook propio <code>useTareas()</code></li>
     </ul>
-    <pre><code>type Tarea = { id: string; texto: string; completada: boolean };
+    <pre><code>type Tarea = { id: number; texto: string; prioridad: "alta" | "media" | "baja"; completada: boolean };
 type TareasContextType = {
   tareas: Tarea[];
-  agregarTarea: (texto: string) =&gt; void;
-  completarTarea: (id: string) =&gt; void;
-  eliminarTarea: (id: string) =&gt; void;
+  agregarTarea: (texto: string, prioridad: "alta" | "media" | "baja") =&gt; void;
+  alternarCompletada: (id: number) =&gt; void;
+  eliminarTarea: (id: number) =&gt; void;
 };
 const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefined);</code></pre>
-    <div class="visual-note">Mismo patrón que ayer, aplicado a un caso real.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -233,21 +226,26 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <h2>Paso 3 — TareasProvider propio</h2>
     <ul>
       <li>Componente que encapsula el <code>useState</code> y las 3 funciones</li>
+      <li>También se muda acá la persistencia con <code>localStorage</code> del Módulo 05 (función inicializadora + <code>useEffect</code>)</li>
       <li>Recibe <code>children</code> y envuelve con <code>TareasContext.Provider</code></li>
       <li>Toda la lógica de estado vive acá, no en <code>App</code></li>
     </ul>
     <pre><code>function TareasProvider({ children }: { children: React.ReactNode }) {
-  const [tareas, setTareas] = useState&lt;Tarea[]&gt;([]);
-  function agregarTarea(texto: string) { /* ... */ }
-  function completarTarea(id: string) { /* ... */ }
-  function eliminarTarea(id: string) { /* ... */ }
+  const [tareas, setTareas] = useState&lt;Tarea[]&gt;(leerTareasGuardadas);
+
+  useEffect(() =&gt; {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+  }, [tareas]);
+
+  function agregarTarea(texto: string, prioridad: "alta" | "media" | "baja") { /* ... */ }
+  function alternarCompletada(id: number) { /* ... */ }
+  function eliminarTarea(id: number) { /* ... */ }
   return (
-    &lt;TareasContext.Provider value={{ tareas, agregarTarea, completarTarea, eliminarTarea }}&gt;
+    &lt;TareasContext.Provider value={{ tareas, agregarTarea, alternarCompletada, eliminarTarea }}&gt;
       {children}
     &lt;/TareasContext.Provider&gt;
   );
 }</code></pre>
-    <div class="visual-note">Explicar brevemente qué es children si no lo vieron antes con ese nombre.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -256,9 +254,24 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <ul>
       <li><code>App</code> envuelve todo con <code>&lt;TareasProvider&gt;</code> y queda mucho más simple</li>
       <li>Cada componente usa <code>useTareas()</code> en vez de recibir props</li>
-      <li><code>Tarea</code> sigue recibiendo <code>tarea</code> como prop directa — eso no es prop drilling</li>
+      <li><code>TarjetaTarea</code> sigue recibiendo <code>tarea</code> como prop directa — eso no es prop drilling</li>
     </ul>
-    <div class="visual-note">Snippet de App.tsx, FormularioTarea.tsx y Tarea.tsx lado a lado. Insistir en la distinción: Context saca las props "de paso", no todas las props.</div>
+    <pre style="font-size:0.85rem"><code>function App() {
+  return (
+    &lt;TareasProvider&gt;
+      &lt;FormularioTarea /&gt;
+      &lt;ListaDeTareas /&gt;
+    &lt;/TareasProvider&gt;
+  );
+}
+function ListaDeTareas() {
+  const { tareas } = useTareas();
+  return tareas.map(t =&gt; &lt;TarjetaTarea key={t.id} tarea={t} /&gt;);
+}
+function TarjetaTarea({ tarea }) {
+  const { alternarCompletada } = useTareas();
+  // "tarea" es prop directa — no es prop drilling
+}</code></pre>
   </section>
 
   <!-- Slide 09 -->
@@ -266,11 +279,10 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <h2>Demo en vivo: Refactorizando la TODO List</h2>
     <ol>
       <li>Mostrar props "de paso" en el código actual del TP</li>
-      <li>Crear TareasContext y TareasProvider</li>
+      <li>Crear TareasContext y TareasProvider (moviendo también la persistencia con localStorage del Módulo 05)</li>
       <li>Envolver App, sacar props componente por componente</li>
-      <li>Correr la app entre cada paso</li>
+      <li>Correr la app entre cada paso, confirmando que las tareas siguen persistiendo</li>
     </ol>
-    <div class="visual-note">Código real de la TODO List (versión previa al refactor) en pantalla completa. Correr la app antes y después del refactor completo para mostrar que el comportamiento no cambió.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -280,8 +292,8 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <ul>
       <li>Aplicar los 5 pasos a tu propio código del TP</li>
       <li>Crear contexto, provider, envolver, reemplazar props, verificar</li>
+      <li>Llevar también la persistencia con localStorage del Módulo 05 al Provider</li>
     </ul>
-    <div class="visual-note">Recomendar hacerlo de a un componente por vez, probando en cada paso.</div>
   </section>
 
   <!-- Slide 11 -->
@@ -290,9 +302,8 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
     <h2>Ejercicio 2 — Función editarTarea</h2>
     <ul>
       <li>Agregar <code>editarTarea(id, nuevoTexto)</code> al contexto</li>
-      <li>Botón "Editar" en el componente Tarea</li>
+      <li>Botón "Editar" en el componente TarjetaTarea</li>
     </ul>
-    <div class="visual-note">Recordar el patrón de map que ya usaron en completarTarea.</div>
   </section>
 
   <!-- Slide 12 -->
@@ -304,18 +315,17 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
       <li>Componente <code>FiltrosTareas</code> con 3 botones</li>
       <li>Ningún componente intermedio recibe el filtro como prop</li>
     </ul>
-    <div class="visual-note">Verificar en cada grupo que el filtrado se haga leyendo directamente del contexto, sin estado duplicado.</div>
   </section>
 
   <!-- Slide 13 -->
   <section class="slide">
     <span class="badge desafio">Desafío opcional</span>
-    <h2>Persistencia con localStorage</h2>
+    <h2>Sincronizar pestañas abiertas</h2>
     <ul>
-      <li>Leer tareas guardadas al iniciar el TareasProvider</li>
-      <li>Guardar en localStorage con useEffect cada vez que cambian las tareas</li>
+      <li>Escuchar el evento <code>storage</code> de <code>window</code> dentro de <code>TareasProvider</code></li>
+      <li>Actualizar <code>tareas</code> cuando otra pestaña modifica la clave <code>"tareas"</code></li>
+      <li>Recordar remover el listener en el cleanup del efecto</li>
     </ul>
-    <div class="visual-note">Aclarar que combina useState + useEffect + Context, ya vistos por separado.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -333,58 +343,33 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
   <!-- Slide 15 -->
   <section class="slide title-slide">
     <h1>Qué sigue</h1>
-    <div class="subtitle">Módulo 07 — Custom Hooks, useRef y useMemo</div>
+    <div class="subtitle">Mañana: Zustand, una alternativa más simple que Context</div>
     <div class="logo-mark">TELUS DIGITAL</div>
   </section>
 
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">1 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["1 min","2 min","1 min","3 min","2 min","4 min","5 min","5 min","15 min","25 min","15 min","15 min","15 min (solo para quienes lleguen)","3 min","1 min"];
-  const talkingPoints = [
-    "Anunciar que hoy trabajan directamente sobre el código del TP, no sobre ejemplos sueltos.",
-    "Preguntar si alguien ya intentó anticiparse y tocar el código del TP por su cuenta.",
-    "Ninguno adicional.",
-    "Pedir que identifiquen en su propio código cuáles de sus props son \"de paso\".",
-    "Remarcar por qué van agrupados: pertenecen conceptualmente juntos.",
-    "Mismo patrón que ayer, aplicado a un caso real.",
-    "Explicar brevemente qué es children si no lo vieron antes con ese nombre.",
-    "Insistir en la distinción: Context saca las props \"de paso\", no todas las props.",
-    "Correr la app antes y después del refactor completo para mostrar que el comportamiento no cambió.",
-    "Recomendar hacerlo de a un componente por vez, probando en cada paso.",
-    "Recordar el patrón de map que ya usaron en completarTarea.",
-    "Verificar en cada grupo que el filtrado se haga leyendo directamente del contexto, sin estado duplicado.",
-    "Aclarar que combina useState + useEffect + Context, ya vistos por separado.",
-    "Ninguno adicional.",
-    "Anticipar que la TODO List sigue creciendo con estas herramientas nuevas."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -399,9 +384,6 @@ const TareasContext = createContext&lt;TareasContextType | undefined&gt;(undefin
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();

@@ -11,7 +11,45 @@
 
 ---
 
-## Slide 02 — Recap Slide: Lo que ya sabés hacer
+## Slide 02 — Content Slide: ¿Qué es React?
+**Content:**
+- Librería de JavaScript para construir interfaces de usuario
+- No es un lenguaje nuevo — se escribe con JavaScript
+- Usada en producción en Instagram, Netflix y miles de productos más
+- Hoy vamos a ver qué problema resuelve exactamente, quién la creó y por qué
+
+**Visual note:** Logo de React o ícono de librería, sin código todavía.
+**Talking points:** Arrancar con la definición corta, sin profundizar todavía en sintaxis. El resto de la clase va a llenar el "por qué" y el "quién" antes de volver a esta idea con más contexto.
+**Timing:** 3 min
+
+---
+
+## Slide 03 — Content Slide: ¿Quién creó React y por qué?
+**Content:**
+- 2011: Jordan Walke, ingeniero de Facebook, crea un primer prototipo interno (`FaxJS`), usado en el News Feed
+- 2012: se empieza a usar también en Instagram.com
+- Mayo 2013: Facebook libera React como código abierto en JSConf US
+- Hoy: lo mantiene Meta (el nuevo nombre de Facebook) junto a toda la comunidad open source
+
+**Visual note:** Línea de tiempo horizontal con los 4 hitos (2011 → 2012 → 2013 → hoy).
+**Talking points:** Aclarar explícitamente: "Zuckerberg no programó React con sus manos — es el fundador de la empresa donde nació. El creador real es Jordan Walke y su equipo de ingeniería." Evitar que quede la idea de que Zuckerberg lo escribió él mismo.
+**Timing:** 4 min
+
+---
+
+## Slide 04 — Content Slide: El problema real, en Facebook
+**Content:**
+- Facebook (la empresa fundada por Mark Zuckerberg) tenía una interfaz gigante y en constante movimiento: News Feed, chat, notificaciones
+- Bug real y famoso: el contador de mensajes sin leer del chat a veces no coincidía con la cantidad real
+- La pantalla mostraba una cosa, pero los datos reales decían otra — exactamente el problema que Jordan Walke se propuso resolver
+
+**Visual note:** Ilustración simple de una notificación de chat con un número incorrecto tachado, o un ícono de "🔴 2" al lado de "🔴 5" real.
+**Talking points:** Ahora que ya saben quién creó React y cuándo, esta slide muestra el problema concreto que lo motivó — el mismo tipo de bug de sincronización que vamos a explicar en detalle hoy, pero corriendo para cientos de millones de usuarios.
+**Timing:** 3 min
+
+---
+
+## Slide 05 — Recap Slide: Lo que ya sabés hacer
 **Content:**
 - Manipular el DOM: `querySelector`, `createElement`, `addEventListener`
 - Actualizar la pantalla "a mano" cuando pasa algo (click, submit, etc.)
@@ -23,7 +61,7 @@
 
 ---
 
-## Slide 03 — Objective Slide: Objetivo de hoy
+## Slide 06 — Objective Slide: Objetivo de hoy
 **Content:**
 - "Al terminar esta lección vas a poder explicar qué problema resuelve React y reconocer componentes en cualquier interfaz."
 
@@ -33,31 +71,7 @@
 
 ---
 
-## Slide 04 — Content Slide: El escenario — una TODO List que crece
-**Content:**
-- Empezamos simple: agregar tarea → aparece en la lista
-- Le sumamos: contador de pendientes, mensaje de "lista vacía", tachado al completar
-- Cada funcionalidad nueva = un lugar más para acordarse de actualizar
-
-**Visual note:** Diagrama simple mostrando la TODO List con las 3 piezas (lista, contador, mensaje vacío) conectadas por flechas hacia "actualizar a mano".
-**Talking points:** Conectar con la demo que viene — esto es literalmente lo que van a ver en pantalla.
-**Timing:** 3 min
-
----
-
-## Slide 05 — Content Slide: El problema real
-**Content:**
-- Si te olvidás de actualizar el contador en un solo lugar → la UI queda desincronizada
-- Muestra una cosa en pantalla, pero los datos reales dicen otra
-- Cuantos más lugares hay que tocar a mano, más fácil es que algo se rompa
-
-**Visual note:** Ninguno.
-**Talking points:** Preguntar: "¿les pasó alguna vez que la pantalla no reflejaba lo que pensaban que tenían guardado?"
-**Timing:** 2 min
-
----
-
-## Slide 06 — Content Slide: Imperativo vs. Declarativo
+## Slide 07 — Content Slide: Imperativo vs. Declarativo
 **Content:**
 - **Imperativo:** le decimos al navegador *cómo*, paso a paso, hacer cada cambio
 - **Declarativo:** describimos *cómo se ve* la interfaz para cada estado de los datos
@@ -69,71 +83,48 @@
 
 ---
 
-## Slide 07 — Content Slide: La idea de componentes
+## Slide 08 — Content Slide: La idea de componentes
 **Content:**
 - Un componente = un pedazo de interfaz reutilizable, con su propia lógica
-- Se repiten con la misma forma, cambian solo los datos (ej: cada tarea de la lista)
+- Se repiten con la misma forma, cambian solo los datos
 - Beneficios: escribís la lógica una vez, la cambiás en un solo lugar, dividís lo complejo en piezas manejables
 
-**Visual note:** Ilustración tipo "piezas de Lego" formando la TODO List (una pieza = un `Tarea`).
+**Visual note:** Ilustración tipo "piezas de Lego" combinándose en una interfaz.
 **Talking points:** Anticipar que en la Lección 03 van a escribir su primer componente.
 **Timing:** 3 min
 
 ---
 
-## Slide 08 — Demo Slide: Viendo el problema en vivo
+## Slide 09 — Content Slide: Demo en vivo — el mismo botón, en JS puro
 **Content:**
-1. Agregar tareas en la TODO List de JS puro — todo funciona bien
-2. El docente rompe el código a propósito (olvida actualizar el contador)
-3. Preguntá: "¿en cuántos lugares tuvimos que tocar código para que esto funcione?"
+- Un botón de "Iniciar sesión" que pasa a "Cerrar sesión" al tocarlo (y le agrega una clase `active`)
+- `getElementById` para buscarlo, un `if` que lee el texto actual, y dos ramas que tocan texto + clase por separado
 
-**Visual note:** Snippet de código de la TODO List en JS puro, resaltando los puntos de actualización manual.
-**Talking points:** Cerrar la demo con la frase: "React existe para que este tipo de error no pase."
-**Timing:** 8 min
+**Visual note:** Fragmento de código completo (la versión JS puro del botón) visible en la slide, con los 4 puntos manuales resaltados.
+**Talking points:** Marcar en voz alta cada lugar donde "nosotros" tenemos que acordarnos de algo: buscar el elemento, leer el estado actual desde el texto, y tocar dos cosas a mano en cada rama del if.
+**Timing:** 4 min
 
 ---
 
-## Slide 09 — Practice Slide: Ejercicio 1 — Identificar componentes
+## Slide 10 — Content Slide: Demo en vivo — el mismo botón, en React
 **Content:**
-- En parejas: miren la TODO List, la card de producto y la card de perfil
-- Señalen qué partes se repiten con la misma forma
-- Pónganle nombre a ese componente (ej: `Tarea`, `TarjetaProducto`)
+- Un solo estado (`isLoggedIn`) con `useState`
+- Una sola descripción de cómo se ve el botón según ese estado — sin ningún `if` manual
+- Texto y clase salen los dos de la misma variable, siempre coordinados
 
-**Visual note:** Badge verde "Fijación". Mostrar las 3 interfaces de referencia.
-**Talking points:** Circular entre las parejas para guiar si se traban.
-**Timing:** 8 min
+**Visual note:** Fragmento de código completo (la versión React del botón), lado a lado o inmediatamente después de la slide anterior.
+**Talking points:** Cerrar con la frase: "un estado, una descripción, cero pasos manuales." Aclarar que la sintaxis exacta (`useState`, ese `return` con HTML) se explica recién en las próximas lecciones — hoy alcanza con ver la diferencia.
+**Timing:** 5 min
 
 ---
 
-## Slide 10 — Practice Slide: Ejercicio 2 — Puntos de sincronización
-**Content:**
-- Usando el código de la demo, listen todos los lugares donde hay que actualizar algo a mano
-- Contador, mensaje de lista vacía, estilo de completada, etc.
-
-**Visual note:** Badge púrpura "Integración". Código de la demo disponible como referencia/archivo.
-**Talking points:** El objetivo es que "vean con sus propios ojos" cuántos puntos de fallo hay — no que memoricen nada.
-**Timing:** 10 min
-
----
-
-## Slide 11 — Practice Slide: Desafío opcional — Diseñando componentes
-**Content:**
-- Mockup de una app de red social simple (posts, comentarios, likes)
-- Propongan qué componentes usarían y cómo se relacionan entre sí
-
-**Visual note:** Badge con borde punteado "Desafío opcional". Mostrar el mockup.
-**Talking points:** Aclarar que no hay una única respuesta correcta — es para quienes terminaron antes.
-**Timing:** 10 min (solo para quienes lleguen)
-
----
-
-## Slide 12 — Summary Slide: Ideas clave
+## Slide 11 — Summary Slide: Ideas clave
 **Content:**
 - JS puro = imperativo → muchos puntos donde algo se puede romper
 - React = declarativo → describimos el resultado, React actualiza solo
+- React nació en Facebook en 2011 (creado por Jordan Walke), se liberó como open source en 2013, y hoy lo mantiene Meta
+- El botón de login lo demostró: un estado + una descripción reemplaza a un `if` con cuatro puntos manuales
 - Un componente = pieza de interfaz reutilizable
-- Pensar en componentes reduce duplicación y bugs de sincronización
-- Ya podés "ver" componentes en cualquier interfaz que usás todos los días
 
 **Visual note:** Ícono de check por bullet.
 **Talking points:** Ninguno adicional.
@@ -141,7 +132,7 @@
 
 ---
 
-## Slide 13 — What's Next Slide: Próxima lección
+## Slide 12 — What's Next Slide: Próxima lección
 **Content:**
 - Lección 02 — Creando tu primer proyecto con Vite
 - Vamos a armar el proyecto y ver su estructura de carpetas

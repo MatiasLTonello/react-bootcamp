@@ -64,14 +64,6 @@
   .badge.fijacion { background: var(--badge-fijacion); }
   .badge.integracion { background: var(--badge-integracion); }
   .badge.desafio { background: transparent; border: 2px dashed var(--primary); color: var(--primary); }
-  .visual-note {
-    margin-top: 1.2rem;
-    font-style: italic;
-    color: #555;
-    font-size: 1rem;
-    border-left: 3px solid var(--secondary);
-    padding-left: 0.8rem;
-  }
   .compare {
     display: flex;
     gap: 2rem;
@@ -83,48 +75,6 @@
     line-height: 1.6;
   }
   .compare h3 { color: var(--primary); margin-bottom: 0.5rem; }
-  .notes-toggle {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 20;
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .notes-panel {
-    position: fixed;
-    bottom: 4rem;
-    right: 1rem;
-    width: 380px;
-    max-height: 40vh;
-    overflow-y: auto;
-    background: #fff;
-    border: 2px solid var(--primary);
-    border-radius: 8px;
-    padding: 1rem;
-    display: none;
-    font-size: 0.9rem;
-    z-index: 20;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  }
-  .notes-panel.open { display: block; }
-  .notes-panel strong { color: var(--primary); }
-  .timing {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: var(--secondary);
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
   .progress {
     position: fixed;
     top: 1rem;
@@ -190,12 +140,11 @@
       <li>Persistencia en localStorage</li>
       <li>useRef y useMemo aplicados con criterio</li>
     </ul>
-    <div class="visual-note">Prácticamente todas las herramientas del curso trabajando juntas en un solo proyecto.</div>
   </section>
 
   <!-- Slide 03 -->
   <section class="slide" style="align-items:center; text-align:center;">
-    <p class="big">"Al terminar esta lección vas a poder revisar tu proyecto con criterio de buenas prácticas y completar la entrega final vía GitHub."</p>
+    <p class="big">"Al terminar esta lección vas a poder revisar tu proyecto con criterio de buenas prácticas y completar la entrega final del proyecto."</p>
   </section>
 
   <!-- Slide 04 -->
@@ -219,7 +168,6 @@
         </ul>
       </div>
     </div>
-    <div class="visual-note">Esta distinción es el eje de toda la lección.</div>
   </section>
 
   <!-- Slide 05 -->
@@ -229,7 +177,6 @@
       <li>¿El nombre explica qué hace sin leer el código de adentro?</li>
       <li>Evitar <code>data</code>, <code>item</code>, <code>x</code> cuando hay un nombre más específico disponible</li>
     </ul>
-    <div class="visual-note">Conectar con las buenas prácticas del Módulo 08.</div>
   </section>
 
   <!-- Slide 06 -->
@@ -242,7 +189,6 @@ const hayPendientes = tareas.some(t => !t.completada);
 // Después: una sola fuente de verdad
 const pendientes = tareas.filter(t => !t.completada).length;
 const hayPendientes = pendientes > 0;</code></pre>
-    <div class="visual-note">El criterio es lógica de negocio repetida, no coincidencia visual.</div>
   </section>
 
   <!-- Slide 07 -->
@@ -254,7 +200,6 @@ const hayPendientes = pendientes > 0;</code></pre>
       <li>Filtro sin resultados</li>
       <li>Recarga de página</li>
     </ul>
-    <div class="visual-note">Probar esto antes de dar el proyecto por cerrado ahorra sorpresas después.</div>
   </section>
 
   <!-- Slide 08 -->
@@ -265,7 +210,6 @@ const hayPendientes = pendientes > 0;</code></pre>
       <li><code>.gitignore</code> correcto (sin <code>node_modules/</code>)</li>
       <li>README breve: qué es, funcionalidades, cómo correrlo</li>
     </ul>
-    <div class="visual-note">El README es la carta de presentación del proyecto para cualquiera que lo abra por primera vez.</div>
   </section>
 
   <!-- Slide 09 -->
@@ -279,7 +223,6 @@ const hayPendientes = pendientes > 0;</code></pre>
       <li>Clonar el propio repo en carpeta nueva y correrlo desde cero</li>
       <li>Commit final: "docs: agregar README y pulido final del proyecto"</li>
     </ol>
-    <div class="visual-note">El momento de clonar en limpio es la prueba real de que la entrega está completa.</div>
   </section>
 
   <!-- Slide 10 -->
@@ -311,7 +254,6 @@ const hayPendientes = pendientes > 0;</code></pre>
       <li>Commit por cada corrección</li>
       <li>Clonar en carpeta nueva y verificar que corre</li>
     </ul>
-    <div class="visual-note">Circular ayudando con la verificación del clonado en limpio — suele revelar dependencias faltantes.</div>
   </section>
 
   <!-- Slide 13 -->
@@ -322,7 +264,6 @@ const hayPendientes = pendientes > 0;</code></pre>
       <li>Visual, funcional o de accesibilidad — a elección</li>
       <li>Ejemplos: ordenar tareas, botón "eliminar completadas", navegación completa por teclado</li>
     </ul>
-    <div class="visual-note">Es la oportunidad de dejar una marca personal en el TP antes de entregarlo.</div>
   </section>
 
   <!-- Slide 14 -->
@@ -348,51 +289,26 @@ const hayPendientes = pendientes > 0;</code></pre>
 </div>
 
 <div class="progress" id="progress">1 / 15</div>
-<div class="timing" id="timing">2 min</div>
 
 <div class="nav">
   <button id="prevBtn" aria-label="Anterior">‹</button>
   <button id="nextBtn" aria-label="Siguiente">›</button>
 </div>
 
-<button class="notes-toggle" id="notesToggle">Notas del docente</button>
-<div class="notes-panel" id="notesPanel"></div>
 
 <script>
-  const timings = ["2 min","2 min","1 min","3 min","3 min","4 min","3 min","4 min","15 min","6 min","8 min","30 min","20 min (solo para quienes lleguen)","2 min","3 min"];
-  const talkingPoints = [
-    "Marcar que es la última clase del bootcamp — hoy no se agrega funcionalidad, se pule y se entrega.",
-    "Prácticamente todas las herramientas del curso trabajando juntas en un solo proyecto.",
-    "Ninguno adicional.",
-    "Esta distinción es el eje de toda la lección.",
-    "Conectar con las buenas prácticas del Módulo 08.",
-    "El criterio es lógica de negocio repetida, no coincidencia visual.",
-    "Probar esto antes de dar el proyecto por cerrado ahorra sorpresas después.",
-    "El README es la carta de presentación del proyecto para cualquiera que lo abra por primera vez.",
-    "El momento de clonar en limpio es la prueba real de que la entrega está completa.",
-    "Ninguno adicional.",
-    "Ninguno adicional.",
-    "Circular ayudando con la verificación del clonado en limpio — suele revelar dependencias faltantes.",
-    "Es la oportunidad de dejar una marca personal en el TP antes de entregarlo.",
-    "Ninguno adicional.",
-    "Felicitar al grupo explícitamente. Remarcar que lo que sigue depende de seguir practicando y construyendo, no de una lección más."
-  ];
 
   const slides = document.querySelectorAll('.slide');
   const total = slides.length;
   let current = 0;
 
   const progressEl = document.getElementById('progress');
-  const timingEl = document.getElementById('timing');
-  const notesPanel = document.getElementById('notesPanel');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     progressEl.textContent = (current + 1) + ' / ' + total;
-    timingEl.textContent = timings[current];
-    notesPanel.innerHTML = '<strong>Talking points</strong><br>' + talkingPoints[current];
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
@@ -407,9 +323,6 @@ const hayPendientes = pendientes > 0;</code></pre>
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
-  });
-  document.getElementById('notesToggle').addEventListener('click', () => {
-    notesPanel.classList.toggle('open');
   });
 
   render();
