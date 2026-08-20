@@ -122,6 +122,38 @@
 
   <!-- Slide 02 -->
   <section class="slide">
+    <h2>¿Qué es React?</h2>
+    <ul>
+      <li>Librería de JavaScript para construir interfaces de usuario</li>
+      <li>No es un lenguaje nuevo — se escribe con JavaScript</li>
+      <li>Usada en producción en Instagram, Netflix y miles de productos más</li>
+      <li>Hoy vamos a ver qué problema resuelve exactamente, quién la creó y por qué</li>
+    </ul>
+  </section>
+
+  <!-- Slide 03 -->
+  <section class="slide">
+    <h2>¿Quién creó React y por qué?</h2>
+    <ul>
+      <li><strong>2011:</strong> Jordan Walke, ingeniero de Facebook, crea un primer prototipo interno (<code>FaxJS</code>), usado en el News Feed</li>
+      <li><strong>2012:</strong> se empieza a usar también en Instagram.com</li>
+      <li><strong>Mayo 2013:</strong> Facebook libera React como código abierto en JSConf US</li>
+      <li><strong>Hoy:</strong> lo mantiene Meta (el nuevo nombre de Facebook) junto a toda la comunidad open source</li>
+    </ul>
+  </section>
+
+  <!-- Slide 04 -->
+  <section class="slide">
+    <h2>El problema real, en Facebook</h2>
+    <ul>
+      <li>Facebook (la empresa fundada por Mark Zuckerberg) tenía una interfaz gigante y en constante movimiento: News Feed, chat, notificaciones</li>
+      <li>Bug real y famoso: el contador de mensajes sin leer del chat a veces no coincidía con la cantidad real</li>
+      <li>La pantalla mostraba una cosa, pero los datos reales decían otra — exactamente el problema que Jordan Walke se propuso resolver</li>
+    </ul>
+  </section>
+
+  <!-- Slide 05 -->
+  <section class="slide">
     <h2>Lo que ya sabés hacer</h2>
     <ul>
       <li>Manipular el DOM: <code>querySelector</code>, <code>createElement</code>, <code>addEventListener</code></li>
@@ -130,32 +162,12 @@
     </ul>
    </section>
 
-  <!-- Slide 03 -->
+  <!-- Slide 06 -->
   <section class="slide" style="align-items:center; text-align:center;">
     <p class="big">"Al terminar esta lección vas a poder explicar qué problema resuelve React y reconocer componentes en cualquier interfaz."</p>
   </section>
 
-  <!-- Slide 04 -->
-  <section class="slide">
-    <h2>El escenario — una TODO List que crece</h2>
-    <ul>
-      <li>Empezamos simple: agregar tarea → aparece en la lista</li>
-      <li>Le sumamos: contador de pendientes, mensaje de "lista vacía", tachado al completar</li>
-      <li>Cada funcionalidad nueva = un lugar más para acordarse de actualizar</li>
-    </ul>
-  </section>
-
-  <!-- Slide 05 -->
-  <section class="slide">
-    <h2>El problema real</h2>
-    <ul>
-      <li>Si te olvidás de actualizar el contador en un solo lugar → la UI queda desincronizada</li>
-      <li>Muestra una cosa en pantalla, pero los datos reales dicen otra</li>
-      <li>Cuantos más lugares hay que tocar a mano, más fácil es que algo se rompa</li>
-    </ul>
-    </section>
-
-  <!-- Slide 06 -->
+  <!-- Slide 07 -->
   <section class="slide">
     <h2>Imperativo vs. Declarativo</h2>
     <ul>
@@ -165,90 +177,72 @@
     </ul>
    </section>
 
-  <!-- Slide 07 -->
+  <!-- Slide 08 -->
   <section class="slide">
     <h2>La idea de componentes</h2>
     <ul>
       <li>Un componente = un pedazo de interfaz reutilizable, con su propia lógica</li>
-      <li>Se repiten con la misma forma, cambian solo los datos (ej: cada tarea de la lista)</li>
+      <li>Se repiten con la misma forma, cambian solo los datos</li>
       <li>Beneficios: escribís la lógica una vez, la cambiás en un solo lugar, dividís lo complejo en piezas manejables</li>
-    </ul>
-  </section>
-
-  <!-- Slide 08 -->
-  <section class="slide">
-    <h2>¿Qué es React?</h2>
-    <ul>
-      <li>Librería de JavaScript para construir interfaces de usuario, creada por Meta (Facebook) en 2013</li>
-      <li>No es un lenguaje nuevo — se escribe con JavaScript</li>
-      <li>Usada en producción en Instagram, Netflix y miles de productos más</li>
-      <li>Resuelve exactamente el problema que vimos: mantiene la interfaz sincronizada con los datos, de forma automática</li>
     </ul>
   </section>
 
   <!-- Slide 09 -->
   <section class="slide">
-    <span class="badge fijacion">Fijación</span>
-    <h2>Ejercicio 1 — Identificar componentes</h2>
+    <h2>Demo en vivo — el mismo botón, en JS puro</h2>
+    <pre style="font-size:0.8rem; padding:0.7rem 1rem;"><code>// Tenés que buscar el elemento manualmente
+const button = document.getElementById('my-btn');
+
+button.addEventListener('click', () =&gt; {
+  // Tenés que verificar el estado actual y manipular el DOM directamente
+  if (button.textContent === 'Iniciar sesión') {
+    button.textContent = 'Cerrar sesión';
+    button.classList.add('active');
+  } else {
+    button.textContent = 'Iniciar sesión';
+    button.classList.remove('active');
+  }
+});</code></pre>
     <ul>
-      <li>En parejas: miren la TODO List, la card de producto y la card de perfil</li>
-      <li>Señalen qué partes se repiten con la misma forma</li>
-      <li>Pónganle nombre a ese componente (ej: <code>Tarea</code>, <code>TarjetaProducto</code>)</li>
+      <li>Buscamos el botón a mano, leemos su estado actual desde el texto, y tocamos dos cosas por separado en cada rama del <code>if</code></li>
     </ul>
   </section>
 
   <!-- Slide 10 -->
   <section class="slide">
-    <span class="badge integracion">Integración</span>
-    <h2>Ejercicio 2 — Puntos de sincronización</h2>
-    <pre style="font-size:0.85rem; padding:0.7rem 1rem;"><code>function agregarTarea(texto) {
-  tareas.push({ texto, completada: false });
-  const li = document.createElement("li");
-  li.textContent = texto;
-  lista.appendChild(li);
-  actualizarContador();
-  actualizarMensajeVacio();
-}
-function eliminarTarea(index) {
-  tareas.splice(index, 1);
-  lista.removeChild(lista.children[index]);
-  actualizarContador();
-  actualizarMensajeVacio();
-}
-function alternarCompletada(index) {
-  tareas[index].completada = !tareas[index].completada;
-  lista.children[index].classList.toggle("completada");
-  actualizarContador();
+    <h2>Demo en vivo — el mismo botón, en React</h2>
+    <pre style="font-size:0.8rem; padding:0.7rem 1rem;"><code>function AuthButton() {
+  // 1. Un único origen de la verdad (estado)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // 2. Solo describís QUÉ querés ver según el estado
+  return (
+    &lt;button
+      className={isLoggedIn ? 'active' : ''}
+      onClick={() =&gt; setIsLoggedIn(!isLoggedIn)}
+    &gt;
+      {isLoggedIn ? 'Cerrar sesión' : 'Iniciar sesión'}
+    &lt;/button&gt;
+  );
 }</code></pre>
     <ul>
-      <li>Listen todos los lugares donde el código "se acuerda" de actualizar algo a mano</li>
-      <li>¿Qué pasaría si una función nueva se olvida de llamar a <code>actualizarContador()</code>?</li>
+      <li>Un estado, una descripción, cero pasos manuales — texto y clase salen de la misma variable</li>
     </ul>
   </section>
 
   <!-- Slide 11 -->
   <section class="slide">
-    <span class="badge desafio">Desafío opcional</span>
-    <h2>Diseñando componentes</h2>
-    <ul>
-      <li>Mockup de una app de red social simple (posts, comentarios, likes)</li>
-      <li>Propongan qué componentes usarían y cómo se relacionan entre sí</li>
-    </ul>
-   </section>
-
-  <!-- Slide 12 -->
-  <section class="slide">
     <h2>Ideas clave</h2>
     <ul>
       <li>✅ JS puro = imperativo → muchos puntos donde algo se puede romper</li>
       <li>✅ React = declarativo → describimos el resultado, React actualiza solo</li>
+      <li>✅ React nació en Facebook en 2011 (Jordan Walke), es open source desde 2013, hoy lo mantiene Meta</li>
+      <li>✅ El botón de login lo mostró: un estado + una descripción reemplaza a un <code>if</code> con cuatro puntos manuales</li>
       <li>✅ Un componente = pieza de interfaz reutilizable</li>
-      <li>✅ Pensar en componentes reduce duplicación y bugs de sincronización</li>
-      <li>✅ Ya podés "ver" componentes en cualquier interfaz que usás todos los días</li>
     </ul>
   </section>
 
-  <!-- Slide 13 -->
+  <!-- Slide 12 -->
   <section class="slide title-slide">
     <h1>Qué sigue</h1>
     <div class="subtitle">Lección 02 — Creando tu primer proyecto con Vite</div>
